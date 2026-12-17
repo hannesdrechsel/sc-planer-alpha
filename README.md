@@ -1,4 +1,4 @@
-# S&C Trainingsplaner Pro (Alpha · v2.0-alpha.3)
+# S&C Trainingsplaner Pro (Alpha · v2.0-alpha.4)
 
 Offline-fähige Web-App (PWA) für Athletik- & S&C-Trainer: Jahresperiodisierung (Makro-/Mesozyklus), Wochenplan (Mo–So), Einheiten-Planung, Load- & Wellness-Monitoring, Leistungsdiagnostik sowie A4 PDF-Exports für Athleten und Head Coach.
 
@@ -15,6 +15,11 @@ Die App lässt sich direkt aus dem Browser ohne App Store installieren und start
 2. Klicke rechts in der Adressleiste auf das **Installieren-Symbol** (Monitor mit Pfeil nach unten).
    - *Alternativ:* Menü **`⋮`** → **Speichern und teilen** (bzw. **Apps**) → **S&C Planer installieren**.
 3. Mit **Installieren** bestätigen — die App erscheint im Dock / Startmenü.
+
+### macOS & Windows — Vivaldi
+1. Öffne https://hannesdrechsel.github.io/sc-planer-alpha/ in Vivaldi.
+2. Mache einen **Rechtsklick auf den offenen Tab** (oben in der Tableiste) und wähle **„S&C Planer installieren…“** *(bzw. „Install S&C Planer…“)*.
+3. Mit **Installieren** bestätigen.
 
 ### macOS — Safari (macOS Sonoma 14 oder neuer)
 1. Öffne https://hannesdrechsel.github.io/sc-planer-alpha/ in Safari.
@@ -34,7 +39,7 @@ Die App lässt sich direkt aus dem Browser ohne App Store installieren und start
 
 ## Offline-Betrieb & Automatische Updates
 
-- **100 % Offline-fähig:** Nach dem ersten Öffnen funktioniert die App komplett ohne Internetverbindung.
+- **100 % Offline-fähig:** Nach dem ersten Öffnen funktioniert die App komplett ohne Internetverbindung (z. B. im Kraftraum oder in der Eishalle).
 - **Automatische Updates:** Sobald eine neue Alpha-Version erscheint und du online bist, zeigt die App automatisch das Banner **„Neue Version verfügbar → Jetzt aktualisieren“** an. Deine gespeicherten Daten bleiben beim Update vollständig erhalten.
 
 ---
