@@ -34,7 +34,7 @@ Die App lässt sich direkt aus dem Browser ohne App Store installieren und start
 
 ## Offline-Betrieb & Automatische Updates
 
-- **100 % Offline-fähig:** Nach dem ersten Öffnen funktioniert die App komplett ohne Internetverbindung (z. B. im Kraftraum oder in der Eishalle).
+- **100 % Offline-fähig:** Nach dem ersten Öffnen funktioniert die App komplett ohne Internetverbindung.
 - **Automatische Updates:** Sobald eine neue Alpha-Version erscheint und du online bist, zeigt die App automatisch das Banner **„Neue Version verfügbar → Jetzt aktualisieren“** an. Deine gespeicherten Daten bleiben beim Update vollständig erhalten.
 
 ---
