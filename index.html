@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.2";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.3";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -7096,6 +7096,8 @@ if (typeof document !== "undefined") {
   var IS_ALPHA_PWA = Boolean(typeof window !== "undefined" && window.__SC_IS_ALPHA_PWA__);
   var ACTIVE_STORAGE_KEY = IS_ALPHA_PWA ? "sc_athletik_planer_alpha_v3" : STORAGE_KEY;
   var IDB_DB_NAME = IS_ALPHA_PWA ? "sc_trainingsplaner_alpha_db" : "sc_trainingsplaner_personal_db";
+  var LEGACY_IDB_DB_NAME = "sc_trainingsplaner_v2_db";
+  var LEGACY_STORAGE_KEY = "sc_athletik_planer_state_v3";
   var IDB_STORE_NAME = "kv";
 
   function idbOpen() {
@@ -7124,6 +7126,35 @@ if (typeof document !== "undefined") {
           req.onerror = function() { resolve(null); };
         } catch (e) { resolve(null); }
       });
+    });
+  }
+
+  function idbGetFromDb(dbName, key) {
+    return new Promise(function(resolve) {
+      if (typeof indexedDB === "undefined" || !dbName) { resolve(null); return; }
+      try {
+        var req = indexedDB.open(dbName, 1);
+        req.onupgradeneeded = function() { /* read-only probe: do not mutate legacy DB */ };
+        req.onsuccess = function() {
+          var db = req.result;
+          try {
+            if (!db || !db.objectStoreNames.contains(IDB_STORE_NAME)) {
+              if (db) db.close();
+              resolve(null);
+              return;
+            }
+            var tx = db.transaction(IDB_STORE_NAME, "readonly");
+            var gReq = tx.objectStore(IDB_STORE_NAME).get(key);
+            gReq.onsuccess = function() {
+              var out = gReq.result !== undefined ? gReq.result : null;
+              try { db.close(); } catch (eC) {}
+              resolve(out);
+            };
+            gReq.onerror = function() { try { db.close(); } catch (eC) {} resolve(null); };
+          } catch (eTx) { try { db.close(); } catch (eC) {} resolve(null); }
+        };
+        req.onerror = function() { resolve(null); };
+      } catch (e) { resolve(null); }
     });
   }
 
@@ -7288,26 +7319,76 @@ if (typeof document !== "undefined") {
     briefingCopiedNotice: ""
   };
 
+  function hasMeaningfulUserData(st) {
+    if (!st || typeof st !== "object" || !st.profiles || typeof st.profiles !== "object") return false;
+    if (Array.isArray(st.sessionTemplates) && st.sessionTemplates.length > 0) return true;
+    if (Array.isArray(st.customTemplates) && st.customTemplates.length > 0) return true;
+    if (Array.isArray(st.customPhases) && st.customPhases.length > 0) return true;
+    var pKeys = Object.keys(st.profiles);
+    for (var i = 0; i < pKeys.length; i++) {
+      var pk = pKeys[i];
+      var p = st.profiles[pk];
+      if (!p || typeof p !== "object") continue;
+      if (pk.indexOf("custom_") === 0 || p.isCustom) return true;
+      if (Array.isArray(p.players) && p.players.length > 0) return true;
+      if (Array.isArray(p.blocks) && p.blocks.length > 0) return true;
+      if (Array.isArray(p.diagnostics) && p.diagnostics.length > 0) return true;
+      if (Array.isArray(p.loadLogs) && p.loadLogs.length > 0) return true;
+      if (Array.isArray(p.wellnessLogs) && p.wellnessLogs.length > 0) return true;
+      if (Array.isArray(p.mesos)) {
+        for (var mi = 0; mi < p.mesos.length; mi++) {
+          var mm = p.mesos[mi];
+          if (!mm) continue;
+          if (Array.isArray(mm.sessions) && mm.sessions.length > 0) return true;
+          if (mm.athleteSessions && Object.keys(mm.athleteSessions).length > 0) return true;
+        }
+      }
+      if (p.microcycles && typeof p.microcycles === "object") {
+        if (p.microcycles.mesoTemplates && Object.keys(p.microcycles.mesoTemplates).length > 0) return true;
+        if (p.microcycles.weekOverrides && Object.keys(p.microcycles.weekOverrides).length > 0) return true;
+      }
+      if (p.briefingDraft && p.briefingDraft.coachNotes && String(p.briefingDraft.coachNotes).trim().length > 0) return true;
+    }
+    return false;
+  }
+
   function loadInitialState() {
     var todayStr = fmtDateISO(new Date());
+    var candidate = null;
+    var fromLegacy = false;
     try {
       var saved = localStorage.getItem(ACTIVE_STORAGE_KEY);
       if (saved) {
         var parsed = JSON.parse(saved);
         if (parsed && parsed.profiles && parsed.activeProfileId) {
-          var wasCompact = Boolean(parsed.__compact);
-          hydrateStateFromStorage(parsed, NORM_EMBEDDED);
-          var merged = mergeEmbeddedProfiles(parsed, NORM_EMBEDDED);
-          var seeded = (!IS_ALPHA_PWA) && applySelberWoelfeTestSeed(merged, TEST_SEED, NORM_EMBEDDED, todayStr);
-          if (!wasCompact || seeded) {
-            try {
-              localStorage.setItem(ACTIVE_STORAGE_KEY, JSON.stringify(serializeStateForStorage(merged, NORM_EMBEDDED)));
-            } catch (errMig) {}
-          }
-          return merged;
+          candidate = parsed;
         }
       }
     } catch (e) {}
+    if ((!candidate || !hasMeaningfulUserData(candidate)) && LEGACY_STORAGE_KEY !== ACTIVE_STORAGE_KEY) {
+      try {
+        var legSaved = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legSaved) {
+          var legParsed = JSON.parse(legSaved);
+          if (legParsed && legParsed.profiles && legParsed.activeProfileId && hasMeaningfulUserData(legParsed)) {
+            candidate = legParsed;
+            fromLegacy = true;
+          }
+        }
+      } catch (eLeg) {}
+    }
+    if (candidate) {
+      var wasCompact = Boolean(candidate.__compact);
+      hydrateStateFromStorage(candidate, NORM_EMBEDDED);
+      var merged = mergeEmbeddedProfiles(candidate, NORM_EMBEDDED);
+      var seeded = (!IS_ALPHA_PWA) && applySelberWoelfeTestSeed(merged, TEST_SEED, NORM_EMBEDDED, todayStr);
+      if (!wasCompact || seeded || fromLegacy) {
+        try {
+          localStorage.setItem(ACTIVE_STORAGE_KEY, JSON.stringify(serializeStateForStorage(merged, NORM_EMBEDDED)));
+        } catch (errMig) {}
+      }
+      return merged;
+    }
     var fresh = clone(NORM_EMBEDDED);
     if (!IS_ALPHA_PWA && applySelberWoelfeTestSeed(fresh, TEST_SEED, NORM_EMBEDDED, todayStr)) {
       try {
@@ -7364,26 +7445,53 @@ if (typeof document !== "undefined") {
       try { navigator.storage.persist(); } catch (eP) {}
     }
     if (typeof indexedDB === "undefined") return;
-    idbGet(ACTIVE_STORAGE_KEY).then(function(stored) {
-      if (stored && typeof stored === "object" && stored.profiles && stored.activeProfileId) {
-        var cp = clone(stored);
-        hydrateStateFromStorage(cp, NORM_EMBEDDED);
-        var merged = mergeEmbeddedProfiles(cp, NORM_EMBEDDED);
-        if (!IS_ALPHA_PWA && TEST_SEED && Array.isArray(TEST_SEED.players) && TEST_SEED.players.length) {
-          applySelberWoelfeTestSeed(merged, TEST_SEED, NORM_EMBEDDED, fmtDateISO(new Date()));
-        }
-        APP_STATE = merged;
-        renderAll();
-        var badge = document.getElementById("save-status-badge");
-        if (badge) {
-          badge.classList.remove("save-err");
-          badge.setAttribute("title", "Lokal aus IndexedDB geladen");
-          badge.textContent = "✓ Lokal (IndexedDB)";
-        }
-      } else {
-        var initCompact = serializeStateForStorage(APP_STATE, NORM_EMBEDDED);
-        idbSet(ACTIVE_STORAGE_KEY, initCompact);
+    var applyLoadedRecord = function(rec, badgeTxt, badgeTitle, persistToActive) {
+      var cp = clone(rec);
+      hydrateStateFromStorage(cp, NORM_EMBEDDED);
+      var merged = mergeEmbeddedProfiles(cp, NORM_EMBEDDED);
+      if (!IS_ALPHA_PWA && TEST_SEED && Array.isArray(TEST_SEED.players) && TEST_SEED.players.length) {
+        applySelberWoelfeTestSeed(merged, TEST_SEED, NORM_EMBEDDED, fmtDateISO(new Date()));
       }
+      APP_STATE = merged;
+      if (persistToActive) {
+        var compactRec = serializeStateForStorage(APP_STATE, NORM_EMBEDDED);
+        try { localStorage.setItem(ACTIVE_STORAGE_KEY, JSON.stringify(compactRec)); } catch (eLs) {}
+        idbSet(ACTIVE_STORAGE_KEY, compactRec);
+      }
+      renderAll();
+      var badge = document.getElementById("save-status-badge");
+      if (badge) {
+        badge.classList.remove("save-err");
+        badge.setAttribute("title", badgeTitle);
+        badge.textContent = badgeTxt;
+      }
+    };
+
+    idbGet(ACTIVE_STORAGE_KEY).then(function(stored) {
+      if (stored && typeof stored === "object" && stored.profiles && stored.activeProfileId && hasMeaningfulUserData(stored)) {
+        applyLoadedRecord(stored, "✓ Lokal (IndexedDB)", "Lokal aus IndexedDB geladen", false);
+        return;
+      }
+      // Current DB is missing or empty default — automatically recover from legacy v2.0-alpha.1 DB / localStorage
+      idbGetFromDb(LEGACY_IDB_DB_NAME, LEGACY_STORAGE_KEY).then(function(legIdb) {
+        if (legIdb && typeof legIdb === "object" && legIdb.profiles && legIdb.activeProfileId && hasMeaningfulUserData(legIdb)) {
+          applyLoadedRecord(legIdb, "✓ Daten wiederhergestellt", "Aus Vorgängerversion (IndexedDB) migriert", true);
+          return;
+        }
+        var legLsObj = null;
+        try {
+          var rawLeg = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (rawLeg) legLsObj = JSON.parse(rawLeg);
+        } catch (eL) {}
+        if (legLsObj && typeof legLsObj === "object" && legLsObj.profiles && legLsObj.activeProfileId && hasMeaningfulUserData(legLsObj)) {
+          applyLoadedRecord(legLsObj, "✓ Daten wiederhergestellt", "Aus Vorgängerversion (localStorage) migriert", true);
+          return;
+        }
+        if (!stored) {
+          var initCompact = serializeStateForStorage(APP_STATE, NORM_EMBEDDED);
+          idbSet(ACTIVE_STORAGE_KEY, initCompact);
+        }
+      });
     });
   }
 

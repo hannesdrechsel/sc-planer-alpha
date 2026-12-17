@@ -1,5 +1,5 @@
-/* S&C Planer Alpha — Offline-First Service Worker (v2.0-alpha.2) */
-const CACHE_NAME = "sc-planer-v2.0-alpha.2";
+/* S&C Planer Alpha — Offline-First Service Worker (v2.0-alpha.3) */
+const CACHE_NAME = "sc-planer-v2.0-alpha.3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
