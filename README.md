@@ -16,11 +16,6 @@ Die App lässt sich direkt aus dem Browser ohne App Store installieren und start
    - *Alternativ:* Menü **`⋮`** → **Speichern und teilen** (bzw. **Apps**) → **S&C Planer installieren**.
 3. Mit **Installieren** bestätigen — die App erscheint im Dock / Startmenü.
 
-### macOS & Windows — Vivaldi
-1. Öffne https://hannesdrechsel.github.io/sc-planer-alpha/ in Vivaldi.
-2. Mache einen **Rechtsklick auf den offenen Tab** (oben in der Tableiste) und wähle **„S&C Planer installieren…“** *(bzw. „Install S&C Planer…“)*.
-3. Mit **Installieren** bestätigen.
-
 ### macOS — Safari (macOS Sonoma 14 oder neuer)
 1. Öffne https://hannesdrechsel.github.io/sc-planer-alpha/ in Safari.
 2. Wähle in der Menüleiste **Ablage → Zum Dock hinzufügen…** *(File → Add to Dock…)*.
