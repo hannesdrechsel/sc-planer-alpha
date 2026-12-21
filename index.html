@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.12";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.13";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -480,10 +480,16 @@ html.dark-mode .dash-wk-mini-item { border-bottom-color: rgba(255, 255, 255, 0.0
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .panel-hdr {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 14px 18px; background: transparent; border-bottom: 1px solid #EEF2F6;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+  padding: 14px 18px 12px; background: transparent; border-bottom: 1px solid #EEF2F6;
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
-  font-weight: 700; font-size: var(--fs-title); letter-spacing: -0.01em; color: var(--ink);
+  font-weight: 800; font-size: 17px; letter-spacing: -0.025em; line-height: 1.2; color: var(--ink);
+}
+.panel-title-wrap {
+  display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0;
+}
+.panel-sub {
+  font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0; line-height: 1.3;
 }
 .panel-body { padding: 18px; }
 
@@ -2417,7 +2423,7 @@ html.dark-mode .chart-box svg .svg-deload-lbl { fill: #A3A3A3; }
   min-height: 100px; padding: 13px 16px; justify-content: space-between; gap: 4px;
 }
 .kpi-grid-5 .kpi-lbl {
-  font-size: 12px; font-weight: 600; margin-bottom: 0;
+  font-size: 12.5px; font-weight: 700; color: var(--ink-sub); margin-bottom: 0;
 }
 .kpi-grid-5 .kpi-val {
   font-size: 25px; font-weight: 800; line-height: 1.12; letter-spacing: -0.028em;
@@ -2497,9 +2503,9 @@ html.dark-mode .chart-box svg .svg-deload-lbl { fill: #A3A3A3; }
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .dash-meso-kicker {
-  font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);
+  font-size: 17px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; color: var(--ink);
 }
-.dash-meso-title { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.dash-meso-title { font-size: 13.5px; font-weight: 700; color: var(--ink-sub); line-height: 1.3; }
 .dash-meso-meta {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   font-size: 11.5px; color: var(--ink-sub); font-weight: 500;
@@ -9919,8 +9925,9 @@ if (typeof document !== "undefined") {
 
     html += '<div class="panel">' +
       '<div class="panel-hdr">' +
-        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-          '<span>Aktuelle Woche · Wo ' + cw.week + ' (KW ' + cw.kw + ') · ' + fmtDateDE(cw.startDate, false) + '–' + fmtDateDE(cw.endDate, true) + '</span>' +
+        '<div class="panel-title-wrap">' +
+          '<span>Aktuelle Woche</span>' +
+          '<span class="panel-sub num">Wo ' + cw.week + ' (KW ' + cw.kw + ') · ' + fmtDateDE(cw.startDate, false) + '–' + fmtDateDE(cw.endDate, true) + '</span>' +
           (cw.phase ? pillHtml(cw.phase, getPhaseInfo(cw.phase)) : '') +
         '</div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -9942,10 +9949,10 @@ if (typeof document !== "undefined") {
     var curMesoHtml = curBlk
       ? ('<div class="dash-meso-card is-current">' +
           '<div class="dash-meso-card-hdr">' +
-            '<span class="dash-meso-kicker">Aktiver Mesozyklus · ' + esc(curBlk.mesoName) + '</span>' +
+            '<span class="dash-meso-kicker">Aktiver Mesozyklus</span>' +
             (curBlk.phase ? pillHtml(curBlk.phase, getPhaseInfo(curBlk.phase)) : '') +
           '</div>' +
-          '<div class="dash-meso-title">' + esc(curBlk.title ? String(curBlk.title).trim().replace(/^(?:Meso\s*\d+|M\d+)\s*[:\-–—.]?\s*/i, "") : curBlk.mesoName) + '</div>' +
+          '<div class="dash-meso-title">' + esc(curBlk.mesoName + (curBlk.title ? (' · ' + String(curBlk.title).trim().replace(/^(?:Meso\s*\d+|M\d+)\s*[:\-–—.]?\s*/i, "")) : '')) + '</div>' +
           '<div class="dash-meso-meta num">' +
             '<span>' + (curBlk.startDate && curBlk.endDate ? (fmtDateDE(curBlk.startDate, false) + ' – ' + fmtDateDE(curBlk.endDate, true)) : '—') + '</span>' +
             (cw.blockWeek && curBlk.weeks ? ('<span>· Block-Wo ' + cw.blockWeek + ' / ' + curBlk.weeks + '</span>') : '') +
@@ -9964,10 +9971,10 @@ if (typeof document !== "undefined") {
     var nextMesoHtml = nextBlk
       ? ('<div class="dash-meso-card">' +
           '<div class="dash-meso-card-hdr">' +
-            '<span class="dash-meso-kicker">Nächster Mesozyklus · ' + esc(nextBlk.mesoName) + '</span>' +
+            '<span class="dash-meso-kicker">Nächster Mesozyklus</span>' +
             (nextBlk.phase ? pillHtml(nextBlk.phase, getPhaseInfo(nextBlk.phase)) : '') +
           '</div>' +
-          '<div class="dash-meso-title">' + esc(nextBlk.title ? String(nextBlk.title).trim().replace(/^(?:Meso\s*\d+|M\d+)\s*[:\-–—.]?\s*/i, "") : nextBlk.mesoName) + '</div>' +
+          '<div class="dash-meso-title">' + esc(nextBlk.mesoName + (nextBlk.title ? (' · ' + String(nextBlk.title).trim().replace(/^(?:Meso\s*\d+|M\d+)\s*[:\-–—.]?\s*/i, "")) : '')) + '</div>' +
           '<div class="dash-meso-meta num">' +
             '<span>' + (nextBlk.startDate && nextBlk.endDate ? (fmtDateDE(nextBlk.startDate, false) + ' – ' + fmtDateDE(nextBlk.endDate, true)) : '—') + '</span>' +
             (wksUntilNext !== null ? ('<span>· Startet in ' + wksUntilNext + ' Wo</span>') : '') +
@@ -9985,7 +9992,7 @@ if (typeof document !== "undefined") {
     html += '<div class="dash-meso-pair">' + curMesoHtml + nextMesoHtml + '</div>';
 
     // Executive 52-Week Schematic Chart
-    html += '<div class="panel"><div class="panel-hdr"><span>Jahresverlauf 52 Wochen — Belastungsstruktur &amp; Meilensteine</span>' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Jahresverlauf</span><span class="panel-sub">52 Wochen</span></div>' +
       '<span style="font-weight:400;font-size:11px;color:var(--ink-muted);">Klick auf Balken oder Block öffnet den Mesozyklus</span></div>' +
       '<div class="panel-body">' + svgSchematicYear(prof) + '</div></div>';
 
@@ -9998,7 +10005,7 @@ if (typeof document !== "undefined") {
     var cal = compute52Weeks(prof);
     var totalW = cal.blocks.reduce(function(a,b){return a+b.weeks;},0);
 
-    var html = '<div class="panel"><div class="panel-hdr"><span>Saison- &amp; Periodisierungs-Steuerung</span>' +
+    var html = '<div class="panel"><div class="panel-hdr"><span>Saison-Steuerung</span>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm" id="btn-load-preset">Preset laden</button>' +
         '<button class="btn btn-sm btn-dark" id="btn-adapt-macro">An Spielplan anpassen</button>' +
@@ -10016,7 +10023,7 @@ if (typeof document !== "undefined") {
       '</div></div>' +
       '</div></div></div>';
 
-    html += '<div class="panel"><div class="panel-hdr"><span>Mesozyklus-Baukasten (' + prof.blocks.length + ' Blöcke)</span>' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Mesozyklen</span><span class="panel-sub num">' + prof.blocks.length + ' Blöcke</span></div>' +
       '<button class="btn btn-sm btn-dark" id="btn-add-meso-macro">+ Mesozyklus hinzufügen</button></div>' +
       '<div class="table-wrap"><table class="data-tbl"><thead><tr>' +
       '<th></th><th>Meso</th><th class="left">Block-Titel</th><th>Dauer (Wo)</th><th>Wo</th><th>Zeitraum</th><th>Phase</th><th>Wellenmuster</th><th class="left">Fokus</th><th>Öffnen</th>' +
@@ -10080,7 +10087,7 @@ if (typeof document !== "undefined") {
     var nextD = new Date(nowD.getFullYear(), nowD.getMonth() + 1, 1);
     var nextMonthKey = nextD.getFullYear() + "-" + ("0" + (nextD.getMonth() + 1)).slice(-2);
 
-    html += '<div class="panel"><div class="panel-hdr"><span>Liga-Termine, Playoffs, Camps &amp; Diagnostik (' + filteredEvs.length + ' / ' + prof.events.length + ')</span>' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Termine &amp; Meilensteine</span><span class="panel-sub num">' + filteredEvs.length + ' / ' + prof.events.length + '</span></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
         '<input type="text" id="ev-search" class="cell-in" style="width:165px;height:30px;font-size:12px;" placeholder="Gegner / Termin suchen..." value="' + esc(UI_STATE.evSearch || "") + '">' +
         '<select id="ev-filter-type" class="cell-sel" style="width:155px;height:30px;font-size:12px;">' +
@@ -10148,7 +10155,7 @@ if (typeof document !== "undefined") {
     var curWeekIdx52 = getSeasonWeekIndexForDate(prof, fmtDateISO(new Date()));
     var curMesoKey52 = (cal.weeks[curWeekIdx52] && cal.weeks[curWeekIdx52].mesoIndex > 0) ? ("m:" + (cal.weeks[curWeekIdx52].mesoIndex - 1)) : (cal52Groups[0] ? cal52Groups[0].key : "unassigned");
     html += '<div class="panel"><div class="panel-hdr">' +
-      '<span>Automatischer 52-Wochen Kalender (Spiele/Wo editierbar)</span>' +
+      '<div class="panel-title-wrap"><span>52-Wochen Kalender</span><span class="panel-sub">Spiele/Wo editierbar</span></div>' +
       '<div style="display:flex;gap:6px;align-items:center;">' +
         '<button type="button" class="btn btn-xs" id="btn-cal52-toggle-all">' + (UI_STATE.cal52ExpandAll ? "Alle zuklappen" : "Alle aufklappen") + '</button>' +
       '</div></div>' +
@@ -10205,7 +10212,7 @@ if (typeof document !== "undefined") {
     }
     html += '</tbody></table></div></div>';
 
-    html += '<div class="panel"><div class="panel-hdr">52-Wochen Belastungs- & Spielplan-Verlauf</div><div class="panel-body chart-box">' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Belastungsverlauf</span><span class="panel-sub">52 Wochen</span></div></div><div class="panel-body chart-box">' +
       svgDualChart(prof.label + " 52-Wochen Verlauf: Effektives Volumen vs. Spiele/Wo & Intensität",
         cal.weeks.map(function(w){return "W"+w.week;}),
         cal.weeks.map(function(w){return w.effVol;}), "Eff. Volumen (1-10)",
@@ -10317,7 +10324,7 @@ if (typeof document !== "undefined") {
     }
     html += '</div></div>';
 
-    html += '<div class="panel"><div class="panel-hdr">Team Übungstypen- & Modalitäten-Verteilung (Arbeitssätze pro Woche)</div>' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Übungstypen &amp; Volumen</span><span class="panel-sub">Arbeitssätze / Woche</span></div>' +
       '<div class="table-wrap"><table class="data-tbl"><thead><tr><th class="left">Übungstyp / Kontraktion</th>';
     for (var w = 0; w < nW; w++) html += '<th>Woche ' + (w + 1) + '</th>';
     html += '<th>Gesamt</th></tr></thead><tbody>';
@@ -10335,10 +10342,10 @@ if (typeof document !== "undefined") {
     html += '</tbody></table></div></div>';
 
     html += '<div class="two-col-eq">' +
-      '<div class="panel"><div class="panel-hdr">Wochen-Sätze & Sprungkontakte (Team)</div><div class="panel-body chart-box">' +
+      '<div class="panel"><div class="panel-hdr"><span>Wochen-Sätze &amp; Sprünge</span></div><div class="panel-body chart-box">' +
         svgSimpleBarChart("Meso " + (mIdx + 1) + ": Sätze vs. Kontakte", stats.weekCols.map(function(w){return "W"+w.weekNum;}), stats.weekCols.map(function(w){return w.sets;}), "Sätze", stats.weekCols.map(function(w){return w.contacts;}), "Kontakte") +
       '</div></div>' +
-      '<div class="panel"><div class="panel-hdr">Übungstypen-Mix (Team Gesamt-Sätze)</div><div class="panel-body chart-box">' +
+      '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Übungstypen-Mix</span><span class="panel-sub">Gesamt-Sätze</span></div></div><div class="panel-body chart-box">' +
         svgHorizontalBarChart("", CATALOG.contractionTypes.map(function(c){ return c.name; }), modTotals, "Sätze") +
       '</div></div></div>';
 
@@ -11352,7 +11359,7 @@ if (typeof document !== "undefined") {
       weekOpts += '<option value="' + w + '" ' + (w===UI_STATE.pdfWeek?'selected':'') + '>Woche ' + (w+1) + '</option>';
     }
 
-    var ctrl = '<div class="panel"><div class="panel-hdr">Coach-Steuerung & A4 PDF-Export</div><div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">' +
+    var ctrl = '<div class="panel"><div class="panel-hdr"><span>PDF-Steuerung</span></div><div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">' +
       '<div class="field"><label>PDF-Titel (anpassbar)</label><input type="text" id="pdf-in-title" placeholder="Standard: ' + esc(prof.settings.teamName || prof.label) + '" value="' + esc(prof.settings.pdfTitle || "") + '"></div>' +
       '<div class="field"><label>1. Mesozyklus</label><select id="pdf-sel-meso"' + disMeso + '>' +
         (prof.blocks.length
@@ -11640,7 +11647,7 @@ if (typeof document !== "undefined") {
 
     // Athlete's Week Overview (Calendar with Session Assignment!)
     html += '<div class="panel"><div class="panel-hdr">' +
-      '<span>Wochenübersicht — Wo ' + cw.week + ' (KW ' + cw.kw + ') · ' + fmtDateDE(cw.startDate, false) + '–' + fmtDateDE(cw.endDate, true) + ' · ' + athWk.assignedScCount + ' S&amp;C Einheiten</span>' +
+      '<div class="panel-title-wrap"><span>Wochenübersicht</span><span class="panel-sub num">Wo ' + cw.week + ' (KW ' + cw.kw + ') · ' + fmtDateDE(cw.startDate, false) + '–' + fmtDateDE(cw.endDate, true) + ' · ' + athWk.assignedScCount + ' S&amp;C</span></div>' +
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
         '<button type="button" class="btn btn-xs" id="btn-ath-wk-prev">◀</button>' +
         '<button type="button" class="btn btn-xs" id="btn-ath-wk-next">▶</button>' +
@@ -11721,7 +11728,7 @@ if (typeof document !== "undefined") {
     html += '</div></div></div></div>';
 
     // Diagnostics & Asymmetry Screening
-    html += '<div class="panel"><div class="panel-hdr"><span>Diagnostik &amp; Asymmetrie-Screening (' + diagSum.count + ' Messungen)</span>' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Diagnostik &amp; Asymmetrie</span><span class="panel-sub num">' + diagSum.count + ' Messungen</span></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<span>EUR: ' + (apPro.eur.valid ? '<span class="pill ' + apPro.eur.cls + '">' + apPro.eur.val.toFixed(2) + '</span>' : '—') + '</span>' +
         '<span>Nordic: ' + (apPro.asym.nordic.valid ? '<span class="pill ' + apPro.asym.nordic.cls + '">' + esc(apPro.asym.nordic.label) + '</span>' : '—') + '</span>' +
@@ -11746,7 +11753,7 @@ if (typeof document !== "undefined") {
     var liftSpecsA = [["backSquat","Back Squat"],["frontSquat","Front Squat"],["deadlift","Deadlift"],["trapBarDL","Trap-Bar DL"],["benchPress","Bench Press"],["ohp","OHP"],["pullUp","Pull-Up"],["clean","Clean"]];
     var myWell = (prof.wellnessLogs || []).filter(function(w){ return w && w.player === pl.name; }).sort(function(a, b){ return String(b.date || "").localeCompare(String(a.date || "")); }).slice(0, 7);
     html += '<div class="ath-split-2">' +
-      '<div class="panel"><div class="panel-hdr"><span>1RM Kraft-Profil (TM ' + Math.round((pl.tm || 0.9) * 100) + '%)</span></div><div class="panel-body">' +
+      '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>1RM Kraft-Profil</span><span class="panel-sub num">TM ' + Math.round((pl.tm || 0.9) * 100) + '%</span></div></div><div class="panel-body">' +
         '<div class="pl-lifts-chips" style="gap:8px;">' +
           liftSpecsA.map(function(sp){
             var v = pl[sp[0]];
@@ -11754,7 +11761,7 @@ if (typeof document !== "undefined") {
           }).join("") +
         '</div>' +
       '</div></div>' +
-      '<div class="panel"><div class="panel-hdr"><span>Letzte 7 Wellness-Einträge (Hooper)</span></div><div class="table-wrap"><table class="data-tbl"><thead><tr><th>Datum</th><th>Readiness</th><th>S/F/M/St/Mo</th><th class="left">Notiz</th></tr></thead><tbody>' +
+      '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Wellness-Verlauf</span><span class="panel-sub">Letzte 7 Einträge</span></div></div><div class="table-wrap"><table class="data-tbl"><thead><tr><th>Datum</th><th>Readiness</th><th>S/F/M/St/Mo</th><th class="left">Notiz</th></tr></thead><tbody>' +
         (myWell.length ? myWell.map(function(w){
           var sc = computeWellnessScore(w);
           var wCls = !sc.valid ? "" : (sc.pct < 60 || sc.minItem <= 1 ? "badge-bad" : (sc.pct < 72 ? "badge-warn" : "badge-good"));
@@ -11782,7 +11789,7 @@ if (typeof document !== "undefined") {
 
     var impSeasons = listImportableSquadSeasons(prof);
     var html = '<div class="panel"><div class="panel-hdr">' +
-      '<span>Kader, Status &amp; 1RM-Datenbank (' + filtered.length + ' / ' + prof.players.length + ' Athleten)</span>' +
+      '<div class="panel-title-wrap"><span>Kader &amp; 1RM</span><span class="panel-sub num">' + filtered.length + ' / ' + prof.players.length + ' Athleten</span></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<input type="text" id="pl-search" class="cell-in" style="width:185px;" placeholder="Athlet oder Pos. suchen..." value="' + esc(UI_STATE.playerSearch || "") + '">' +
         '<div class="subtab-bar" style="margin-bottom:0;">' +
@@ -11910,7 +11917,7 @@ if (typeof document !== "undefined") {
   function renderDiagnosticsView(prof) {
     var summary = computeDiagnosticsSummary(prof, UI_STATE.diagSelector, APP_STATE);
     var isIndiv = UI_STATE.diagSelector && UI_STATE.diagSelector !== "TEAM-DURCHSCHNITT";
-    var html = '<div class="panel"><div class="panel-hdr"><span>Leistungsdiagnostik Pro: Team vs. Einzelspieler</span>' +
+    var html = '<div class="panel"><div class="panel-hdr"><span>Leistungsdiagnostik</span>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<label style="font-size:12px;">Auswertung für:</label>' +
         '<select id="diag-sel-player" class="cell-sel" style="width:220px;">' +
@@ -11970,13 +11977,13 @@ if (typeof document !== "undefined") {
     if (isIndiv) {
       var apCharts = computeAthleteProfilePro(prof, UI_STATE.diagSelector);
       html += '<div class="profile-grid-2">' +
-        '<div class="panel"><div class="panel-hdr">Z-Score &amp; Perzentil vs. Team-Ø</div><div class="panel-body chart-box">' + svgZScoreBarChart("Z-Score Balkenprofil — " + UI_STATE.diagSelector, apCharts) + '</div></div>' +
+        '<div class="panel"><div class="panel-hdr"><span>Z-Score vs. Team</span></div><div class="panel-body chart-box">' + svgZScoreBarChart("Z-Score Balkenprofil — " + UI_STATE.diagSelector, apCharts) + '</div></div>' +
         '<div class="panel"><div class="panel-hdr">Athleten-Radar vs. Team-Ø (Z = 0)</div><div class="panel-body chart-box">' + svgRadarProfileChart("Stärken-/Schwächen-Radar", apCharts) + '</div></div>' +
       '</div>';
     } else {
       var teamAsym = computeTeamAsymmetrySummary(prof);
       if (teamAsym.length) {
-        html += '<div class="panel"><div class="panel-hdr"><span>Kader-Screening: EUR &amp; L/R-Asymmetrien</span>' +
+        html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Kader-Screening</span><span class="panel-sub">EUR &amp; L/R-Asymmetrien</span></div>' +
           '<span style="font-size:11px;font-weight:500;color:var(--ink-muted);">Orientierung &lt;10% / 10–15% / &gt;15% · immer im Kontext von Test-CV (Nordic/Add. ~5–8%, SL-CMJ ~8–12%) &amp; RSImod bewerten</span></div>' +
           '<div class="table-wrap"><table class="data-tbl"><thead><tr><th class="left">Spieler</th><th>EUR (CMJ/SJ)</th><th>Nordic L/R</th><th>SL-CMJ L/R</th><th>Adduktor L/R</th><th>Rel. Squat</th></tr></thead><tbody>';
         teamAsym.forEach(function(item) {
@@ -12027,7 +12034,7 @@ if (typeof document !== "undefined") {
       return String(a.dg.player || "").localeCompare(String(b.dg.player || ""), "de");
     });
 
-    html += '<div class="panel"><div class="panel-hdr"><span>Diagnostik-Logbuch (' + filteredDg.length + ' / ' + prof.diagnostics.length + ' Einträge · ' + visibleFields.length + ' Spalten)</span>' +
+    html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Diagnostik-Logbuch</span><span class="panel-sub num">' + filteredDg.length + ' / ' + prof.diagnostics.length + ' Einträge</span></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
         (!isIndiv ? '<input type="text" id="diag-log-search" class="cell-in" style="width:155px;height:30px;font-size:12px;" placeholder="Spieler / Notiz..." value="' + esc(UI_STATE.diagLogSearch || "") + '">' : '') +
         '<select id="diag-log-date" class="cell-sel" style="width:190px;height:30px;font-size:12px;">' +
@@ -12176,7 +12183,7 @@ if (typeof document !== "undefined") {
     };
 
     var html = '<div class="panel" style="margin-bottom:14px;"><div class="panel-hdr">' +
-      '<span>Übungsbibliothek <span class="num" style="font-weight:600;color:var(--ink-muted);">(' + filtered.length + ' / ' + prof.exercises.length + ' Übungen)</span></span>' +
+      '<div class="panel-title-wrap"><span>Übungsbibliothek</span><span class="panel-sub num">' + filtered.length + ' / ' + prof.exercises.length + ' Übungen</span></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<input type="text" id="ex-search" placeholder="Übung, Cue oder Ref-Lift suchen..." class="cell-in" style="width:210px;" value="' + esc(UI_STATE.exSearch) + '">' +
         '<select id="ex-cat-filter" class="cell-sel' + (UI_STATE.exCatFilter !== "Alle" ? ' ex-filter-active' : '') + '" style="width:210px;"><option value="Alle">' + esc(catAllLbl) + '</option>' +
@@ -12633,7 +12640,7 @@ if (typeof document !== "undefined") {
     var hasTpl = Boolean(prof.microcycles.mesoTemplates[tplKey]);
 
     var html = '<div class="panel"><div class="panel-hdr">' +
-      '<span>Wochenkalender (Mo–So · High-Low &amp; Matchday)</span>' +
+      '<div class="panel-title-wrap"><span>Wochenkalender</span><span class="panel-sub">Mo–So</span></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<div class="subtab-bar" style="margin-bottom:0;">' +
           '<button class="subtab-btn ' + (mode === "week" ? "active" : "") + '" data-micro-mode="week">Kalenderwoche</button>' +
@@ -12917,7 +12924,7 @@ if (typeof document !== "undefined") {
     var parts = buildLogicViewContent();
     return '<div class="panel">' +
       '<div class="panel-hdr">' +
-        '<div><span>Berechnungslogik &amp; Sportwissenschaftliche Formeln</span><div style="font-size:11.5px;font-weight:500;color:var(--ink-sub);margin-top:2px;">Transparenter Überblick über alle Kennzahlen der App</div></div>' +
+        '<div class="panel-title-wrap"><span>Berechnungslogik</span><span class="panel-sub">Formeln &amp; Schwellenwerte</span></div>' +
         '<div class="subtab-bar" style="margin-bottom:0;">' + parts.tabBtns + '</div>' +
       '</div>' +
       '<div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">' + parts.bodyHtml + '</div>' +
@@ -12959,7 +12966,7 @@ if (typeof document !== "undefined") {
     var namedPlayers = prof.players.filter(function(p) { return p && p.name; });
 
     var html = '<div class="panel"><div class="panel-hdr">' +
-      '<span>S&amp;C Coach-Monitoring: Load &amp; Wellness (sRPE, EWMA/Rolling ACWR &amp; Hooper Index)</span>' +
+      '<span>Load &amp; Wellness</span>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<div class="subtab-bar" style="margin-bottom:0;">' +
           '<button class="subtab-btn ' + (sub === "overview" ? "active" : "") + '" data-mon-sub="overview">Kader-Ampel</button>' +
@@ -13006,10 +13013,10 @@ if (typeof document !== "undefined") {
         '<div class="kpi-card"><div class="kpi-lbl">Auffällige Spieler heute</div><div class="kpi-val num"><span style="color:#DC2626;">' + sq.counts.redFlags + ' Rot</span> · <span style="color:#D97706;">' + sq.counts.amberFlags + ' Gelb</span></div></div>' +
       '</div>';
 
-      html += '<div class="panel"><div class="panel-hdr">28-Tage Belastung (AU) &amp; ACWR-Verlauf — ' + esc(UI_STATE.monPlayer) + '</div>' +
+      html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Belastung &amp; ACWR</span><span class="panel-sub">28 Tage · ' + esc(UI_STATE.monPlayer) + '</span></div>' +
         '<div class="panel-body chart-box">' + svgLoadAcwrChart("", selectedLoad.daily28, mode, cfg) + '</div></div>';
 
-      html += '<div class="panel"><div class="panel-hdr"><span>Kader-Ampel &amp; Red-Flag Übersicht (' + fmtDateDE(parseISODate(refDate), true) + ')</span></div>' +
+      html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Kader-Ampel</span><span class="panel-sub num">' + fmtDateDE(parseISODate(refDate), true) + '</span></div></div>' +
         '<div class="table-wrap"><table class="data-tbl"><thead><tr>' +
         '<th>Ampel</th><th class="left">Spieler</th><th>Kader-Status</th><th>Readiness</th><th class="col-hide-md">Schlaf/Frische/MK/Stress/Stim.</th><th class="col-hide-lg">Heute AU</th><th>Akut 7d</th><th>ACWR (' + modeShortLbl + ')</th><th class="col-hide-lg">Monotonie</th><th class="left">Flag-Grund / Notiz</th>' +
         '</tr></thead><tbody>';
@@ -13064,7 +13071,7 @@ if (typeof document !== "undefined") {
       });
       var pgL = paginateList(filteredLoads, UI_STATE.monLoadPage, UI_STATE.monLoadPageSize);
       UI_STATE.monLoadPage = pgL.page;
-      html += '<div class="panel"><div class="panel-hdr"><span>Team-Schnelleingabe (sRPE × Dauer = AU) für ' + fmtDateDE(parseISODate(refDate), true) + '</span>' +
+      html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Team-Schnelleingabe</span><span class="panel-sub num">sRPE × Dauer · ' + fmtDateDE(parseISODate(refDate), true) + '</span></div>' +
         '<button class="btn btn-sm btn-dark" id="btn-mon-save-quick-load">Alle ausgefüllten Loads speichern</button></div>' +
         '<div class="panel-body" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;border-bottom:1px solid #E5E7EB;">' +
           '<div class="field"><label>Einheits-Typ</label><select id="mon-quick-type" style="width:165px;">' +
@@ -13098,7 +13105,7 @@ if (typeof document !== "undefined") {
       }
       html += '</tbody></table></div></div>';
 
-      html += '<div class="panel"><div class="panel-hdr"><span>Load-Logbuch <span class="num" style="font-weight:600;color:var(--ink-muted);">(' + filteredLoads.length + ' / ' + prof.loadLogs.length + ' Einträge)</span></span>' +
+      html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Load-Logbuch</span><span class="panel-sub num">' + filteredLoads.length + ' / ' + prof.loadLogs.length + '</span></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
           '<input type="text" id="mon-load-search" class="cell-in" style="width:165px;height:30px;font-size:12px;" placeholder="Spieler, Typ, Notiz..." value="' + esc(UI_STATE.monLoadSearch || "") + '">' +
           '<select id="mon-load-player" class="cell-sel" style="width:170px;height:30px;font-size:12px;"><option value="ALL">Alle Spieler</option>' +
@@ -13145,7 +13152,7 @@ if (typeof document !== "undefined") {
       });
       var pgW = paginateList(filteredWell, UI_STATE.monWellPage, UI_STATE.monWellPageSize);
       UI_STATE.monWellPage = pgW.page;
-      html += '<div class="panel"><div class="panel-hdr"><span>Täglicher Wellness-Check (Hooper Index 1–5 + 1-Zeilen-Notiz) für ' + fmtDateDE(parseISODate(refDate), true) + '</span>' +
+      html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Wellness-Check</span><span class="panel-sub num">Hooper 1–5 · ' + fmtDateDE(parseISODate(refDate), true) + '</span></div>' +
         '<button class="btn btn-sm btn-dark" id="btn-mon-save-quick-well">Wellness-Check speichern</button></div>' +
         '<div class="panel-body" style="padding:10px 18px;font-size:12px;color:#4B5563;border-bottom:1px solid #E5E7EB;">Skala: <b>5 = Optimal / Sehr gut</b> · <b>1 = Sehr schlecht / Stark beeinträchtigt</b>. Vergleich erfolgt intra-individuell per <b>' + (cfg.readinessWindowDays || 28) + '-Tage Z-Score</b> (Z ≤ ' + (cfg.readinessZRed !== undefined ? cfg.readinessZRed : -1.5) + ' Rot · Z ≤ ' + (cfg.readinessZAmber !== undefined ? cfg.readinessZAmber : -1.0) + ' Gelb; Fallback &lt; ' + cfg.readinessRed + '% bei &lt;3 Tagen) oder Einzelwert ≤ ' + cfg.itemRedMax + '.</div>' +
         '<div class="table-wrap"><table class="data-tbl"><thead><tr>' +
@@ -13177,7 +13184,7 @@ if (typeof document !== "undefined") {
       }
       html += '</tbody></table></div></div>';
 
-      html += '<div class="panel"><div class="panel-hdr"><span>Wellness-Logbuch <span class="num" style="font-weight:600;color:var(--ink-muted);">(' + filteredWell.length + ' / ' + prof.wellnessLogs.length + ' Einträge)</span></span>' +
+      html += '<div class="panel"><div class="panel-hdr"><div class="panel-title-wrap"><span>Wellness-Logbuch</span><span class="panel-sub num">' + filteredWell.length + ' / ' + prof.wellnessLogs.length + '</span></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
           '<input type="text" id="mon-well-search" class="cell-in" style="width:165px;height:30px;font-size:12px;" placeholder="Spieler / Notiz..." value="' + esc(UI_STATE.monWellSearch || "") + '">' +
           '<select id="mon-well-player" class="cell-sel" style="width:170px;height:30px;font-size:12px;"><option value="ALL">Alle Spieler</option>' +
@@ -13209,7 +13216,7 @@ if (typeof document !== "undefined") {
     }
 
     // Config & CSV Import/Export Sub-view
-    html += '<div class="panel"><div class="panel-hdr">Editierbare Schwellenwerte für Red- &amp; Amber-Flags</div>' +
+    html += '<div class="panel"><div class="panel-hdr"><span>Flag-Schwellenwerte</span></div>' +
       '<div class="panel-body"><div class="ctrl-grid">' +
         '<div class="field"><label>Readiness Ref.-Fenster (Tage)</label><input type="number" min="7" max="90" data-mon-cfg="readinessWindowDays" value="' + esc(cfg.readinessWindowDays || 28) + '"></div>' +
         '<div class="field"><label>Readiness Z-Score ROT (≤)</label><input type="number" step="0.1" min="-3.5" max="0" data-mon-cfg="readinessZRed" value="' + esc(cfg.readinessZRed !== undefined ? cfg.readinessZRed : -1.5) + '"></div>' +
@@ -13225,7 +13232,7 @@ if (typeof document !== "undefined") {
         '<div class="field"><label>Wochen-Spike GELB (&gt; +%)</label><input type="number" min="5" max="100" data-mon-cfg="w2wSpikePct" value="' + esc(cfg.w2wSpikePct) + '"></div>' +
       '</div></div></div>';
 
-    html += '<div class="panel"><div class="panel-hdr">CSV Import &amp; Export (sRPE-Load &amp; Wellness)</div>' +
+    html += '<div class="panel"><div class="panel-hdr"><span>CSV Import &amp; Export</span></div>' +
       '<div class="panel-body" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">' +
         '<button class="btn btn-sm btn-dark" id="btn-mon-import-load-csv">Load CSV importieren</button>' +
         '<button class="btn btn-sm" id="btn-mon-export-load-csv">Load CSV exportieren (' + prof.loadLogs.length + ')</button>' +
@@ -13389,7 +13396,7 @@ if (typeof document !== "undefined") {
 
     var actionRowsHtml = "";
     if (sq.players.length) {
-      actionRowsHtml = '<div class="panel" style="margin-top:14px;"><div class="panel-hdr">Spieler-Steuerung &amp; Freigaben im Report anpassen</div>' +
+      actionRowsHtml = '<div class="panel" style="margin-top:14px;"><div class="panel-hdr"><span>Spieler-Freigaben</span></div>' +
         '<div class="table-wrap"><table class="data-tbl"><thead><tr>' +
         '<th>Ampel</th><th class="left">Spieler</th><th class="left">Automatischer Befund</th><th>Freigabe / Aktion</th><th class="left">Briefing-Notiz</th>' +
         '</tr></thead><tbody>';
@@ -13413,7 +13420,7 @@ if (typeof document !== "undefined") {
       actionRowsHtml += '</tbody></table></div></div>';
     }
 
-    var ctrl = '<div class="panel"><div class="panel-hdr">Briefing bearbeiten &amp; exportieren</div>' +
+    var ctrl = '<div class="panel"><div class="panel-hdr"><span>Briefing bearbeiten</span></div>' +
       '<div class="panel-body" style="display:flex;flex-direction:column;gap:11px;">' +
         '<div class="field"><label>Bericht-Datum</label><input type="date" id="briefing-in-date" value="' + esc(refDate) + '"></div>' +
         '<div class="field"><label>Referenz-Woche (für Mo–So Block)</label><select id="briefing-sel-week">' + weekOpts + '</select></div>' +
@@ -15022,7 +15029,7 @@ if (typeof document !== "undefined") {
 
     return '<div class="brand-pack-grid">' +
       '<div class="panel">' +
-        '<div class="panel-hdr"><span>Team-Branding &amp; Identität</span><span class="ex-meta-tag">' + (prof.isBuiltIn ? 'Liga-Profil' : 'Eigenes Team') + '</span></div>' +
+        '<div class="panel-hdr"><span>Team-Branding</span><span class="ex-meta-tag">' + (prof.isBuiltIn ? 'Liga-Profil' : 'Eigenes Team') + '</span></div>' +
         '<div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">' +
           '<div class="field">' +
             '<label>Team- / Clubname (Header &amp; PDFs)</label>' +
@@ -15078,7 +15085,7 @@ if (typeof document !== "undefined") {
         '</div>' +
       '</div>' +
       '<div class="panel">' +
-        '<div class="panel-hdr"><span>Live-Vorschau (alle 4 PDFs)</span><div style="display:flex;gap:6px;"><button type="button" class="btn btn-xs" data-view="pdf">Athleten-PDF →</button><button type="button" class="btn btn-xs" data-view="briefing">Briefing →</button></div></div>' +
+        '<div class="panel-hdr"><div class="panel-title-wrap"><span>PDF-Vorschau</span><span class="panel-sub">Alle 4 Exporte</span></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-xs" data-view="pdf">Athleten-PDF →</button><button type="button" class="btn btn-xs" data-view="briefing">Briefing →</button></div></div>' +
         '<div class="panel-body brand-preview-stack">' +
           '<div class="brand-mini-card" style="border-left:5px solid ' + esc(pal.accent) + ';">' +
             '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Athleten-PDF · Trainingsplan</div><div class="brand-mini-title">' + esc(clubName) + '</div></div>' + logoTag + '</div>' +
