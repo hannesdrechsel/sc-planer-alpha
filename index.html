@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.10";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.11";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -11349,23 +11349,6 @@ if (typeof document !== "undefined") {
 
     var ctrl = '<div class="panel"><div class="panel-hdr">Coach-Steuerung & A4 PDF-Export</div><div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">' +
       '<div class="field"><label>PDF-Titel (anpassbar)</label><input type="text" id="pdf-in-title" placeholder="Standard: ' + esc(prof.settings.teamName || prof.label) + '" value="' + esc(prof.settings.pdfTitle || "") + '"></div>' +
-      '<div class="field"><label>Slogan / Motto (Athleten-PDF)</label><input type="text" id="pdf-in-slogan" placeholder="Leer lassen zum Ausblenden..." value="' + esc(getSessionSlogan(prof)) + '"></div>' +
-      (function(){
-        var aMode = (prof.settings && prof.settings.pdfAccentMode) || "auto";
-        var logoU = getLogoForProfile(prof);
-        var curPal = getPdfBrandPalette(prof, logoU);
-        return '<div class="field"><label>PDF-Akzentfarbe</label>' +
-          '<div style="display:flex;gap:6px;align-items:center;">' +
-            '<select id="pdf-sel-accent-mode" style="flex:1;">' +
-              '<option value="auto"' + (aMode === "auto" ? ' selected' : '') + '>Auto (Team-Logo)</option>' +
-              '<option value="neutral"' + (aMode === "neutral" ? ' selected' : '') + '>Neutral (Schwarz)</option>' +
-              '<option value="custom"' + (aMode === "custom" ? ' selected' : '') + '>Eigene Farbe</option>' +
-            '</select>' +
-            '<span id="pdf-auto-hex-badge" class="num" style="padding:3px 7px;border-radius:4px;font-size:10.5px;font-weight:800;border:1px solid #CBD5E1;background:' + curPal.accent + ';color:' + curPal.fg + ';white-space:nowrap;">' + esc(curPal.accent) + '</span>' +
-          '</div>' +
-          (aMode === "custom" ? '<input type="color" id="pdf-in-accent-color" value="' + esc(prof.settings.pdfAccentColor || curPal.accent) + '" style="margin-top:5px;width:100%;height:30px;padding:1px;border-radius:4px;border:1px solid #CBD5E1;cursor:pointer;">' : '') +
-        '</div>';
-      })() +
       '<div class="field"><label>1. Mesozyklus</label><select id="pdf-sel-meso"' + disMeso + '>' +
         (prof.blocks.length
           ? prof.blocks.map(function(b,i){ return '<option value="' + i + '" ' + (i===UI_STATE.pdfMeso?'selected':'') + '>' + esc(formatMesoOptionText(b, i, false)) + '</option>'; }).join("")
@@ -18022,16 +18005,6 @@ if (typeof document !== "undefined") {
       return;
     }
     if (t.id === "pdf-sel-cues") { UI_STATE.pdfShowCues = (t.value === "1"); renderAll(); return; }
-    if (t.id === "pdf-sel-accent-mode") {
-      prof.settings.pdfAccentMode = t.value;
-      if (t.value === "custom" && !prof.settings.pdfAccentColor) {
-        var curP = getPdfBrandPalette(prof, getLogoForProfile(prof));
-        prof.settings.pdfAccentColor = curP.accent;
-      }
-      saveState();
-      renderAll();
-      return;
-    }
 
     if (t.hasAttribute("data-pl")) {
       var pts = t.getAttribute("data-pl").split(":");
@@ -18521,49 +18494,11 @@ if (typeof document !== "undefined") {
       var pmSelAm = document.getElementById("prof-m-accent-mode");
       if (pmSelAm) pmSelAm.value = "custom";
     }
-    if (e.target && e.target.id === "pdf-in-slogan") {
-      var prSl = getActiveProfile();
-      if (!prSl.settings) prSl.settings = {};
-      prSl.settings.sessionSlogan = e.target.value;
-      saveState(true);
-      var slTrim = e.target.value.trim();
-      var sessHdrs = document.querySelectorAll(".a4-card .p3-hdr");
-      if (sessHdrs.length) {
-        sessHdrs.forEach(function(hdr){
-          var wr = hdr.querySelector(".p3-slogan-wrap");
-          if (!wr && slTrim) {
-            wr = document.createElement("div");
-            wr.className = "p3-slogan-wrap";
-            wr.innerHTML = '<div class="p3-slogan-stamp"><span></span></div>';
-            hdr.appendChild(wr);
-          }
-          if (wr) {
-            wr.style.display = slTrim ? "" : "none";
-            var sp = wr.querySelector(".p3-slogan-stamp > span");
-            if (sp) sp.textContent = slTrim;
-          }
-        });
-      } else {
-        document.querySelectorAll(".a4-card .p3-slogan-wrap").forEach(function(wr){
-          wr.style.display = slTrim ? "" : "none";
-          var sp = wr.querySelector(".p3-slogan-stamp > span");
-          if (sp) sp.textContent = slTrim;
-        });
-      }
-    }
     if (e.target && e.target.id === "micro-in-cal-slogan") {
       var prCs = getActiveProfile();
       if (!prCs.settings) prCs.settings = {};
       prCs.settings.calendarSlogan = e.target.value;
       saveState(true);
-    }
-    if (e.target && e.target.id === "pdf-in-accent-color") {
-      var prAc = getActiveProfile();
-      prAc.settings.pdfAccentMode = "custom";
-      prAc.settings.pdfAccentColor = e.target.value;
-      saveState(true);
-      var rgbAc = hexToRgb(e.target.value);
-      if (rgbAc) applyPdfPaletteToDom(computeBrandPaletteFromRgb(rgbAc.r, rgbAc.g, rgbAc.b));
     }
     if (e.target && e.target.id === "briefing-in-title") {
       var prB = getActiveProfile(); ensureV2Fields(prB);
