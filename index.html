@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.11";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.12";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -2027,8 +2027,13 @@ html.dark-mode .status-dot-wrap > select.pl-status-sel {
   width: 16px; height: 16px; border-radius: 999px; background: #FFFFFF;
   box-shadow: 0 1px 2px rgba(0,0,0,0.22); transition: transform 0.18s ease;
 }
-html.dark-mode .ui-switch { background: #F97316; }
-html.dark-mode .ui-switch-knob { transform: translateX(16px); }
+html.dark-mode .cmd-rail-theme-btn .ui-switch { background: #F97316; }
+html.dark-mode .cmd-rail-theme-btn .ui-switch-knob { transform: translateX(16px); }
+.tools-switch-row.is-on .ui-switch,
+[role="switch"][aria-checked="true"] .ui-switch { background: var(--accent, #F97316); }
+.tools-switch-row.is-on .ui-switch-knob,
+[role="switch"][aria-checked="true"] .ui-switch-knob { transform: translateX(16px); }
+html.dark-mode .tools-switch-row:not(.is-on) .ui-switch { background: #3F3F46; }
 
 /* ============================================================================
    COMPREHENSIVE DARK MODE (Obsidian Carbon/Zinc — Full Element Coverage)
@@ -3678,10 +3683,10 @@ html.has-brand-theme #app-rail .cmd-rail-theme-btn {
 html.has-brand-theme #app-rail .cmd-rail-theme-btn:hover {
   background: rgba(255, 255, 255, 0.14) !important;
 }
-html.dark-mode.has-brand-theme .ui-switch,
-html.dark-mode.has-brand-theme #app-rail .cmd-rail-theme-btn .ui-switch {
-  background: var(--brand-accent-dark, #3B82F6) !important;
-  border-color: var(--brand-accent-dark, #3B82F6) !important;
+html.dark-mode.has-brand-theme #app-rail .cmd-rail-theme-btn .ui-switch,
+html.has-brand-theme .tools-switch-row.is-on .ui-switch {
+  background: var(--accent, #3B82F6) !important;
+  border-color: var(--accent, #3B82F6) !important;
 }
 html.has-brand-theme #app-rail .cmd-rail-brand-sig {
   border-top-color: rgba(255, 255, 255, 0.10) !important;
