@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.5";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.6";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -514,7 +514,7 @@ select, select.cell-sel, .field select {
   display: flex; flex-direction: column;
 }
 .a4-mono-hdr {
-  background: #FFFFFF; padding: 22px 26px 16px; border-bottom: 2.5px solid #111827;
+  background: #FFFFFF; padding: 16px 22px 12px; border-bottom: 2.5px solid #111827;
 }
 .a4-mono-grid {
   display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: stretch;
@@ -539,13 +539,13 @@ select, select.cell-sel, .field select {
   border-left: 2px solid #111827; padding-left: 18px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
-.a4-mono-idtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.a4-mono-idtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .a4-mono-lbl {
   font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #64748B;
 }
 .a4-player-name { font-size: 16.5px; font-weight: 900; color: #111827; margin-top: 2px; }
 .a4-mono-status { font-size: 10.5px; font-weight: 600; color: #475569; margin-top: 2px; }
-.a4-mono-logo { height: 38px; max-width: 72px; width: auto; object-fit: contain; flex-shrink: 0; }
+.a4-mono-logo { height: 62px; max-width: 118px; width: auto; object-fit: contain; flex-shrink: 0; }
 .a4-mono-tele {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
   padding-top: 9px; margin-top: 8px; border-top: 1px solid #E2E8F0; font-size: 10.5px;
@@ -553,8 +553,8 @@ select, select.cell-sel, .field select {
 .a4-mono-tele span { display: block; font-size: 8.5px; color: #94A3B8; font-weight: 700; text-transform: uppercase; }
 
 .a4-sheet-body {
-  padding: 16px 26px 18px; background: #F8FAFC;
-  display: flex; flex-direction: column; gap: 10px; flex: 1;
+  padding: 12px 22px 14px; background: #F8FAFC;
+  display: flex; flex-direction: column; gap: 8px; flex: 1;
 }
 .a4-block-card {
   border: 1px solid #CBD5E1; border-radius: 10px; overflow: hidden; background: #FFFFFF;
@@ -565,16 +565,44 @@ select, select.cell-sel, .field select {
   display: flex; justify-content: space-between; align-items: center;
 }
 .a4-ex-row {
-  padding: 10px 14px; display: grid; grid-template-columns: 1fr 164px; gap: 12px; align-items: center;
+  padding: 7px 12px 8px; display: flex; flex-direction: column; gap: 5px;
 }
 .a4-ex-row + .a4-ex-row { border-top: 1px solid #E5E7EB; }
-.a4-ex-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.a4-ex-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.a4-ex-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .a4-blk-tag {
   font-size: 10.5px; font-weight: 800; color: #111827; background: #F1F5F9;
-  border: 1px solid #CBD5E1; padding: 2px 7px; border-radius: 4px;
+  border: 1px solid #CBD5E1; padding: 2px 7px; border-radius: 4px; flex-shrink: 0;
 }
 .a4-ex-name { font-size: 13.5px; font-weight: 800; color: #111827; }
-.a4-ex-meta { font-size: 10.5px; font-weight: 600; color: #64748B; margin-left: auto; }
+.a4-ex-meta { font-size: 10px; font-weight: 600; color: #64748B; }
+.a4-soll-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 6px;
+  padding: 3px 9px; font-size: 11px; color: #0F172A; white-space: nowrap; flex-shrink: 0;
+}
+.a4-soll-lbl {
+  font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B;
+}
+.a4-soll-val { font-weight: 900; color: #111827; font-size: 11.5px; }
+.a4-set-tbl {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  border: 1px solid #CBD5E1; border-radius: 6px; overflow: hidden; background: #FFFFFF;
+}
+.a4-set-tbl th, .a4-set-tbl td {
+  border: 1px solid #E2E8F0; padding: 3px 5px; font-size: 9.5px; text-align: center;
+  color: #334155; background: #FFFFFF;
+}
+.a4-set-tbl th {
+  background: #F8FAFC; color: #475569; font-weight: 800; font-size: 9px; letter-spacing: 0.03em;
+}
+.a4-set-tbl th.a4-set-lbl-col, .a4-set-tbl td.a4-set-lbl-col {
+  width: 78px; text-align: left; font-weight: 700; color: #475569; background: #F8FAFC;
+  padding-left: 7px; white-space: nowrap;
+}
+.a4-set-tbl td.a4-set-write { height: 16px; color: #CBD5E1; }
 .a4-set-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
 .a4-set-box {
   display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 7px;
@@ -597,6 +625,16 @@ select, select.cell-sel, .field select {
   padding: 8px 14px; display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 10px; font-size: 10.5px; color: #334155;
 }
+.a4-notes-box {
+  background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px;
+  padding: 8px 14px 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.a4-notes-lbl {
+  font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #475569;
+}
+.a4-notes-line {
+  border-bottom: 1px dotted #94A3B8; height: 15px; width: 100%;
+}
 .a4-r-circle {
   display: inline-flex; align-items: center; justify-content: center;
   width: 18px; height: 18px; border-radius: 999px; border: 1.25px solid #94A3B8;
@@ -607,18 +645,22 @@ select, select.cell-sel, .field select {
 }
 
 .a4-compact-page .a4-half {
-  border-bottom: 1.5px dashed #94A3B8; padding-bottom: 10px; margin-bottom: 10px;
+  border-bottom: 1.5px dashed #94A3B8; padding-bottom: 8px; margin-bottom: 8px;
 }
 .a4-compact-page .a4-half:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.a4-compact-page .a4-mono-hdr { padding: 10px 14px 8px; }
-.a4-compact-page .a4-title { font-size: 16px; margin: 4px 0; }
+.a4-compact-page .a4-mono-hdr { padding: 9px 14px 7px; }
+.a4-compact-page .a4-title { font-size: 15px; margin: 3px 0; }
 .a4-compact-page .a4-player-name { font-size: 13px; }
-.a4-compact-page .a4-mono-logo { height: 28px; }
-.a4-compact-page .a4-sheet-body { padding: 10px 14px; gap: 6px; }
-.a4-compact-page .a4-ex-row { padding: 6px 10px; grid-template-columns: 1fr 142px; }
-.a4-compact-page .a4-ex-name { font-size: 11.5px; }
+.a4-compact-page .a4-mono-logo { height: 44px; max-width: 84px; }
+.a4-compact-page .a4-sheet-body { padding: 8px 12px; gap: 6px; }
+.a4-compact-page .a4-ex-row { padding: 5px 10px 6px; gap: 4px; }
+.a4-compact-page .a4-ex-name { font-size: 11px; }
+.a4-compact-page .a4-set-tbl th, .a4-compact-page .a4-set-tbl td { padding: 2px 3px; font-size: 8.5px; }
+.a4-compact-page .a4-set-tbl td.a4-set-write { height: 14px; }
 .a4-compact-page .a4-load-val { font-size: 12px; }
-.a4-compact-page .a4-log-bar { padding: 5px 10px; font-size: 9.5px; }
+.a4-compact-page .a4-log-bar { padding: 5px 10px; font-size: 9px; }
+.a4-compact-page .a4-notes-box { padding: 5px 10px 6px; gap: 5px; }
+.a4-compact-page .a4-notes-line { height: 11px; }
 
 #print-mount { display: none; }
 @page { size: A4 portrait; margin: 8mm; }
@@ -635,7 +677,7 @@ select, select.cell-sel, .field select {
   .a4-card { border: 1px solid #CBD5E1; box-shadow: none; max-width: 100%; }
   .a4-landscape-card { border: 1px solid #D4D4D4; box-shadow: none; max-width: 100%; }
   .briefing-a4, .athlete-report-a4 { border: 1px solid #CBD5E1; box-shadow: none; max-width: 100%; }
-  #diag-modal-backdrop, #profile-modal-backdrop, #ex-modal-backdrop, #player-modal-backdrop, #bulk-player-modal-backdrop, #cmd-modal-backdrop, #template-modal-backdrop, #settings-modal-backdrop { display: none !important; }
+  #diag-modal-backdrop, #profile-modal-backdrop, #ex-modal-backdrop, #player-modal-backdrop, #bulk-player-modal-backdrop, #cmd-modal-backdrop, #template-modal-backdrop, #settings-modal-backdrop, #sess-ex-picker-modal-backdrop, #squad-import-modal-backdrop, #micro-day-modal-backdrop, #assign-modal-backdrop, #logic-modal-backdrop, #alpha-welcome-backdrop { display: none !important; }
   html, body { background: #FFFFFF !important; background-image: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
@@ -1284,7 +1326,7 @@ select, select.cell-sel, .field select {
 
 /* Smooth, Clean Transitions (Tabs, Modals, Popovers, Quick Search) */
 @keyframes viewEnter {
-  from { opacity: 0.94; transform: translateY(3px); }
+  from { opacity: 0.88; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes backdropFadeIn {
@@ -1304,7 +1346,7 @@ select, select.cell-sel, .field select {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 #view-content.view-anim {
-  animation: viewEnter 0.11s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: viewEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 #diag-modal-backdrop.open,
 #profile-modal-backdrop.open,
@@ -1316,6 +1358,8 @@ select, select.cell-sel, .field select {
 #assign-modal-backdrop.open,
 #template-modal-backdrop.open,
 #settings-modal-backdrop.open,
+#sess-ex-picker-modal-backdrop.open,
+#squad-import-modal-backdrop.open,
 #alpha-welcome-backdrop.open,
 #cmd-modal-backdrop.open {
   animation: backdropFadeIn 0.15s ease-out both;
@@ -1336,6 +1380,8 @@ select, select.cell-sel, .field select {
 #assign-modal-backdrop.open > div,
 #template-modal-backdrop.open > div,
 #settings-modal-backdrop.open > div,
+#sess-ex-picker-modal-backdrop.open > div,
+#squad-import-modal-backdrop.open > div,
 #alpha-welcome-backdrop.open > div {
   animation: modalPopIn 0.20s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1355,6 +1401,8 @@ select, select.cell-sel, .field select {
   #assign-modal-backdrop.open, #assign-modal-backdrop.open > div,
   #template-modal-backdrop.open, #template-modal-backdrop.open > div,
   #settings-modal-backdrop.open, #settings-modal-backdrop.open > div,
+  #sess-ex-picker-modal-backdrop.open, #sess-ex-picker-modal-backdrop.open > div,
+  #squad-import-modal-backdrop.open, #squad-import-modal-backdrop.open > div,
   #alpha-welcome-backdrop.open, #alpha-welcome-backdrop.open > div {
     animation: none !important;
   }
@@ -1476,7 +1524,7 @@ select, select.cell-sel, .field select {
 .pop-inline-lbl { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 /* Visual Calendar Board (Wochenplan) */
 .cal-board {
-  display: grid; grid-template-columns: repeat(7, minmax(158px, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(7, minmax(140px, 1fr)); gap: 8px;
 }
 .week-nav-group {
   display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; max-width: 100%;
@@ -1522,21 +1570,34 @@ select, select.cell-sel, .field select {
   display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700;
   padding: 2px 8px; border-radius: 999px; border: 1px solid transparent;
 }
-#micro-day-modal-backdrop, #logic-modal-backdrop {
+#micro-day-modal-backdrop {
   position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(2px);
   z-index: 120; display: none; align-items: center; justify-content: center; padding: 18px;
+}
+#logic-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(2px);
+  z-index: 975; display: none; align-items: flex-start; justify-content: center; padding: 8vh 18px 18px;
 }
 #micro-day-modal-backdrop.open, #logic-modal-backdrop.open { display: flex; }
 #micro-day-modal {
   background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
-  width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+  width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; overscroll-behavior: contain;
   box-shadow: 0 24px 60px rgba(15,23,42,0.22);
 }
 #logic-modal {
   background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
-  width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+  width: 100%; max-width: 720px; max-height: 84vh;
+  display: flex; flex-direction: column; overflow: hidden;
   box-shadow: 0 24px 60px rgba(15,23,42,0.22);
 }
+.logic-tabs-bar {
+  flex-shrink: 0; padding: 12px 20px; background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+}
+.logic-tabs-bar .subtab-bar {
+  margin-bottom: 0; display: flex; flex-wrap: nowrap; overflow-x: auto; width: fit-content; max-width: 100%;
+}
+.logic-tabs-bar .subtab-btn { white-space: nowrap; flex-shrink: 0; }
 .logic-card {
   background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px;
   padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
@@ -2083,27 +2144,61 @@ html.dark-mode #print-mount {
 }
 html.dark-mode .a4-card table.data-tbl th,
 html.dark-mode .briefing-a4 table.data-tbl th,
-html.dark-mode .athlete-report-a4 table.data-tbl th {
+html.dark-mode .athlete-report-a4 table.data-tbl th,
+html.dark-mode #print-mount table.data-tbl th {
   background: #F8FAFC !important; color: #475569 !important; border-bottom-color: #CBD5E1 !important;
 }
 html.dark-mode .a4-card table.data-tbl td,
 html.dark-mode .briefing-a4 table.data-tbl td,
-html.dark-mode .athlete-report-a4 table.data-tbl td {
+html.dark-mode .athlete-report-a4 table.data-tbl td,
+html.dark-mode #print-mount table.data-tbl td {
   color: #0F172A !important; border-bottom-color: #E2E8F0 !important; background: #FFFFFF !important;
 }
 html.dark-mode .a4-card table.data-tbl tbody tr:nth-child(even) td,
 html.dark-mode .briefing-a4 table.data-tbl tbody tr:nth-child(even) td,
-html.dark-mode .athlete-report-a4 table.data-tbl tbody tr:nth-child(even) td {
+html.dark-mode .athlete-report-a4 table.data-tbl tbody tr:nth-child(even) td,
+html.dark-mode #print-mount table.data-tbl tbody tr:nth-child(even) td {
   background: #F8FAFC !important; color: #0F172A !important;
 }
-html.dark-mode .briefing-a4 > div[style*="background:#F8FAFC"] {
+html.dark-mode .briefing-a4 > div[style*="background:#F8FAFC"],
+html.dark-mode .athlete-report-a4 > div[style*="background:#F8FAFC"],
+html.dark-mode #print-mount .athlete-report-a4 > div[style*="background:#F8FAFC"],
+html.dark-mode #print-mount .briefing-a4 > div[style*="background:#F8FAFC"] {
   background: #F8FAFC !important; color: #0F172A !important;
 }
-html.dark-mode .briefing-a4 .briefing-sec-hdr { color: #0F172A !important; border-bottom-color: #111827 !important; }
-html.dark-mode .briefing-a4 .briefing-kpi-row { background: #F8FAFC !important; border-bottom-color: #E2E8F0 !important; }
+html.dark-mode .briefing-a4 .briefing-sec-hdr,
+html.dark-mode .athlete-report-a4 .briefing-sec-hdr,
+html.dark-mode #print-mount .briefing-sec-hdr { color: #0F172A !important; border-bottom-color: #111827 !important; }
+html.dark-mode .briefing-a4 .briefing-kpi-row,
+html.dark-mode .athlete-report-a4 .briefing-kpi-row,
+html.dark-mode #print-mount .briefing-kpi-row { background: #F8FAFC !important; border-bottom-color: #E2E8F0 !important; }
 html.dark-mode .briefing-a4 .briefing-kpi-box,
-html.dark-mode .briefing-a4 .briefing-week-cell { background: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
-html.dark-mode .briefing-a4 .briefing-kpi-box b { color: #111827 !important; }
+html.dark-mode .briefing-a4 .briefing-week-cell,
+html.dark-mode .athlete-report-a4 .briefing-kpi-box,
+html.dark-mode .athlete-report-a4 .asym-card,
+html.dark-mode #print-mount .briefing-kpi-box,
+html.dark-mode #print-mount .briefing-week-cell,
+html.dark-mode #print-mount .asym-card { background: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+html.dark-mode .briefing-a4 .briefing-kpi-box b,
+html.dark-mode .athlete-report-a4 .briefing-kpi-box b,
+html.dark-mode #print-mount .briefing-kpi-box b { color: #111827 !important; }
+html.dark-mode .athlete-report-a4 .asym-card-hdr,
+html.dark-mode #print-mount .asym-card-hdr { color: #334155 !important; }
+html.dark-mode .athlete-report-a4 .asym-vals,
+html.dark-mode #print-mount .asym-vals { color: #0F172A !important; }
+html.dark-mode #print-mount .a4-sheet-body { background: #F8FAFC !important; color: #0F172A !important; }
+html.dark-mode #print-mount .a4-block-card,
+html.dark-mode #print-mount .a4-log-bar,
+html.dark-mode #print-mount .a4-notes-box { background: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+html.dark-mode #print-mount .a4-block-hdr { background: #F1F5F9 !important; color: #1E293B !important; border-bottom-color: #CBD5E1 !important; }
+html.dark-mode #print-mount .a4-load-box,
+html.dark-mode #print-mount .a4-set-box,
+html.dark-mode #print-mount .a4-week-col-hdr { background: #F8FAFC !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+html.dark-mode #print-mount .a4-week-grid { background: #FFFFFF !important; border-top-color: #111827 !important; }
+html.dark-mode #print-mount .a4-set-tbl th,
+html.dark-mode #print-mount .a4-set-tbl td { background: #FFFFFF !important; color: #334155 !important; border-color: #E2E8F0 !important; }
+html.dark-mode #print-mount .a4-set-tbl th,
+html.dark-mode #print-mount .a4-set-tbl td.a4-set-lbl-col { background: #F8FAFC !important; color: #475569 !important; }
 
 /* Dark Mode: Mesocycle & Session Strips, Picker, Athlete IDs, Asymmetry, Briefing Controls */
 html.dark-mode .meso-strip {
@@ -2201,15 +2296,15 @@ html.dark-mode #print-mount .pill.has-tag-vars {
   border: 1px solid color-mix(in srgb, var(--tag-acc) 35%, transparent) !important;
   border-left: 3px solid var(--tag-acc) !important;
 }
-html.dark-mode .a4-card .pill.badge-good, html.dark-mode .briefing-a4 .pill.badge-good, html.dark-mode #print-mount .pill.badge-good,
-html.dark-mode .a4-card .pill.badge-deload, html.dark-mode .briefing-a4 .pill.badge-deload, html.dark-mode #print-mount .pill.badge-deload {
+html.dark-mode .a4-card .pill.badge-good, html.dark-mode .briefing-a4 .pill.badge-good, html.dark-mode .athlete-report-a4 .pill.badge-good, html.dark-mode #print-mount .pill.badge-good,
+html.dark-mode .a4-card .pill.badge-deload, html.dark-mode .briefing-a4 .pill.badge-deload, html.dark-mode .athlete-report-a4 .pill.badge-deload, html.dark-mode #print-mount .pill.badge-deload {
   background: #D1FAE5 !important; color: #065F46 !important; border: 1px solid #A7F3D0 !important; border-left: 3px solid #10B981 !important;
 }
-html.dark-mode .a4-card .pill.badge-warn, html.dark-mode .briefing-a4 .pill.badge-warn, html.dark-mode #print-mount .pill.badge-warn {
+html.dark-mode .a4-card .pill.badge-warn, html.dark-mode .briefing-a4 .pill.badge-warn, html.dark-mode .athlete-report-a4 .pill.badge-warn, html.dark-mode #print-mount .pill.badge-warn {
   background: #FEF3C7 !important; color: #92400E !important; border: 1px solid #FDE68A !important; border-left: 3px solid #F59E0B !important;
 }
-html.dark-mode .a4-card .pill.badge-high, html.dark-mode .briefing-a4 .pill.badge-high, html.dark-mode #print-mount .pill.badge-high,
-html.dark-mode .a4-card .pill.badge-bad, html.dark-mode .briefing-a4 .pill.badge-bad, html.dark-mode #print-mount .pill.badge-bad {
+html.dark-mode .a4-card .pill.badge-high, html.dark-mode .briefing-a4 .pill.badge-high, html.dark-mode .athlete-report-a4 .pill.badge-high, html.dark-mode #print-mount .pill.badge-high,
+html.dark-mode .a4-card .pill.badge-bad, html.dark-mode .briefing-a4 .pill.badge-bad, html.dark-mode .athlete-report-a4 .pill.badge-bad, html.dark-mode #print-mount .pill.badge-bad {
   background: #FEE2E2 !important; color: #991B1B !important; border: 1px solid #FECACA !important; border-left: 3px solid #DC2626 !important;
 }
 
@@ -2235,8 +2330,55 @@ html.dark-mode #template-modal,
 html.dark-mode #settings-modal,
 html.dark-mode #micro-day-modal,
 html.dark-mode #assign-modal,
-html.dark-mode #logic-modal {
+html.dark-mode #logic-modal,
+html.dark-mode #sess-ex-picker-modal,
+html.dark-mode #squad-import-modal {
   background: #141414; border-color: rgba(255, 255, 255, 0.14); color: #F0F0F0;
+}
+html.dark-mode .logic-tabs-bar {
+  background: #181818; border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+html.dark-mode .ex-jump-toggle {
+  background: #181818; border-color: rgba(255, 255, 255, 0.14); color: #F0F0F0;
+}
+html.dark-mode .ex-jump-toggle span { color: #F0F0F0; }
+html.dark-mode .diag-live-bar {
+  background: #1A1A1A; border-color: rgba(255, 255, 255, 0.12); color: #D4D4D4;
+}
+html.dark-mode .st-add-box {
+  background: #181818; border-color: rgba(255, 255, 255, 0.12);
+}
+html.dark-mode input.tinted-input {
+  background-color: color-mix(in srgb, var(--tag-acc, #64748B) 16%, #141414) !important;
+  border: 1px solid color-mix(in srgb, var(--tag-acc, #9E9E9E) 74%, #FFFFFF) !important;
+  border-left: 3px solid color-mix(in srgb, var(--tag-acc, #9E9E9E) 86%, #FFFFFF) !important;
+  color: color-mix(in srgb, var(--tag-acc, #D4D4D4) 24%, #FFFFFF) !important;
+}
+html.dark-mode .assign-pl-item {
+  background: #1A1A1A; border-color: rgba(255, 255, 255, 0.12); color: #E5E5E5;
+}
+html.dark-mode .assign-pl-item:hover {
+  background: #242424; border-color: rgba(255, 255, 255, 0.22);
+}
+html.dark-mode .assign-pl-item.is-checked {
+  background: rgba(249, 115, 22, 0.16); border-color: #F97316; color: #F4F4F4;
+}
+html.dark-mode .assign-indiv-hdr { color: #C4B5FD; }
+html.dark-mode .assign-indiv-box {
+  background: rgba(124, 58, 237, 0.16); border-color: rgba(167, 139, 250, 0.38); color: #EDE9FE;
+}
+html.dark-mode .assign-info-box {
+  background: #1A1A1A; border-color: rgba(255, 255, 255, 0.10); color: #D4D4D4;
+}
+html.dark-mode .cal-ev-card.cal-ev-custom {
+  background: color-mix(in srgb, var(--tag-acc, #64748B) 16%, #141414) !important;
+  border-color: color-mix(in srgb, var(--tag-acc, #9E9E9E) 42%, rgba(255, 255, 255, 0.12)) !important;
+  border-left-color: var(--tag-acc, #9E9E9E) !important;
+}
+html.dark-mode .load-pill-opt.has-tag-acc {
+  background: color-mix(in srgb, var(--tag-acc, #64748B) 16%, #111111) !important;
+  border-color: color-mix(in srgb, var(--tag-acc, #9E9E9E) 76%, #FFFFFF) !important;
+  color: color-mix(in srgb, var(--tag-acc, #D4D4D4) 24%, #FFFFFF) !important;
 }
 html.dark-mode .diag-modal-hdr,
 html.dark-mode .diag-modal-footer {
@@ -2351,7 +2493,7 @@ html.dark-mode .briefing-a4 [style*="color:#4B5563"] { color: #4B5563 !important
   border-radius: 6px;
 }
 .st-add-grid {
-  display: grid; grid-template-columns: 1.5fr 1fr 0.7fr 1.1fr 1.1fr 0.9fr 0.6fr auto;
+  display: grid; grid-template-columns: 1.5fr 1fr 0.7fr 1.15fr 1.25fr 1.05fr 0.65fr auto;
   gap: 8px; align-items: end;
 }
 @media (max-width: 900px) { .st-add-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -2590,6 +2732,196 @@ html.dark-mode .ex-pg-btn.active {
   #save-status-badge { display: none; }
 }
 
+/* === Modal Scroll Lock, Cohesive UI Icons, Presets & New Modals === */
+html.modal-open, body.modal-open { overflow: hidden; }
+.diag-modal-body, .cmd-list, #micro-day-modal, #assign-modal, #logic-modal { overscroll-behavior: contain; }
+.ui-ico { display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+.tools-menu-item svg, .pop-item svg, .btn svg { flex-shrink: 0; }
+.kpi-val-flex { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.kpi-val-flex .pill { font-size: 11px; line-height: 1.25; }
+
+/* Assign Modal semantic boxes */
+.assign-indiv-hdr { font-size: 11.5px; font-weight: 700; color: #5B21B6; margin-bottom: 6px; }
+.assign-indiv-box {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px; border-radius: 6px; background: #F5F3FF; border: 1px solid #DDD6FE;
+  margin-bottom: 5px; font-size: 12px; color: #1E1B4B;
+}
+.assign-info-box {
+  padding: 12px; border-radius: 8px; background: #F1F5F9; border: 1px solid var(--border);
+  font-size: 12.5px; color: var(--ink-sub); line-height: 1.45;
+}
+
+/* Micro Day Modal semantic boxes */
+.mday-item-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border);
+  border-left: 4px solid var(--tag-acc, #64748B);
+  background: color-mix(in srgb, var(--tag-acc, #64748B) 8%, #FFFFFF);
+}
+.mday-item-time { font-size: 11px; font-weight: 700; color: var(--ink-sub); }
+.mday-item-badge {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  background: #FFFFFF; color: var(--tag-acc, #334155);
+  border: 1px solid color-mix(in srgb, var(--tag-acc, #64748B) 35%, transparent);
+}
+.mday-item-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.mday-item-desc { font-size: 11px; color: var(--ink-sub); }
+.mday-composer {
+  padding: 12px; border-radius: 9px; background: #F8FAFC; border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 9px; margin-top: 6px;
+}
+.mday-tagmgr {
+  margin-top: 8px; padding: 10px; border-radius: 8px; background: #FFFFFF;
+  border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px;
+}
+html.dark-mode .mday-item-row {
+  background: color-mix(in srgb, var(--tag-acc, #64748B) 14%, #181818);
+  border-color: rgba(255, 255, 255, 0.10); border-left-color: var(--tag-acc, #9E9E9E);
+}
+html.dark-mode .mday-item-badge {
+  background: #141414; color: color-mix(in srgb, var(--tag-acc, #D4D4D4) 24%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--tag-acc, #9E9E9E) 65%, #FFFFFF);
+}
+html.dark-mode .mday-composer { background: #1A1A1A; border-color: rgba(255, 255, 255, 0.10); }
+html.dark-mode .mday-tagmgr { background: #141414; border-color: rgba(255, 255, 255, 0.10); }
+
+/* Diagnostics Preset Batteries vs Individual Tests */
+.diag-presets-box {
+  padding: 10px 12px; border-radius: 8px; background: #F8FAFC;
+  border: 1px solid var(--border); margin-bottom: 10px;
+}
+.diag-presets-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px;
+}
+.diag-presets-lbl {
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-muted); display: inline-flex; align-items: center; gap: 5px;
+}
+.diag-presets-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.diag-preset-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+  border: 1px solid #FDBA74; background: #FFF7ED; color: #C2410C;
+  cursor: pointer; transition: all 0.12s ease;
+}
+.diag-preset-btn:hover { background: #FFEDD5; border-color: #F97316; }
+html.dark-mode .diag-presets-box {
+  background: #1A1A1A; border-color: rgba(255, 255, 255, 0.10);
+}
+html.dark-mode .diag-preset-btn {
+  background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.45); color: #FDBA74;
+}
+html.dark-mode .diag-preset-btn:hover {
+  background: rgba(249, 115, 22, 0.24); border-color: #F97316; color: #FED7AA;
+}
+
+/* Fixed-Top Exercise Inspector (transform-based scroll follow) */
+@media (min-width: 920px) {
+  .ex-inspector-panel {
+    will-change: transform;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+}
+
+/* Mesocycle Minimal Visual Overview */
+.meso-ov-kpis {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  padding: 14px 18px 0;
+}
+.meso-ov-kpi {
+  background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+}
+.meso-ov-kpi-lbl {
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.meso-ov-kpi-val {
+  font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.25;
+}
+.meso-ov-kpi-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+.meso-wk-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+  padding: 14px 18px 18px;
+}
+.meso-wk-card {
+  background: #FFFFFF; border: 1px solid var(--border); border-radius: 9px;
+  padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.meso-wk-card.is-deload { border-top: 3px solid #10B981; }
+.meso-wk-card.is-peak { border-top: 3px solid var(--accent); }
+.meso-wk-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+}
+.meso-wk-title { font-size: 13px; font-weight: 800; color: var(--ink); }
+.meso-wk-kw { font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-left: 4px; }
+.meso-wk-bar-grp { display: flex; flex-direction: column; gap: 5px; }
+.meso-wk-bar-row { display: flex; flex-direction: column; gap: 2px; }
+.meso-wk-bar-meta {
+  display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--ink-sub);
+}
+.meso-wk-bar-track {
+  width: 100%; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden;
+}
+.meso-wk-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.meso-wk-bar-fill.is-cont { background: #64748B; }
+.meso-wk-target {
+  font-size: 11px; font-weight: 600; color: var(--ink-muted);
+  padding-top: 5px; border-top: 1px solid #EEF2F6;
+}
+.meso-wk-ev {
+  font-size: 10.5px; color: var(--ink-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.dark-mode .tpl-warn-box {
+  background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.40);
+  border-left-color: #F97316; color: #FED7AA;
+}
+html.dark-mode .tpl-preview-chip {
+  background: #1F1F1F; border-color: rgba(255, 255, 255, 0.12); color: #F0F0F0;
+}
+html.dark-mode .meso-ov-kpi { background: #181818; border-color: rgba(255, 255, 255, 0.09); }
+html.dark-mode .meso-wk-card { background: #1A1A1A; border-color: rgba(255, 255, 255, 0.09); }
+.meso-wk-card select.cell-sel { padding: 4px 22px 4px 8px; font-size: 11px; }
+html.dark-mode .meso-wk-bar-track { background: #2B2B2B; }
+html.dark-mode .meso-wk-bar-fill.is-cont { background: #9E9E9E; }
+html.dark-mode .meso-wk-target { border-top-color: rgba(255, 255, 255, 0.08); }
+@media (max-width: 900px) { .meso-ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Session Exercise Picker Modal & Season Squad Import Modal */
+#sess-ex-picker-modal-backdrop, #squad-import-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(2px);
+  z-index: 970; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+#sess-ex-picker-modal-backdrop.open, #squad-import-modal-backdrop.open { display: flex; }
+#sess-ex-picker-modal {
+  background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px;
+  max-width: 620px; width: 100%; max-height: 86vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+}
+#squad-import-modal {
+  background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px;
+  max-width: 620px; width: 100%; max-height: 88vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+}
+.sess-modal-pick-list {
+  max-height: 46vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;
+}
+.sess-modal-pick-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border: none; border-bottom: 1px solid #EEF2F6; background: transparent;
+  text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+}
+.sess-modal-pick-item:last-child { border-bottom: none; }
+.sess-modal-pick-item:hover { background: #F1F5F9; }
+.sess-modal-pick-item.is-cur { background: #FFF7ED; box-shadow: inset 3px 0 0 var(--accent); }
+html.dark-mode .sess-modal-pick-list { border-color: rgba(255, 255, 255, 0.10); }
+html.dark-mode .sess-modal-pick-item { border-bottom-color: rgba(255, 255, 255, 0.06); }
+html.dark-mode .sess-modal-pick-item:hover { background: #242424; }
+html.dark-mode .sess-modal-pick-item.is-cur { background: rgba(249, 115, 22, 0.16); }
+
 </style>
 </head>
 <body>
@@ -2618,6 +2950,8 @@ html.dark-mode .ex-pg-btn.active {
 <div id="micro-day-modal-backdrop" role="dialog" aria-modal="true" aria-label="Kalendertag bearbeiten"><div id="micro-day-modal"></div></div>
 <div id="assign-modal-backdrop" role="dialog" aria-modal="true" aria-label="Trainings-Zuweisung"><div id="assign-modal"></div></div>
 <div id="logic-modal-backdrop" role="dialog" aria-modal="true" aria-label="Berechnungslogik und Formeln"><div id="logic-modal"></div></div>
+<div id="sess-ex-picker-modal-backdrop" role="dialog" aria-modal="true" aria-label="Übung für Einheit wählen"><div id="sess-ex-picker-modal"></div></div>
+<div id="squad-import-modal-backdrop" role="dialog" aria-modal="true" aria-label="Kader aus anderer Saison übernehmen"><div id="squad-import-modal"></div></div>
 <div id="alpha-welcome-backdrop" role="dialog" aria-modal="true" aria-label="Willkommen zur S&amp;C Planer Alpha"><div id="alpha-welcome-modal"></div></div>
 <div id="pwa-update-banner" role="status" aria-live="polite">
   <span>Neue Version verfügbar</span>
@@ -2653,14 +2987,14 @@ html.dark-mode .ex-pg-btn.active {
           </button>
           <div class="tools-dropdown" id="tools-dropdown">
             <button type="button" class="tools-menu-item tools-switch-row" id="btn-toggle-darkmode" role="switch" aria-checked="false">
-              <span style="display:inline-flex;align-items:center;gap:8px;"><span>☾</span><span>Dark Mode</span></span>
+              <span style="display:inline-flex;align-items:center;gap:8px;"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark Mode</span></span>
               <span class="ui-switch" aria-hidden="true"><span class="ui-switch-knob"></span></span>
             </button>
             <div class="tools-menu-sep"></div>
-            <button class="tools-menu-item" id="btn-open-logic-modal">ℹ Berechnungslogik &amp; Formeln</button>
-            <button class="tools-menu-item" id="btn-open-settings-focuses">⚙ Trainingsphasen &amp; Fokus</button>
-            <button class="tools-menu-item" id="btn-open-settings-phases">⚙ Phasen-Vorlagen verwalten</button>
-            <button class="tools-menu-item" id="btn-open-settings-diag">⚙ Diagnostik-Tests anpassen</button>
+            <button class="tools-menu-item" id="btn-open-logic-modal"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Berechnungslogik &amp; Formeln</span></button>
+            <button class="tools-menu-item" id="btn-open-settings-focuses"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>Trainingsphasen &amp; Fokus</span></button>
+            <button class="tools-menu-item" id="btn-open-settings-phases"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Phasen-Vorlagen verwalten</span></button>
+            <button class="tools-menu-item" id="btn-open-settings-diag"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Diagnostik-Tests anpassen</span></button>
           </div>
         </div>
         <div class="tools-menu-wrap" id="backup-menu-wrap">
@@ -5915,7 +6249,7 @@ function buildBriefingPlainText(profile, refIsoDate) {
 }
 
 function svgZScoreBarChart(title, profData) {
-  var W = 540, H = 290, padL = 104, padR = 122, padT = 30, padB = 26;
+  var W = 570, H = 290, padL = 104, padR = 152, padT = 30, padB = 26;
   var plotW = W - padL - padR, plotH = H - padT - padB;
   var metrics = profData.zMetrics || [];
   var n = metrics.length || 1;
@@ -6293,7 +6627,7 @@ function buildDiagRecordFromModal(draft, appState) {
 }
 
 var WORKFLOW_NAV_STAGES = [
-  { id: "overview",   num: "★", title: "Überblick",  sequential: false, tabs: [["dashboard", "Dashboard"]] },
+  { id: "overview",   num: "",  title: "Überblick",  sequential: false, tabs: [["dashboard", "Dashboard"]] },
   { id: "basis",      num: "1", title: "Basis (S&C)", sequential: false, tabs: [["players", "Kader & Spieler"], ["exercises", "Übungsbibliothek"]] },
   { id: "planning",   num: "2", title: "Planung",    sequential: true,  tabs: [["makrozyklus", "Makrozyklus"], ["meso", "Mesozyklus"], ["microcycle", "Wochenplan (Mo–So)"], ["sessions", "Einheiten"]] },
   { id: "monitoring", num: "3", title: "Monitoring", sequential: false, tabs: [["monitoring", "Load & Wellness"], ["diagnostics", "Diagnostik"]] },
@@ -6440,6 +6774,7 @@ function extractSeasonBucketFromProfile(profile) {
     planMode: s.planMode || "Team-Spielplan (Standard)",
     selectedPlayer: s.selectedPlayer || "",
     pdfTitle: s.pdfTitle || "",
+    players: clone(profile.players || []),
     blocks: clone(profile.blocks || []),
     gamesPerWeek: clone(profile.gamesPerWeek || []),
     events: clone(profile.events || []),
@@ -6469,6 +6804,7 @@ function applySeasonBucketToProfile(profile, seasonKey, bucket) {
   profile.settings.planMode = bucket.planMode || "Team-Spielplan (Standard)";
   profile.settings.selectedPlayer = bucket.selectedPlayer || "";
   profile.settings.pdfTitle = bucket.pdfTitle || "";
+  if (Array.isArray(bucket.players)) profile.players = clone(bucket.players);
   profile.blocks = clone(bucket.blocks || []);
   profile.gamesPerWeek = clone(bucket.gamesPerWeek || []);
   profile.events = clone(bucket.events || []);
@@ -6513,6 +6849,7 @@ function switchProfileSeason(profile, targetSeason, embeddedState) {
       planMode: "Team-Spielplan (Standard)",
       selectedPlayer: "",
       pdfTitle: "",
+      players: [],
       blocks: [],
       gamesPerWeek: tpl.gamesPerWeek,
       events: tpl.events,
@@ -7403,6 +7740,83 @@ function clearProfileCoachInputs(profile) {
   return profile;
 }
 
+function listImportableSquadSeasons(profile) {
+  if (!profile || !profile.seasons || typeof profile.seasons !== "object") return [];
+  var curSeason = getProfileSeason(profile);
+  var out = [];
+  var keys = Object.keys(profile.seasons);
+  for (var i = 0; i < keys.length; i++) {
+    var sk = keys[i];
+    if (sk === curSeason) continue;
+    var b = profile.seasons[sk];
+    if (!b || !Array.isArray(b.players) || !b.players.length) continue;
+    var validPlayers = b.players.filter(function(p) { return p && p.name; });
+    if (!validPlayers.length) continue;
+    out.push({ season: sk, count: validPlayers.length, players: validPlayers });
+  }
+  out.sort(function(a, b) { return String(b.season).localeCompare(String(a.season)); });
+  return out;
+}
+
+function importSquadFromSeason(profile, sourceSeason, options) {
+  if (!profile || !sourceSeason || !profile.seasons || !profile.seasons[sourceSeason]) {
+    return { ok: false, imported: 0, skipped: 0, error: "Quell-Saison nicht gefunden." };
+  }
+  var srcPlayers = Array.isArray(profile.seasons[sourceSeason].players)
+    ? profile.seasons[sourceSeason].players.filter(function(p) { return p && p.name; })
+    : [];
+  if (!srcPlayers.length) {
+    return { ok: false, imported: 0, skipped: 0, error: "Keine Athleten in dieser Saison vorhanden." };
+  }
+  var opts = options || {};
+  var mode = opts.mode === "replace" ? "replace" : "merge";
+  var resetStatus = opts.resetStatus !== false;
+  var selNames = Array.isArray(opts.selectedNames) ? opts.selectedNames : null;
+  var selSet = null;
+  if (selNames) {
+    selSet = {};
+    for (var si = 0; si < selNames.length; si++) selSet[String(selNames[si]).toLowerCase()] = true;
+  }
+  if (!Array.isArray(profile.players)) profile.players = [];
+  var targetList = mode === "replace" ? [] : profile.players.slice();
+  var existingNames = {};
+  var existingIds = {};
+  for (var ei = 0; ei < targetList.length; ei++) {
+    if (targetList[ei] && targetList[ei].name) existingNames[targetList[ei].name.trim().toLowerCase()] = true;
+    if (targetList[ei] && targetList[ei].id) existingIds[targetList[ei].id.trim().toUpperCase()] = true;
+  }
+  var imported = 0;
+  var skipped = 0;
+  var nextNum = targetList.length + 1;
+  for (var i = 0; i < srcPlayers.length; i++) {
+    var sp = srcPlayers[i];
+    var nmKey = String(sp.name || "").trim().toLowerCase();
+    if (!nmKey) continue;
+    if (selSet && !selSet[nmKey]) continue;
+    if (existingNames[nmKey]) { skipped++; continue; }
+    var cp = clone(sp);
+    if (resetStatus) {
+      cp.status = "Voll belastbar (Team)";
+      cp.active = true;
+    }
+    var curId = String(cp.id || "").trim().toUpperCase();
+    if (!curId || existingIds[curId]) {
+      var genId;
+      do {
+        genId = "ATH-" + ("0" + nextNum).slice(-2);
+        nextNum++;
+      } while (existingIds[genId]);
+      cp.id = genId;
+    }
+    existingNames[nmKey] = true;
+    existingIds[String(cp.id).toUpperCase()] = true;
+    targetList.push(cp);
+    imported++;
+  }
+  profile.players = targetList;
+  return { ok: true, imported: imported, skipped: skipped };
+}
+
 function buildCommandPaletteItems(appState, profile, queryStr) {
   var q = String(queryStr || "").trim().toLowerCase();
   var all = [];
@@ -7422,24 +7836,14 @@ function buildCommandPaletteItems(appState, profile, queryStr) {
     }
   }
 
+  var isDarkNow = (typeof document !== "undefined" && document.documentElement && document.documentElement.classList.contains("dark-mode"));
   var quickActions = [
     { id: "act_pl", title: "+ Athlet erfassen", meta: "Kader & Spieler", actionType: "open-player-modal", payload: "" },
-    { id: "act_bulk", title: "Kader per Liste / Excel importieren", meta: "Schnell-Import", actionType: "open-bulk-players", payload: "" },
-    { id: "act_diag", title: "+ Diagnostik-Messung erfassen", meta: "Tests & Werte", actionType: "open-diag-modal", payload: "" },
+    { id: "act_sess", title: "+ Neue Trainingseinheit", meta: "Einheiten-Planer", actionType: "create-session", payload: "" },
     { id: "act_ex", title: "+ Neue Übung anlegen", meta: "Übungsbibliothek", actionType: "open-ex-modal", payload: "" },
-    { id: "act_prof", title: "+ Eigenes Team / Spieler-Profil", meta: "Profil & Logo", actionType: "open-profile-modal", payload: "" }
+    { id: "act_diag", title: "+ Diagnostik-Messung erfassen", meta: "Tests & Werte", actionType: "open-diag-modal", payload: "" },
+    { id: "act_theme", title: isDarkNow ? "Light Mode aktivieren" : "Dark Mode aktivieren", meta: "Design · Hell / Dunkel · Theme", actionType: "toggle-theme", payload: "" }
   ];
-  var avSeas = getAvailableSeasons();
-  for (var svi = 0; svi < avSeas.length; svi++) {
-    all.push({
-      id: "seas_" + avSeas[svi],
-      group: "Saison",
-      title: "Saison " + avSeas[svi] + " öffnen",
-      meta: avSeas[svi] === getProfileSeason(profile) ? "Aktive Saison" : "Wechseln",
-      actionType: "switch-season",
-      payload: avSeas[svi]
-    });
-  }
   for (var ai = 0; ai < quickActions.length; ai++) {
     all.push({
       id: quickActions[ai].id,
@@ -7456,57 +7860,11 @@ function buildCommandPaletteItems(appState, profile, queryStr) {
     var pl = players[pi];
     all.push({
       id: "pl_prof_" + pi,
-      group: "Athleten-Profil",
-      title: pl.name + " — Athleten-Profil",
+      group: "Athleten-Profile",
+      title: pl.name,
       meta: (pl.position || "Kader") + " · " + (pl.status || "Voll belastbar"),
       actionType: "athlete-profile",
       payload: pl.name
-    });
-    all.push({
-      id: "pl_sess_" + pi,
-      group: "Kader (Einzel-Plan)",
-      title: pl.name + " — Einheiten planen",
-      meta: (pl.position || "Kader") + " · " + (pl.status || "Voll belastbar"),
-      actionType: "athlete-session",
-      payload: pl.name
-    });
-    all.push({
-      id: "pl_diag_" + pi,
-      group: "Kader (Diagnostik)",
-      title: pl.name + " — Diagnostik & Profil",
-      meta: (pl.position || "Kader") + (pl.backSquat ? (" · Squat " + pl.backSquat + " kg") : ""),
-      actionType: "athlete-diag",
-      payload: pl.name
-    });
-  }
-
-  var blocks = (profile && Array.isArray(profile.blocks)) ? profile.blocks : [];
-  for (var bi = 0; bi < blocks.length; bi++) {
-    var b = blocks[bi];
-    all.push({
-      id: "meso_" + bi,
-      group: "Mesozyklen",
-      title: "Meso " + (bi + 1) + (b.title ? (": " + b.title) : ""),
-      meta: (b.phase || "Offen") + (b.weeks ? (" · " + b.weeks + " Wo") : ""),
-      actionType: "open-meso-sessions",
-      payload: bi
-    });
-  }
-
-  var profOrder = (appState && Array.isArray(appState.profileOrder)) ? appState.profileOrder : [];
-  var addedProfs = 0;
-  for (var ki = 0; ki < profOrder.length; ki++) {
-    var pr = appState.profiles[profOrder[ki]];
-    if (!pr) continue;
-    if (!q && addedProfs >= 6 && pr.isBuiltIn) continue;
-    addedProfs++;
-    all.push({
-      id: "prof_" + pr.id,
-      group: "Ligen & Teams",
-      title: pr.label + " wechseln",
-      meta: (pr.sport || "") + " · " + (pr.sex || pr.genderTier || ""),
-      actionType: "switch-profile",
-      payload: pr.id
     });
   }
 
@@ -7516,7 +7874,7 @@ function buildCommandPaletteItems(appState, profile, queryStr) {
     var it = all[fi];
     var hay = (it.title + " " + it.meta + " " + it.group).toLowerCase();
     if (hay.indexOf(q) !== -1) filtered.push(it);
-    if (filtered.length >= 35) break;
+    if (filtered.length >= 30) break;
   }
   return filtered;
 }
@@ -7875,7 +8233,7 @@ if (typeof document !== "undefined") {
       } else {
         badge.classList.add("save-err");
         badge.setAttribute("title", "Speicherfehler (" + saveErrMsg + ") — bitte über Backup ▾ → JSON Backup exportieren sichern.");
-        badge.textContent = "⚠ Speicherfehler — JSON sichern";
+        badge.innerHTML = UI_ICONS.alertTriangle + " Speicherfehler — JSON sichern";
       }
     };
     if (lsOk) updateSaveBadge(true, false);
@@ -8158,6 +8516,50 @@ if (typeof document !== "undefined") {
     return svg;
   }
 
+  var UI_ICONS = {
+    users: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    user: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    zap: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    fileText: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    calendar: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    settings: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    sliders: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+    edit: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    star: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    copy: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    grid: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+    search: '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    alertTriangle: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    download: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    layers: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+  };
+
+  function syncModalScrollLock() {
+    if (typeof document === "undefined") return;
+    var anyOpen = Boolean(document.querySelector('[role="dialog"].open'));
+    document.documentElement.classList.toggle("modal-open", anyOpen);
+    if (document.body) document.body.classList.toggle("modal-open", anyOpen);
+  }
+
+  var _exInspRaf = 0;
+  function syncExerciseInspectorSticky() {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    var panel = document.querySelector(".ex-inspector-panel");
+    if (!panel) return;
+    if (UI_STATE.activeView !== "exercises" || window.innerWidth < 920) {
+      panel.style.transform = "";
+      return;
+    }
+    var grid = document.querySelector(".ex-split-grid");
+    if (!grid) return;
+    var topOffset = 82;
+    var rect = grid.getBoundingClientRect();
+    var desiredY = Math.max(0, topOffset - rect.top);
+    var maxY = Math.max(0, grid.offsetHeight - panel.offsetHeight);
+    var finalY = Math.min(desiredY, maxY);
+    panel.style.transform = finalY > 0.5 ? ("translateY(" + finalY.toFixed(1) + "px)") : "";
+  }
+
   var NAV_ICONS = {
     dashboard: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
     players: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -8381,8 +8783,9 @@ if (typeof document !== "undefined") {
     for (var i = 0; i < prof.blocks.length; i++) {
       var b = prof.blocks[i];
       var br = cal.blocks[i];
-      var phI = b.phase ? getPhaseInfo(b.phase) : { bg: "#FFFFFF", fg: "#111827", accent: "" };
+      var phI = b.phase ? getPhaseInfo(b.phase) : { bg: "", fg: "", accent: "" };
       var rangeTxt = (br.startDate && br.endDate) ? (fmtDateDE(br.startDate, false) + ' – ' + fmtDateDE(br.endDate, true)) : '—';
+      var phSelStyle = phI.accent ? ('--tag-acc:' + phI.accent + ';background-color:' + phI.bg + ';color:' + phI.fg + ';border-left:3px solid ' + phI.accent + ';') : '';
       html += '<tr>' +
         '<td class="c"><button tabindex="-1" class="btn btn-xs btn-del" data-del-meso="' + i + '" title="Mesozyklus löschen">✕</button></td>' +
         '<td class="c"><b>M' + (i+1) + '</b></td>' +
@@ -8390,7 +8793,7 @@ if (typeof document !== "undefined") {
         '<td class="c"><input class="cell-in c" style="width:72px;" type="number" min="1" max="16" placeholder="Wo" data-blk-field="weeks" data-blk="' + i + '" value="' + esc(b.weeks) + '"></td>' +
         '<td class="c num">' + (br.startWeek ? (br.startWeek + '–' + br.endWeek) : '—') + '</td>' +
         '<td class="c num" style="white-space:nowrap;">' + rangeTxt + '</td>' +
-        '<td><select class="cell-sel' + (phI.accent ? ' tinted-sel' : '') + '" style="min-width:205px;' + (phI.accent ? ('--tag-acc:' + phI.accent + ';') : '') + 'background-color:' + phI.bg + ';color:' + phI.fg + ';' + (phI.accent ? ('border-left:3px solid ' + phI.accent + ';') : '') + '" data-blk-field="phase" data-blk="' + i + '"><option value="">— Phase —</option>' +
+        '<td><select class="cell-sel' + (phI.accent ? ' tinted-sel' : '') + '" style="min-width:205px;' + phSelStyle + '" data-blk-field="phase" data-blk="' + i + '"><option value="">— Phase —</option>' +
           (function() {
             var phList = getActivePhases(APP_STATE);
             var hasCur = !b.phase || phList.some(function(x){ return x.name === b.phase; });
@@ -8542,9 +8945,10 @@ if (typeof document !== "undefined") {
         '<td class="c num"><b>' + (wk.effVol !== null ? wk.effVol.toFixed(1) : '—') + '</b></td>' +
         '<td class="c num">' + (wk.effInt !== null ? (Math.round(wk.effInt * 100) + '%') : '—') + '</td>' +
         '<td class="c">' + (function(){
-          var dInfo = wk.intDomain ? getIntensityDomainInfo(wk.intDomain) : { bg: "#FFFFFF", fg: "#6B7280", accent: "" };
+          var dInfo = wk.intDomain ? getIntensityDomainInfo(wk.intDomain) : { bg: "", fg: "", accent: "" };
           var autoLbl = wk.autoIntDomain ? ("Auto: " + wk.autoIntDomain) : "— Auto —";
-          return '<select class="cell-sel' + (dInfo.accent ? ' tinted-sel' : '') + '" style="min-width:195px;' + (dInfo.accent ? ('--tag-acc:' + dInfo.accent + ';') : '') + 'background-color:' + dInfo.bg + ';color:' + dInfo.fg + ';' + (dInfo.accent ? ('border-left:3px solid ' + dInfo.accent + ';') : '') + '" data-int-ov="w:' + w + '">' +
+          var dSelStyle = dInfo.accent ? ('--tag-acc:' + dInfo.accent + ';background-color:' + dInfo.bg + ';color:' + dInfo.fg + ';border-left:3px solid ' + dInfo.accent + ';') : '';
+          return '<select class="cell-sel' + (dInfo.accent ? ' tinted-sel' : '') + '" style="min-width:195px;' + dSelStyle + '" data-int-ov="w:' + w + '">' +
             '<option value="" ' + (!wk.customIntDomain ? 'selected' : '') + '>' + esc(autoLbl) + '</option>' +
             CATALOG.intensityDomains.map(function(d){ return '<option value="' + esc(d.name) + '" ' + (d.name===wk.customIntDomain?'selected':'') + '>' + esc(d.name) + '</option>'; }).join("") +
           '</select>';
@@ -8601,52 +9005,73 @@ if (typeof document !== "undefined") {
         '<button class="btn btn-sm btn-del" style="width:auto;padding:0 12px;" data-del-meso="' + mIdx + '" title="Aktiven Mesozyklus löschen">Meso löschen</button>' +
       '</div></div>';
 
-    html += '<div class="table-wrap"><table class="data-tbl"><thead><tr><th class="left">Team Wochen-Steuerung (Woche 1–' + nW + ')</th>';
+    var maxSets = 1, maxCont = 1, totSets = 0, totCont = 0, totGames = 0;
+    var intVals = [];
+    for (var sw = 0; sw < nW; sw++) {
+      var sItem = stats.weekCols[sw];
+      if (sItem.sets > maxSets) maxSets = sItem.sets;
+      if (sItem.contacts > maxCont) maxCont = sItem.contacts;
+      totSets += sItem.sets;
+      totCont += sItem.contacts;
+      totGames += sItem.games;
+      if (sItem.targetInt !== null) intVals.push(Math.round(sItem.targetInt * 100));
+    }
+    var avgSets = nW ? Math.round(totSets / nW) : 0;
+    var avgCont = nW ? Math.round(totCont / nW) : 0;
+    var intRangeTxt = intVals.length
+      ? (Math.min.apply(null, intVals) === Math.max.apply(null, intVals)
+          ? (intVals[0] + "%")
+          : (Math.min.apply(null, intVals) + "–" + Math.max.apply(null, intVals) + "%"))
+      : "—";
+
+    html += '<div class="meso-ov-kpis">' +
+      '<div class="meso-ov-kpi"><div class="meso-ov-kpi-lbl">Dauer &amp; Welle</div><div class="meso-ov-kpi-val num">' + nW + ' Wochen</div><div class="meso-ov-kpi-sub">' + esc(blk.wave || "Keine Welle") + '</div></div>' +
+      '<div class="meso-ov-kpi"><div class="meso-ov-kpi-lbl">Arbeitssätze</div><div class="meso-ov-kpi-val num">' + totSets + '</div><div class="meso-ov-kpi-sub num">Ø ' + avgSets + ' / Woche</div></div>' +
+      '<div class="meso-ov-kpi"><div class="meso-ov-kpi-lbl">Sprungkontakte</div><div class="meso-ov-kpi-val num">' + totCont + '</div><div class="meso-ov-kpi-sub num">Ø ' + avgCont + ' / Woche</div></div>' +
+      '<div class="meso-ov-kpi"><div class="meso-ov-kpi-lbl">Ziel-Intensität &amp; Spiele</div><div class="meso-ov-kpi-val num">' + esc(intRangeTxt) + '</div><div class="meso-ov-kpi-sub num">' + totGames + ' Spiel' + (totGames === 1 ? '' : 'e') + ' im Block</div></div>' +
+    '</div>';
+
+    html += '<div class="meso-wk-grid">';
     for (var w = 0; w < nW; w++) {
       var wc = stats.weekCols[w];
-      html += '<th>Woche ' + wc.weekNum + (wc.kw !== "-" ? ' (KW ' + wc.kw + ')' : '') + '</th>';
+      var isDeload = wc.waveLabel === "Deload";
+      var isPeak = wc.waveLabel === "Peak" || wc.waveLabel === "Overreach" || wc.waveLabel === "Schwer";
+      var sPct = Math.round((wc.sets / maxSets) * 100);
+      var cPct = Math.round((wc.contacts / maxCont) * 100);
+      var dS = wc.deltaSets !== null ? Math.round(wc.deltaSets * 100) : null;
+      var dC = wc.deltaCont !== null ? Math.round(wc.deltaCont * 100) : null;
+      var intTxt = wc.targetInt !== null ? (Math.round(wc.targetInt * 100) + "%") : "—";
+      var rpeTxt = wc.targetRpe !== null ? ("RPE " + wc.targetRpe.toFixed(1)) : "—";
+      var dInfo = wc.intDomain ? getIntensityDomainInfo(wc.intDomain) : { bg: "", fg: "", accent: "" };
+      var dSelStyle = dInfo.accent ? ('--tag-acc:' + dInfo.accent + ';background-color:' + dInfo.bg + ';color:' + dInfo.fg + ';border-left:3px solid ' + dInfo.accent + ';') : '';
+      var autoLbl = wc.autoIntDomain ? ("Auto: " + wc.autoIntDomain) : "— Auto —";
+      html += '<div class="meso-wk-card' + (isDeload ? ' is-deload' : (isPeak ? ' is-peak' : '')) + '">' +
+        '<div class="meso-wk-hdr">' +
+          '<div><span class="meso-wk-title">W' + wc.weekNum + '</span>' + (wc.kw !== "-" ? '<span class="meso-wk-kw num">KW ' + wc.kw + '</span>' : '') + '</div>' +
+          '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">' +
+            (wc.games > 0 ? '<span class="ex-meta-tag num">' + wc.games + ' Sp.</span>' : '') +
+            (isDeload ? '<span class="pill badge-deload" style="padding:1px 7px;font-size:10.5px;">Deload</span>' : (wc.waveLabel ? '<span class="ex-meta-tag">' + esc(wc.waveLabel) + '</span>' : '')) +
+          '</div>' +
+        '</div>' +
+        '<div class="meso-wk-bar-grp">' +
+          '<div class="meso-wk-bar-row">' +
+            '<div class="meso-wk-bar-meta"><span>Sätze</span><span class="num"><b>' + wc.sets + '</b>' + (dS !== null ? (' <span class="' + (dS > 20 ? 'pill badge-high' : '') + '" style="font-size:10px;padding:0 4px;">' + (dS >= 0 ? '+' : '') + dS + '%</span>') : '') + '</span></div>' +
+            '<div class="meso-wk-bar-track"><div class="meso-wk-bar-fill" style="width:' + sPct + '%;"></div></div>' +
+          '</div>' +
+          '<div class="meso-wk-bar-row">' +
+            '<div class="meso-wk-bar-meta"><span>Kontakte</span><span class="num"><b>' + wc.contacts + '</b>' + (dC !== null ? (' <span class="' + (dC > 25 ? 'pill badge-warn' : '') + '" style="font-size:10px;padding:0 4px;">' + (dC >= 0 ? '+' : '') + dC + '%</span>') : '') + '</span></div>' +
+            '<div class="meso-wk-bar-track"><div class="meso-wk-bar-fill is-cont" style="width:' + cPct + '%;"></div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="meso-wk-target num">' + wc.volFactor.toFixed(2) + 'x · ' + intTxt + ' · ' + rpeTxt + '</div>' +
+        '<select class="cell-sel' + (dInfo.accent ? ' tinted-sel' : '') + '" style="height:30px;font-size:11.5px;' + dSelStyle + '" data-int-ov="' + esc(wc.intOvKey) + '">' +
+          '<option value="" ' + (!wc.customIntDomain ? 'selected' : '') + '>' + esc(autoLbl) + '</option>' +
+          CATALOG.intensityDomains.map(function(d){ return '<option value="' + esc(d.name) + '" ' + (d.name===wc.customIntDomain?'selected':'') + '>' + esc(d.name) + '</option>'; }).join("") +
+        '</select>' +
+        (wc.eventsText ? '<div class="meso-wk-ev" title="' + esc(wc.eventsText) + '">' + esc(wc.eventsText) + '</div>' : '') +
+      '</div>';
     }
-    html += '</tr></thead><tbody>';
-
-    var rowsMeta = [
-      ["Wochentyp", function(wc){ return wc.waveLabel === "Deload" ? '<span class="pill badge-deload">Deload</span>' : esc(wc.waveLabel); }],
-      ["Volumen-Faktor / Soll-%1RM / RPE", function(wc){
-        var intTxt = wc.targetInt !== null ? (Math.round(wc.targetInt*100) + "%") : "—";
-        var rpeTxt = wc.targetRpe !== null ? ("RPE " + wc.targetRpe.toFixed(1)) : "—";
-        return wc.volFactor.toFixed(2) + "x · " + intTxt + " · " + rpeTxt;
-      }],
-      ["Team-Arbeitssätze / Wo-Δ%", function(wc){
-        var d = wc.deltaSets !== null ? (Math.round(wc.deltaSets * 100)) : null;
-        var badge = d !== null ? (' <span class="pill ' + (d > 20 ? 'badge-high' : '') + '">' + (d >= 0 ? '+' : '') + d + '%</span>') : '';
-        return "<b>" + wc.sets + "</b>" + badge;
-      }],
-      ["Sprungkontakte / Wo-Δ%", function(wc){
-        var d = wc.deltaCont !== null ? (Math.round(wc.deltaCont * 100)) : null;
-        var badge = d !== null ? (' <span class="pill ' + (d > 25 ? 'badge-warn' : '') + '">' + (d >= 0 ? '+' : '') + d + '%</span>') : '';
-        return "<b>" + wc.contacts + "</b>" + badge;
-      }],
-      ["Spiele/Wo & Intensitätsbereich", function(wc){
-        var dInfo = wc.intDomain ? getIntensityDomainInfo(wc.intDomain) : { bg: "#FFFFFF", fg: "#6B7280", accent: "" };
-        var autoLbl = wc.autoIntDomain ? ("Auto: " + wc.autoIntDomain) : "— Auto —";
-        return '<div style="display:flex;flex-direction:column;gap:4px;align-items:center;">' +
-          '<span class="num" style="font-size:12px;">' + wc.games + ' Sp.</span>' +
-          '<select class="cell-sel' + (dInfo.accent ? ' tinted-sel' : '') + '" style="min-width:170px;' + (dInfo.accent ? ('--tag-acc:' + dInfo.accent + ';') : '') + 'background-color:' + dInfo.bg + ';color:' + dInfo.fg + ';' + (dInfo.accent ? ('border-left:3px solid ' + dInfo.accent + ';') : '') + '" data-int-ov="' + esc(wc.intOvKey) + '">' +
-            '<option value="" ' + (!wc.customIntDomain ? 'selected' : '') + '>' + esc(autoLbl) + '</option>' +
-            CATALOG.intensityDomains.map(function(d){ return '<option value="' + esc(d.name) + '" ' + (d.name===wc.customIntDomain?'selected':'') + '>' + esc(d.name) + '</option>'; }).join("") +
-          '</select></div>';
-      }],
-      ["Saison-Ereignis", function(wc){ return esc(wc.eventsText || "—"); }]
-    ];
-
-    for (var rm = 0; rm < rowsMeta.length; rm++) {
-      html += '<tr><td><b>' + rowsMeta[rm][0] + '</b></td>';
-      for (var w = 0; w < nW; w++) {
-        var wc = stats.weekCols[w];
-        html += '<td class="c">' + rowsMeta[rm][1](wc) + '</td>';
-      }
-      html += '</tr>';
-    }
-    html += '</tbody></table></div></div>';
+    html += '</div></div>';
 
     html += '<div class="panel"><div class="panel-hdr">Team Übungstypen- & Modalitäten-Verteilung (Arbeitssätze pro Woche)</div>' +
       '<div class="table-wrap"><table class="data-tbl"><thead><tr><th class="left">Übungstyp / Kontraktion</th>';
@@ -8750,7 +9175,7 @@ if (typeof document !== "undefined") {
     UI_STATE.activeSessWeek = actW;
 
     var calAll = compute52Weeks(prof);
-    var todayD = new Date();
+    var todayD = parseISODate(fmtDateISO(new Date()));
     var todaySeasonWkIdx = -1;
     for (var twi = 0; twi < calAll.weeks.length; twi++) {
       if (todayD >= calAll.weeks[twi].startDate && todayD <= calAll.weeks[twi].endDate) {
@@ -8793,7 +9218,7 @@ if (typeof document !== "undefined") {
     var curDstMesoMenu = UI_STATE.copyToMesoMap[actIdx] !== undefined ? UI_STATE.copyToMesoMap[actIdx] : (prof.blocks.length > 1 ? ((mIdx + 1) % prof.blocks.length) : mIdx);
 
     var athSessMap = (prof.mesos[mIdx] && prof.mesos[mIdx].athleteSessions) ? prof.mesos[mIdx].athleteSessions : {};
-    var showJumpToday = Boolean(todayCalWk && todayCalWk.mesoIndex > 0 && ((todayCalWk.mesoIndex - 1) !== mIdx || ((todayCalWk.blkWeek || 1) - 1) !== actW));
+    var showJumpToday = Boolean(todayCalWk && todayCalWk.mesoIndex > 0 && ((todayCalWk.mesoIndex - 1) !== mIdx || ((todayCalWk.blockWeek || 1) - 1) !== actW));
     var activeDateRangeTxt = wkMicro
       ? ("KW " + wkMicro.calWeek.kw + " · " + fmtDateDE(wkMicro.calWeek.startDate, false) + "–" + fmtDateDE(wkMicro.calWeek.endDate, false))
       : "Noch keinem Datum zugewiesen";
@@ -8891,18 +9316,18 @@ if (typeof document !== "undefined") {
           (phI ? pillHtml(blk.phase, phI) : '') +
           '<span class="sess-ctx-sep"></span>' +
           '<div class="sess-target-group">' +
-            '<span class="sess-target-icon" title="Planungsziel">' + (target === "TEAM" ? '👥' : '👤') + '</span>' +
+            '<span class="sess-target-icon" title="Planungsziel">' + (target === "TEAM" ? UI_ICONS.users : UI_ICONS.user) + '</span>' +
             '<select id="sess-sel-target" class="cell-sel" style="min-width:215px;width:auto;height:32px;font-weight:600;">' +
               '<option value="TEAM" ' + (target === "TEAM" ? 'selected' : '') + '>Team-Vorlage (Gesamtes Team)</option>' +
               namedPlayers.map(function(p){
                 var cnt = (athSessMap[p.name] && athSessMap[p.name].length) ? athSessMap[p.name].length : 0;
-                return '<option value="' + esc(p.name) + '" ' + (p.name === target ? 'selected' : '') + '>' + esc(p.name) + (cnt > 0 ? (' ★ (' + cnt + ')') : '') + '</option>';
+                return '<option value="' + esc(p.name) + '" ' + (p.name === target ? 'selected' : '') + '>' + esc(p.name) + (cnt > 0 ? (' · ' + cnt + ' indiv.') : '') + '</option>';
               }).join("") +
             '</select>' +
             (targetPlayerObj
               ? (pillHtml(targetPlayerObj.status || "Voll belastbar (Team)", getStatusInfo(targetPlayerObj.status)) +
                  '<button type="button" class="btn btn-xs" data-open-athlete="' + esc(targetPlayerObj.name) + '" title="Athletenprofil öffnen">Profil ↗</button>')
-              : '<span class="pill" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;">TEAM</span>') +
+              : '<span class="ex-meta-tag">TEAM</span>') +
           '</div>' +
         '</div>' +
         '<div class="sess-ctx-group">' +
@@ -8910,12 +9335,12 @@ if (typeof document !== "undefined") {
           '<div class="menu-pop-wrap">' +
             '<button type="button" class="btn btn-sm" id="btn-sess-actions-menu">Aktionen ▾</button>' +
             '<div class="pop-dropdown" id="sess-actions-dropdown" style="min-width:265px;">' +
-              '<button type="button" class="pop-item" id="btn-autofill-meso"><span>⚡ Auto-Progression W2–' + nW + '</span></button>' +
-              (curSessForMenu ? '<button type="button" class="pop-item" data-save-tpl="' + actIdx + '"><span>★ Aktive Einheit als Vorlage</span></button>' : '') +
-              (target !== "TEAM" && teamSessCount > 0 ? '<button type="button" class="pop-item" id="btn-copy-team-sessions"><span>👥 Team-Einheiten kopieren (' + teamSessCount + ')</span></button>' : '') +
-              '<button type="button" class="pop-item" id="btn-open-meso-pdf"><span>📄 Zum Athleten-PDF</span></button>' +
-              '<button type="button" class="pop-item" data-sess-view="' + (viewMode === "studio" ? "table" : "studio") + '"><span>⊞ ' + (viewMode === "studio" ? "Zur Tabellen-Ansicht" : "Zum Session Studio") + '</span></button>' +
-              '<button type="button" class="pop-item" ' + (activeSeasonWkIdx >= 0 ? ('data-open-micro-week="' + activeSeasonWkIdx + '"') : 'data-view="microcycle"') + '><span>🗓 Wochenplan (Mo–So) öffnen</span></button>' +
+              '<button type="button" class="pop-item" id="btn-autofill-meso"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.zap + '<span>Auto-Progression W2–' + nW + '</span></span></button>' +
+              (curSessForMenu ? '<button type="button" class="pop-item" data-save-tpl="' + actIdx + '"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.star + '<span>Aktive Einheit als Vorlage</span></span></button>' : '') +
+              (target !== "TEAM" && teamSessCount > 0 ? '<button type="button" class="pop-item" id="btn-copy-team-sessions"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.users + '<span>Team-Einheiten kopieren (' + teamSessCount + ')</span></span></button>' : '') +
+              '<button type="button" class="pop-item" id="btn-open-meso-pdf"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.fileText + '<span>Zum Athleten-PDF</span></span></button>' +
+              '<button type="button" class="pop-item" data-sess-view="' + (viewMode === "studio" ? "table" : "studio") + '"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.grid + '<span>' + (viewMode === "studio" ? "Zur Tabellen-Ansicht" : "Zum Session Studio") + '</span></span></button>' +
+              '<button type="button" class="pop-item" ' + (activeSeasonWkIdx >= 0 ? ('data-open-micro-week="' + activeSeasonWkIdx + '"') : 'data-view="microcycle"') + '><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.calendar + '<span>Wochenplan (Mo–So) öffnen</span></span></button>' +
               '<div class="pop-sep"></div>' +
               '<div class="pop-inline-block"><span class="pop-inline-lbl">Vorlage laden (' + ((APP_STATE.sessionTemplates || []).length) + ')</span>' +
                 '<select id="sess-sel-template" class="cell-sel" style="height:30px;font-size:12px;">' +
@@ -8947,7 +9372,7 @@ if (typeof document !== "undefined") {
           '<span class="sess-wk-title">Woche ' + (actW + 1) + ' / ' + nW + '</span>' +
           '<span class="sess-wk-dates num">' + esc(activeDateRangeTxt) + '</span>' +
           (curWc.waveLabel && curWc.waveLabel !== "-" ? '<span class="pill" style="background:#FFFFFF;color:#334155;border:1px solid #CBD5E1;">' + esc(curWc.waveLabel) + '</span>' : '') +
-          (curWc.games > 0 ? '<span class="pill" style="background:#F3E8FF;color:#6B21A8;border:1px solid #D8B4FE;">' + curWc.games + ' Spiel' + (curWc.games > 1 ? 'e' : '') + '</span>' : '') +
+          (curWc.games > 0 ? '<span class="pill has-tag-vars" style="--tag-bg:#F3E8FF;--tag-fg:#6B21A8;--tag-acc:#9333EA;background:#F3E8FF;color:#6B21A8;border-left:3px solid #9333EA;">' + curWc.games + ' Spiel' + (curWc.games > 1 ? 'e' : '') + '</span>' : '') +
           (showJumpToday ? '<button type="button" class="btn btn-xs" id="btn-sess-jump-today" title="Zur aktuellen Kalenderwoche springen">● Heute</button>' : '') +
         '</div>' +
         '<div class="sess-wk-rail">' +
@@ -9033,7 +9458,7 @@ if (typeof document !== "undefined") {
           '<select class="cell-sel" style="width:144px;" data-sess-tag="' + actIdx + '"><option value="">— Spieltag / Tag —</option>' +
             CATALOG.dayTags.map(function(t){ return '<option ' + (t === curSess.dayTag ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join("") +
           '</select>' +
-          (target === "TEAM" ? '<button type="button" class="btn btn-xs" data-open-assign-sess="' + actIdx + '" title="Athleten / Gruppen dieser Einheit zuweisen">👥 ' + esc(assignBadgeTxt) + '</button>' : '') +
+          (target === "TEAM" ? '<button type="button" class="btn btn-xs" data-open-assign-sess="' + actIdx + '" title="Athleten / Gruppen dieser Einheit zuweisen">' + UI_ICONS.users + ' ' + esc(assignBadgeTxt) + '</button>' : '') +
         '</div>' +
         '<span class="num" style="font-size:11.5px;color:#6B7280;">' + curSess.rows.length + ' Übungen</span>' +
       '</div></div>';
@@ -9085,12 +9510,7 @@ if (typeof document !== "undefined") {
             });
 
             var cardKey = mIdx + ":" + actIdx + ":" + r;
-            var showEdit = !row.exercise || Boolean(UI_STATE.sessExpandedDetails && UI_STATE.sessExpandedDetails[cardKey]);
-            var paramParts = [];
-            if (row.mode) paramParts.push(row.mode);
-            if (row.tempo) paramParts.push(row.tempo);
-            if (row.rest) paramParts.push(row.rest + "s");
-            var paramStr = paramParts.join(" · ");
+            var showEdit = Boolean(UI_STATE.sessExpandedDetails && UI_STATE.sessExpandedDetails[cardKey]);
             var calcLoadTxt = targetPlayerObj ? calcTargetLoadText(prof, row, actW, targetPlayerObj) : "";
 
             html += '<tr class="sess-mx-row">' +
@@ -9098,16 +9518,16 @@ if (typeof document !== "undefined") {
                 '<span class="sess-mx-blk">' + esc(row.block || "—") + '</span>' +
                 '<div class="sess-mx-info">' +
                   '<div class="sess-mx-name-row">' +
-                    '<span class="sess-mx-name" data-toggle-ex-details="' + cardKey + '" title="Klicken zum Bearbeiten">' + esc(row.exercise || "— Übung wählen —") + '</span>' +
+                    '<span class="sess-mx-name" data-pick-row-ex="' + actIdx + ':' + r + '" title="Klicken, um Übung auszuwählen">' + esc(row.exercise || "— Übung wählen —") + '</span>' +
                     '<div class="sess-mx-row-acts">' +
-                      '<button type="button" tabindex="-1" class="sess-mx-icon-btn' + (showEdit ? ' active' : '') + '" data-toggle-ex-details="' + cardKey + '" title="Übung & Parameter bearbeiten">✎</button>' +
+                      '<button type="button" tabindex="-1" class="sess-mx-icon-btn' + (showEdit ? ' active' : '') + '" data-toggle-ex-details="' + cardKey + '" title="Parameter & Notiz anzeigen">' + UI_ICONS.edit + '</button>' +
                       '<div class="menu-pop-wrap">' +
                         '<button type="button" tabindex="-1" class="sess-mx-icon-btn" data-toggle-row-menu="row-pop-' + actIdx + '-' + r + '" title="Zeilen-Aktionen">⋯</button>' +
                         '<div class="pop-dropdown" id="row-pop-' + actIdx + '-' + r + '" style="min-width:205px;">' +
                           '<button type="button" tabindex="-1" class="pop-item" data-move-row="' + actIdx + ':' + r + ':-1"' + (r === 0 ? ' disabled' : '') + '><span>↑ Nach oben</span></button>' +
                           '<button type="button" tabindex="-1" class="pop-item" data-move-row="' + actIdx + ':' + r + ':1"' + (r === curSess.rows.length - 1 ? ' disabled' : '') + '><span>↓ Nach unten</span></button>' +
-                          '<button type="button" tabindex="-1" class="pop-item" data-autofill-row="' + actIdx + ':' + r + '"><span>⚡ W1 → W2–W' + nW + '</span></button>' +
-                          '<button type="button" tabindex="-1" class="pop-item" data-dup-row="' + actIdx + ':' + r + '"><span>⧉ Zeile duplizieren</span></button>' +
+                          '<button type="button" tabindex="-1" class="pop-item" data-autofill-row="' + actIdx + ':' + r + '"><span style="display:inline-flex;align-items:center;gap:6px;">' + UI_ICONS.zap + '<span>W1 → W2–W' + nW + '</span></span></button>' +
+                          '<button type="button" tabindex="-1" class="pop-item" data-dup-row="' + actIdx + ':' + r + '"><span style="display:inline-flex;align-items:center;gap:6px;">' + UI_ICONS.copy + '<span>Zeile duplizieren</span></span></button>' +
                           '<button type="button" tabindex="-1" class="pop-item" data-clr-row="' + actIdx + ':' + r + '"><span>↺ Zeile leeren</span></button>' +
                           '<div class="pop-sep"></div>' +
                           '<button type="button" tabindex="-1" class="pop-item danger" data-del-row="' + actIdx + ':' + r + '"><span>✕ Zeile entfernen</span></button>' +
@@ -9115,11 +9535,7 @@ if (typeof document !== "undefined") {
                       '</div>' +
                     '</div>' +
                   '</div>' +
-                  '<div class="sess-mx-subrow">' +
-                    (catLabel ? '<span class="sess-mx-cat">' + esc(catLabel) + '</span>' : '') +
-                    (paramStr ? '<span class="sess-mx-meta">' + esc(paramStr) + '</span>' : '') +
-                  '</div>' +
-                  (row.note ? '<div class="sess-mx-note" title="' + esc(row.note) + '">„' + esc(row.note) + '“</div>' : '') +
+                  (catLabel ? '<div class="sess-mx-subrow"><span class="sess-mx-cat">' + esc(catLabel) + '</span></div>' : '') +
                 '</div>' +
               '</div></td>';
 
@@ -9139,12 +9555,9 @@ if (typeof document !== "undefined") {
 
             if (showEdit) {
               html += '<tr class="sess-mx-edit-row"><td colspan="' + (nW + 1) + '">' +
-                '<div class="sess-mx-edit-grid">' +
+                '<div class="sess-mx-edit-grid" style="grid-template-columns:76px 115px 96px 84px 128px auto;">' +
                   '<div class="field"><label style="font-size:10px;">Block</label><select class="cell-sel" style="height:31px;font-weight:700;" data-m-row="' + actIdx + ':' + r + ':block"><option value=""></option>' +
                     CATALOG.blockLabels.map(function(bl){ return '<option ' + (bl === row.block ? 'selected' : '') + '>' + esc(bl) + '</option>'; }).join("") +
-                  '</select></div>' +
-                  '<div class="field"><label style="font-size:10px;">Übung</label><select class="cell-sel" style="height:31px;font-weight:700;" data-m-row="' + actIdx + ':' + r + ':exercise"><option value="">— Übung wählen —</option>' +
-                    catOpts.map(function(ex){ return '<option ' + (ex.name === row.exercise ? 'selected' : '') + '>' + esc(ex.name) + '</option>'; }).join("") +
                   '</select></div>' +
                   '<div class="field"><label style="font-size:10px;">Steuerung</label><select class="cell-sel" style="height:31px;font-size:12px;" data-m-row="' + actIdx + ':' + r + ':mode"><option value=""></option>' +
                     CATALOG.loadModes.map(function(lm){ return '<option ' + (lm === row.mode ? 'selected' : '') + '>' + esc(lm) + '</option>'; }).join("") +
@@ -9154,11 +9567,12 @@ if (typeof document !== "undefined") {
                   '<div class="field"><label style="font-size:10px;">Ref-Lift</label><select class="cell-sel" style="height:31px;font-size:12px;" data-m-row="' + actIdx + ':' + r + ':refLift"><option value=""></option>' +
                     CATALOG.refLifts.map(function(rl){ return '<option ' + (rl === row.refLift ? 'selected' : '') + '>' + esc(rl) + '</option>'; }).join("") +
                   '</select></div>' +
+                  '<div class="field"><label style="font-size:10px;">Übung</label><button type="button" tabindex="-1" class="btn btn-xs" style="height:31px;white-space:nowrap;" data-pick-row-ex="' + actIdx + ':' + r + '">Übung wechseln</button></div>' +
                 '</div>' +
                 '<div class="sess-mx-edit-grid-2">' +
                   '<div class="field" style="flex:1;min-width:220px;"><label style="font-size:10px;">Coaching-Notiz</label><input class="cell-in" style="height:31px;font-size:12px;" placeholder="Hinweis für Export..." data-m-row="' + actIdx + ':' + r + ':note" value="' + esc(row.note) + '"></div>' +
                   '<div style="display:flex;gap:6px;align-items:center;">' +
-                    (nW > 1 ? '<button type="button" tabindex="-1" class="btn btn-xs" data-autofill-row="' + actIdx + ':' + r + '">⚡ W1→alle</button>' : '') +
+                    (nW > 1 ? '<button type="button" tabindex="-1" class="btn btn-xs" data-autofill-row="' + actIdx + ':' + r + '">' + UI_ICONS.zap + ' W1→alle</button>' : '') +
                     '<button type="button" tabindex="-1" class="btn btn-xs btn-dark" data-toggle-ex-details="' + cardKey + '">Fertig</button>' +
                   '</div>' +
                 '</div>' +
@@ -9171,7 +9585,7 @@ if (typeof document !== "undefined") {
 
       html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 2px;">' +
         '<button type="button" class="btn btn-sm" data-add-row="' + actIdx + '">+ Leere Übungszeile anhängen</button>' +
-        '<span style="font-size:12px;color:#6B7280;">Tipp: Links + anklicken fügt Übungen sofort hinzu · ⚡ überträgt W1 auf alle Wochen</span>' +
+        '<span style="font-size:12px;color:var(--ink-muted);">Tipp: Auf Übungsnamen klicken zum Wechseln · Stift-Icon für Parameter &amp; Notiz</span>' +
       '</div></div></div>';
       return html;
     }
@@ -9334,32 +9748,42 @@ if (typeof document !== "undefined") {
         var metaStr = metaParts.join(" · ");
         var loadTxt = calcTargetLoadText(prof, row, weekIdx, playerObj);
         var sCount = Number(wc.sets);
-        var boxCount = (!isNaN(sCount) && sCount >= 1 && sCount <= 10) ? Math.round(sCount) : 1;
-        var setBoxesHtml = '<div class="a4-set-row">';
+        var boxCount = (!isNaN(sCount) && sCount >= 1 && sCount <= 8) ? Math.round(sCount) : 3;
+        var srTxt = (wc.sets !== "" ? (wc.sets + " × ") : "— × ") + (wc.reps !== "" ? wc.reps : "—");
+        var sollLine = srTxt + (loadTxt && loadTxt !== "—" ? (" · " + loadTxt) : "");
+
+        var setHdrCols = '<th class="a4-set-lbl-col">Satz</th>';
+        var setRowReps = '<td class="a4-set-lbl-col">Ist Wdh.</td>';
+        var setRowLoad = '<td class="a4-set-lbl-col">Ist Last</td>';
+        var setRowRpe  = '<td class="a4-set-lbl-col">RPE (1–10)</td>';
         for (var sb = 1; sb <= boxCount; sb++) {
-          setBoxesHtml += '<span class="a4-set-box"><span class="a4-set-sq"></span>S' + sb + '</span>';
+          setHdrCols += '<th class="num">S' + sb + '</th>';
+          setRowReps += '<td class="a4-set-write"></td>';
+          setRowLoad += '<td class="a4-set-write"></td>';
+          setRowRpe  += '<td class="a4-set-write"></td>';
         }
-        setBoxesHtml += '</div>';
-        var srTxt = (wc.sets !== "" ? (wc.sets + " Sätze") : "—") + (wc.reps !== "" ? (" × " + wc.reps) : "");
 
         itemsHtml += '<div class="a4-ex-row">' +
-          '<div>' +
+          '<div class="a4-ex-hdr">' +
             '<div class="a4-ex-top">' +
               (row.block ? '<span class="a4-blk-tag num">' + esc(row.block) + '</span>' : '') +
               '<span class="a4-ex-name">' + esc(row.exercise) + '</span>' +
               (metaStr ? '<span class="a4-ex-meta num">' + esc(metaStr) + '</span>' : '') +
             '</div>' +
-            setBoxesHtml +
+            '<div class="a4-soll-badge">' +
+              '<span class="a4-soll-lbl">Soll</span>' +
+              '<span class="a4-soll-val num">' + esc(sollLine) + '</span>' +
+            '</div>' +
           '</div>' +
-          '<div class="a4-load-box">' +
-            '<div class="a4-load-vol num">' + esc(srTxt) + '</div>' +
-            '<div class="a4-load-val num">' + esc(loadTxt) + '</div>' +
-            '<div class="a4-load-ist">Ist: ____________</div>' +
-          '</div>' +
+          '<table class="a4-set-tbl"><thead><tr>' + setHdrCols + '</tr></thead><tbody>' +
+            '<tr>' + setRowReps + '</tr>' +
+            '<tr>' + setRowLoad + '</tr>' +
+            '<tr>' + setRowRpe + '</tr>' +
+          '</tbody></table>' +
         '</div>';
       }
       cardsHtml += '<div class="a4-block-card">' +
-        '<div class="a4-block-hdr"><span>' + esc(grp.title) + '</span><span style="font-weight:600;color:#64748B;">Sätze abhaken</span></div>' +
+        '<div class="a4-block-hdr"><span>' + esc(grp.title) + '</span><span style="font-weight:600;color:#64748B;">Soll vs. Ist · RPE pro Satz</span></div>' +
         itemsHtml +
       '</div>';
     }
@@ -9401,9 +9825,17 @@ if (typeof document !== "undefined") {
         cardsHtml +
         '<div class="a4-log-bar">' +
           '<span style="display:inline-flex;align-items:center;gap:5px;"><b>Readiness (1–5):</b> ' + rCircles + '</span>' +
-          '<span><b>RPE (1–10):</b> <span class="a4-dot-fill" style="width:40px;"></span> &nbsp; <b>KG:</b> <span class="a4-dot-fill" style="width:44px;"></span>' +
-          (compactMode ? '' : ' &nbsp; <b>Notiz:</b> <span class="a4-dot-fill" style="width:120px;"></span>') +
+          '<span style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+            '<span><b>Session-RPE (1–10):</b> <span class="a4-dot-fill" style="width:38px;"></span></span>' +
+            '<span><b>Dauer (min):</b> <span class="a4-dot-fill" style="width:38px;"></span></span>' +
+            '<span><b>KG:</b> <span class="a4-dot-fill" style="width:42px;"></span></span>' +
           '</span>' +
+        '</div>' +
+        '<div class="a4-notes-box">' +
+          '<div class="a4-notes-lbl">Notizen / Feedback</div>' +
+          '<div class="a4-notes-line"></div>' +
+          '<div class="a4-notes-line"></div>' +
+          (compactMode ? '' : '<div class="a4-notes-line"></div>') +
         '</div>' +
       '</div>' +
     '</div>';
@@ -9428,7 +9860,7 @@ if (typeof document !== "undefined") {
     var sourceHint = UI_STATE.pdfPlayer !== "TEAM-VORLAGE"
       ? (tInfo.source === "individual"
           ? '<span class="pill badge-good">Individueller Athleten-Plan aktiv</span>'
-          : '<span class="pill" style="background:#EEF0F4;color:#374151;border:1px solid #D1D5DB;">Team-Plan (mit 1RM-Umrechnung)</span>')
+          : '<span class="ex-meta-tag">Team-Plan (mit 1RM-Umrechnung)</span>')
       : "";
 
     var weekOpts = "";
@@ -9500,6 +9932,7 @@ if (typeof document !== "undefined") {
     };
     var bd = document.getElementById("assign-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderAssignModal();
   }
 
@@ -9507,6 +9940,7 @@ if (typeof document !== "undefined") {
     UI_STATE.assignModal.open = false;
     var bd = document.getElementById("assign-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderAssignModal() {
@@ -9542,9 +9976,9 @@ if (typeof document !== "undefined") {
       }
       var indivHtml = "";
       if (athSessA.length) {
-        indivHtml = '<div style="margin-top:12px;"><div style="font-size:11.5px;font-weight:700;color:#5B21B6;margin-bottom:6px;">Eigene Individual-Einheiten (' + athSessA.length + ' · überschreiben Team-Einheiten am selben Tag)</div>' +
+        indivHtml = '<div style="margin-top:12px;"><div class="assign-indiv-hdr">Eigene Individual-Einheiten (' + athSessA.length + ' · überschreiben Team-Einheiten am selben Tag)</div>' +
           athSessA.map(function(as, ai){
-            return '<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:6px;background:#F5F3FF;border:1px solid #DDD6FE;margin-bottom:5px;font-size:12px;">' +
+            return '<div class="assign-indiv-box">' +
               '<span><b>' + esc(as.title || ("Indiv. Einheit " + (ai + 1))) + '</b>' + (as.dayTag ? (' · ' + esc(as.dayTag)) : '') + '</span>' +
               '<button type="button" class="btn btn-xs" data-jump-ath-sc="' + mIdxA + ':' + ai + ':' + esc(am.playerName) + '">Bearbeiten →</button>' +
             '</div>';
@@ -9603,10 +10037,10 @@ if (typeof document !== "undefined") {
           '<button type="button" class="btn btn-sm' + (isSelMode ? ' btn-dark' : '') + '" data-assign-mode="selected">Ausgewählte Athleten / Gruppen</button>' +
         '</div>' +
         (isSelMode ? (
-          '<div><div style="font-size:11px;font-weight:700;color:#4B5563;margin-top:4px;">Schnellauswahl nach Position:</div><div class="assign-chip-bar">' + posChips + '</div></div>' +
-          '<div><div style="font-size:11px;font-weight:700;color:#4B5563;margin-top:4px;">Schnellauswahl nach Status:</div><div class="assign-chip-bar">' + statusChips + '</div></div>' +
+          '<div><div style="font-size:11px;font-weight:700;color:var(--ink-sub);margin-top:4px;">Schnellauswahl nach Position:</div><div class="assign-chip-bar">' + posChips + '</div></div>' +
+          '<div><div style="font-size:11px;font-weight:700;color:var(--ink-sub);margin-top:4px;">Schnellauswahl nach Status:</div><div class="assign-chip-bar">' + statusChips + '</div></div>' +
           '<div>' + plGridHtml + '</div>'
-        ) : '<div style="padding:12px;border-radius:8px;background:#F2EFE8;font-size:12.5px;color:#4B5563;">Diese Einheit gilt aktuell automatisch für <b>alle Athleten</b> im Kader. Wechsle auf <b>Ausgewählte Athleten / Gruppen</b>, um sie gezielt bestimmten Spielern oder Positionen zuzuweisen.</div>') +
+        ) : '<div class="assign-info-box">Diese Einheit gilt aktuell automatisch für <b>alle Athleten</b> im Kader. Wechsle auf <b>Ausgewählte Athleten / Gruppen</b>, um sie gezielt bestimmten Spielern oder Positionen zuzuweisen.</div>') +
       '</div>' +
       '<div class="diag-modal-footer"><button type="button" class="btn btn-sm btn-dark" id="btn-assign-done">Fertig</button></div>';
   }
@@ -9672,10 +10106,10 @@ if (typeof document !== "undefined") {
       '<div class="menu-pop-wrap">' +
         '<button type="button" class="btn btn-sm btn-dark" id="btn-ath-actions">Aktionen ▾</button>' +
         '<div class="pop-dropdown" id="ath-actions-dropdown">' +
-          '<button type="button" class="pop-item" id="btn-ath-edit" data-edit-pl="' + plIdx + '"><span>✎ Athlet &amp; 1RMs bearbeiten</span></button>' +
-          '<button type="button" class="pop-item" id="btn-ath-sess"><span>⚡ Einzel-Einheiten planen</span></button>' +
-          '<button type="button" class="pop-item" id="btn-ath-diag-add"><span>+ Diagnostik-Messung erfassen</span></button>' +
-          '<button type="button" class="pop-item" id="btn-ath-pdf"><span>📄 1-Seiten Athleten-Report PDF</span></button>' +
+          '<button type="button" class="pop-item" id="btn-ath-edit" data-edit-pl="' + plIdx + '"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.edit + '<span>Athlet &amp; 1RMs bearbeiten</span></span></button>' +
+          '<button type="button" class="pop-item" id="btn-ath-sess"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.zap + '<span>Einzel-Einheiten planen</span></span></button>' +
+          '<button type="button" class="pop-item" id="btn-ath-diag-add"><span style="display:inline-flex;align-items:center;gap:7px;"><span>+</span><span>Diagnostik-Messung erfassen</span></span></button>' +
+          '<button type="button" class="pop-item" id="btn-ath-pdf"><span style="display:inline-flex;align-items:center;gap:7px;">' + UI_ICONS.fileText + '<span>1-Seiten Athleten-Report PDF</span></span></button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -9703,7 +10137,7 @@ if (typeof document !== "undefined") {
 
     // 4 KPI Cards
     html += '<div class="kpi-grid" style="margin-bottom:14px;">' +
-      '<div class="kpi-card"><div class="kpi-lbl">Readiness (28d Z-Score) &amp; Ampel</div><div class="kpi-val num">' + readyBadgeHtml + ' <span class="pill ' + ampCls + '" style="font-size:10.5px;vertical-align:middle;">' + ampLbl + '</span></div>' +
+      '<div class="kpi-card"><div class="kpi-lbl">Readiness (28d Z-Score) &amp; Ampel</div><div class="kpi-val kpi-val-flex num">' + readyBadgeHtml + ' <span class="pill ' + ampCls + '">' + ampLbl + '</span></div>' +
         '<div class="kpi-meta-chip">' + esc(readySubTxt) + '</div>' +
       '</div>' +
       '<div class="kpi-card"><div class="kpi-lbl">Workload 7d &amp; EWMA-ACWR</div><div class="kpi-val num">' + loadM.acute7 + ' AU · ACWR ' + acwrTxt + '</div>' +
@@ -9723,7 +10157,7 @@ if (typeof document !== "undefined") {
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
         '<button type="button" class="btn btn-xs" id="btn-ath-wk-prev">◀</button>' +
         '<button type="button" class="btn btn-xs" id="btn-ath-wk-next">▶</button>' +
-        (athWk.activeMesoIdx >= 0 ? '<button type="button" class="btn btn-xs btn-dark" data-open-assign-ath="' + athWk.activeMesoIdx + '">⚙ Einheiten zuweisen</button>' : '') +
+        (athWk.activeMesoIdx >= 0 ? '<button type="button" class="btn btn-xs btn-dark" data-open-assign-ath="' + athWk.activeMesoIdx + '">' + UI_ICONS.sliders + ' Einheiten zuweisen</button>' : '') +
       '</div></div><div class="panel-body" style="padding:12px;">' +
       '<div class="micro-scroll"><div class="cal-board">';
     for (var d = 0; d < 7; d++) {
@@ -9776,7 +10210,7 @@ if (typeof document !== "undefined") {
           athCards.push({
             t: parseStartTimeMinutes(cit.timeStart || cit.timeEnd),
             ord: ordA++,
-            html: '<div class="cal-ev-card" style="border-left-color:' + esc(cTag.color) + ';background:' + esc(cTag.bg) + ';">' +
+            html: '<div class="cal-ev-card cal-ev-custom" style="--tag-acc:' + esc(cTag.color) + ';border-left-color:' + esc(cTag.color) + ';background:' + esc(cTag.bg) + ';">' +
               '<div class="cal-ev-time"><span>' + esc(cTime) + '</span><span style="color:' + esc(cTag.color) + ';">' + esc(cTag.label) + '</span></div>' +
               '<div class="cal-ev-title">' + esc(cit.title) + '</div>' +
               (cit.description ? '<div class="cal-ev-sub">' + esc(cit.description) + '</div>' : '') +
@@ -9792,7 +10226,7 @@ if (typeof document !== "undefined") {
           '<div class="cal-col-top"><div><span class="micro-day-name">' + esc(day.dayShort) + '</span> <span class="micro-day-date num">' + esc(day.dateDE) + '</span></div>' +
             (day.mdLabel ? '<span class="micro-md-badge ' + (day.mdLabel === "MD" ? "is-md" : "") + '">' + esc(day.mdLabel) + '</span>' : '') +
           '</div>' +
-          '<div><span class="cal-load-pill" style="background:' + tagInfo.bg + ';color:' + tagInfo.fg + ';border-color:' + (tagInfo.accent || '#D2CEC2') + ';">' + esc(day.loadTag || "Offen") + '</span></div>' +
+          '<div><span class="cal-load-pill" style="--tag-acc:' + (tagInfo.accent || '#64748B') + ';background:' + tagInfo.bg + ';color:' + tagInfo.fg + ';border-color:' + (tagInfo.accent || '#D2CEC2') + ';">' + esc(day.loadTag || "Offen") + '</span></div>' +
         '</div>' +
         '<div class="cal-col-body" style="cursor:default;">' + cards + '</div>' +
       '</div>';
@@ -9859,6 +10293,7 @@ if (typeof document !== "undefined") {
              (p.id && p.id.toLowerCase().indexOf(q) !== -1);
     });
 
+    var impSeasons = listImportableSquadSeasons(prof);
     var html = '<div class="panel"><div class="panel-hdr">' +
       '<span>Kader, Status &amp; 1RM-Datenbank (' + filtered.length + ' / ' + prof.players.length + ' Athleten)</span>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
@@ -9867,6 +10302,7 @@ if (typeof document !== "undefined") {
           '<button type="button" class="subtab-btn ' + (mode === "overview" ? "active" : "") + '" data-pl-view="overview">Übersicht</button>' +
           '<button type="button" class="subtab-btn ' + (mode === "matrix" ? "active" : "") + '" data-pl-view="matrix">1RM Schnell-Matrix</button>' +
         '</div>' +
+        (impSeasons.length ? '<button type="button" class="btn btn-sm" id="btn-import-season-squad">' + UI_ICONS.download + ' Aus Saison übernehmen</button>' : '') +
         '<button class="btn btn-sm" id="btn-bulk-add-players">Kader einfügen (Liste/CSV)</button>' +
         '<button class="btn btn-sm btn-dark" id="btn-add-player">+ Athlet hinzufügen</button>' +
       '</div></div>';
@@ -9918,7 +10354,7 @@ if (typeof document !== "undefined") {
             '<td class="c num"><b>' + relSq + '</b>' + (sqTm ? '<div class="ex-mov-sub">' + sqTm + '</div>' : '') + '</td>' +
             '<td class="col-hide-lg" style="max-width:200px;font-size:12px;color:#4B5563;">' + (p.note ? esc(p.note) : '<span style="color:#9CA3AF;">—</span>') + '</td>' +
             '<td class="c"><div class="row-actions">' +
-              '<button type="button" tabindex="-1" class="btn btn-xs" data-edit-pl="' + idx + '" title="Athlet & 1RMs bearbeiten">✎ Bearbeiten</button>' +
+              '<button type="button" tabindex="-1" class="btn btn-xs" data-edit-pl="' + idx + '" title="Athlet & 1RMs bearbeiten">' + UI_ICONS.edit + ' Bearbeiten</button>' +
               '<button type="button" tabindex="-1" class="btn btn-xs btn-del" data-del-pl="' + idx + '" title="Spieler löschen">✕</button>' +
             '</div></td>' +
           '</tr>';
@@ -9979,7 +10415,7 @@ if (typeof document !== "undefined") {
         '</tr>';
       }
     }
-    html += '</tbody></table></div>' + renderPagerBarHtml(pgDg, "diagLog", false) + '</div>';
+    html += '</tbody></table></div></div>';
     return html;
   }
 
@@ -9995,7 +10431,7 @@ if (typeof document !== "undefined") {
           prof.players.map(function(p){ return '<option ' + (p.name===UI_STATE.diagSelector?'selected':'') + '>' + esc(p.name) + '</option>'; }).join("") +
         '</select>' +
         '<button class="btn btn-sm" id="btn-print-athlete-report"' + (!isIndiv ? ' disabled title="Wähle zuerst einen einzelnen Athleten"' : '') + '>1-Seiten Athleten-Report (A4 PDF)</button>' +
-        '<button class="btn btn-sm" id="btn-diag-customize" title="Diagnostik-Tests erstellen, umbenennen oder Spalten ein-/ausblenden">⚙ Tests anpassen</button>' +
+        '<button class="btn btn-sm" id="btn-diag-customize" title="Diagnostik-Tests erstellen, umbenennen oder Spalten ein-/ausblenden">' + UI_ICONS.settings + ' Tests anpassen</button>' +
         '<button class="btn btn-sm btn-dark" id="btn-add-diag">+ Messung hinzufügen</button>' +
       '</div></div>';
 
@@ -10247,7 +10683,7 @@ if (typeof document !== "undefined") {
           '<div>' + (ex.cue ? esc(ex.cue) : '<span style="opacity:0.65;">Kein Coaching-Hinweis hinterlegt.</span>') + '</div>' +
         '</div>' +
         '<div class="ex-insp-actions">' +
-          '<button type="button" tabindex="-1" class="btn btn-xs" data-edit-ex="' + idx + '" title="Übung bearbeiten">✎ Übung bearbeiten</button>' +
+          '<button type="button" tabindex="-1" class="btn btn-xs" data-edit-ex="' + idx + '" title="Übung bearbeiten">' + UI_ICONS.edit + ' Übung bearbeiten</button>' +
           '<button type="button" tabindex="-1" class="btn btn-xs btn-del" data-del-ex="' + idx + '" title="Übung löschen">✕ Löschen</button>' +
         '</div>';
     };
@@ -10333,40 +10769,57 @@ if (typeof document !== "undefined") {
     var calWk = wk.calWeek;
     var clubTxt = prof.settings.teamName || prof.label;
     var logoUri = getLogoForProfile(prof);
-    var phInfo = calWk.phase ? getPhaseInfo(calWk.phase) : { accent: "#111827", name: "Allgemein" };
+    var curSeason = getProfileSeason(prof);
+    var gameCnt = Number(wk.counts.Spiel || 0);
+    var subGamesTxt = gameCnt > 0 ? (gameCnt + (gameCnt === 1 ? " Spieltag" : " Spieltage") + " diese Woche") : "Spielfreie Woche";
 
     var colsHtml = "";
     for (var d = 0; d < 7; d++) {
       var day = wk.days[d];
-      var tagI = day.loadTag ? getLoadDayTagInfo(day.loadTag) : null;
-      var scTitle = day.scSummary ? day.scSummary.title : "";
-      var scMeta = day.scSummary ? (day.scSummary.metrics.totalSets + " S. · ca. " + day.scSummary.metrics.durMin + " min") : "";
       var pCards = [];
       var pOrd = 0;
       if (day.teamTime || day.teamContent) {
         pCards.push({
           t: parseStartTimeMinutes(day.teamTime), ord: pOrd++,
-          html: '<div class="a4-week-box"><div class="a4-week-box-lbl">Team / Sport</div>' +
+          html: '<div class="a4-week-box" style="border-left:3px solid #2563EB;">' +
+            '<div class="a4-week-box-lbl" style="color:#1D4ED8;">Team / Eis</div>' +
             (day.teamTime ? '<div class="num" style="font-weight:800;color:#111827;">' + esc(day.teamTime) + '</div>' : '') +
-            '<div>' + esc(day.teamContent || "Team-Training") + '</div></div>'
+            '<div style="font-weight:600;color:#1E293B;">' + esc(day.teamContent || "Team-Training") + '</div>' +
+          '</div>'
         });
       }
-      if (day.scTime || scTitle || day.scNote) {
+      if (day.scTime || day.scSummary || day.scNote) {
+        var scName = day.scSummary ? day.scSummary.title : (day.scNote ? day.scNote : "Athletik-Training");
+        var scDescParts = [];
+        if (day.scSummary && day.scSummary.metrics && day.scSummary.metrics.durMin > 0) {
+          scDescParts.push("ca. " + day.scSummary.metrics.durMin + " min");
+        }
+        if (day.scNote && day.scSummary) {
+          scDescParts.push(day.scNote);
+        } else if (day.scSummary && day.scSummary.rows && day.scSummary.rows.length) {
+          var mainExNames = day.scSummary.rows.filter(function(r){ return r && r.exercise; }).slice(0, 3).map(function(r){ return r.exercise; });
+          if (mainExNames.length) scDescParts.push(mainExNames.join(", "));
+        }
         pCards.push({
           t: parseStartTimeMinutes(day.scTime), ord: pOrd++,
-          html: '<div class="a4-week-box"><div class="a4-week-box-lbl">Athletik (S&amp;C)</div>' +
+          html: '<div class="a4-week-box" style="border-left:3px solid #F97316;">' +
+            '<div class="a4-week-box-lbl" style="color:#C2410C;">Athletik (S&amp;C)</div>' +
             (day.scTime ? '<div class="num" style="font-weight:800;color:#111827;">' + esc(day.scTime) + '</div>' : '') +
-            (scTitle ? ('<div style="font-weight:700;color:#111827;">' + esc(scTitle) + '</div><div style="font-size:9.5px;color:#64748B;">' + esc(scMeta) + '</div>') : '') +
-            (day.scNote ? '<div style="margin-top:2px;">' + esc(day.scNote) + '</div>' : '') + '</div>'
+            '<div style="font-weight:700;color:#111827;">' + esc(scName) + '</div>' +
+            (scDescParts.length ? '<div style="font-size:9.5px;color:#475569;margin-top:2px;">' + esc(scDescParts.join(" · ")) + '</div>' : '') +
+          '</div>'
         });
       }
       if (day.otherTime || day.otherContent || day.events.length) {
+        var isG = day.isGameDay || (day.events && day.events.some(function(ev){ return isGameEventType(ev.type); }));
         pCards.push({
           t: parseStartTimeMinutes(day.otherTime), ord: pOrd++,
-          html: '<div class="a4-week-box"><div class="a4-week-box-lbl">Spiel / Reise / Info</div>' +
+          html: '<div class="a4-week-box" style="border-left:3px solid ' + (isG ? '#7C3AED' : '#64748B') + ';">' +
+            '<div class="a4-week-box-lbl" style="color:' + (isG ? '#6D28D9' : '#475569') + ';">' + (isG ? 'Spiel' : 'Termin / Info') + '</div>' +
             (day.otherTime ? '<div class="num" style="font-weight:800;color:#111827;">' + esc(day.otherTime) + '</div>' : '') +
-            (day.events.length ? day.events.map(function(ev){ return '<div style="margin-bottom:3px;">' + pillHtml(ev.title, getEventTypeInfo(ev.type)) + '</div>'; }).join("") : '') +
-            (day.otherContent ? '<div>' + esc(day.otherContent) + '</div>' : '') + '</div>'
+            (day.events.length ? day.events.map(function(ev){ return '<div style="font-weight:700;color:#111827;margin-bottom:2px;">' + esc(ev.title) + '</div>'; }).join("") : '') +
+            (day.otherContent ? '<div style="font-size:9.5px;color:#475569;">' + esc(day.otherContent) + '</div>' : '') +
+          '</div>'
         });
       }
       if (Array.isArray(day.items)) {
@@ -10377,21 +10830,26 @@ if (typeof document !== "undefined") {
           var pTime = pit.timeStart ? (pit.timeEnd ? (pit.timeStart + "–" + pit.timeEnd) : pit.timeStart) : (pit.timeEnd || "");
           pCards.push({
             t: parseStartTimeMinutes(pit.timeStart || pit.timeEnd), ord: pOrd++,
-            html: '<div class="a4-week-box" style="border-left:3px solid ' + esc(pTag.color) + ';"><div class="a4-week-box-lbl" style="color:' + esc(pTag.color) + ';">' + esc(pTag.label) + '</div>' +
+            html: '<div class="a4-week-box" style="border-left:3px solid ' + esc(pTag.color) + ';">' +
+              '<div class="a4-week-box-lbl" style="color:' + esc(pTag.color) + ';">' + esc(pTag.label) + '</div>' +
               (pTime ? '<div class="num" style="font-weight:800;color:#111827;">' + esc(pTime) + '</div>' : '') +
               '<div style="font-weight:700;color:#111827;">' + esc(pit.title) + '</div>' +
-              (pit.description ? '<div style="font-size:9.5px;color:#4B5563;">' + esc(pit.description) + '</div>' : '') + '</div>'
+              (pit.description ? '<div style="font-size:9.5px;color:#475569;margin-top:1px;">' + esc(pit.description) + '</div>' : '') +
+            '</div>'
           });
         }
       }
       pCards.sort(function(a, b){ return a.t !== b.t ? (a.t - b.t) : (a.ord - b.ord); });
+      var dayBadgeHtml = day.isGameDay
+        ? '<span class="micro-md-badge is-md">SPIELTAG</span>'
+        : (!pCards.length ? '<span class="ex-meta-tag" style="font-size:9px;padding:1px 5px;">FREI</span>' : '');
       colsHtml += '<div class="a4-week-col">' +
         '<div class="a4-week-col-hdr">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
-            '<b style="font-size:12px;">' + esc(day.dayShort) + ' ' + esc(day.dateDE) + '</b>' +
-            (day.mdLabel ? '<span class="micro-md-badge ' + (day.mdLabel === "MD" ? "is-md" : "") + '">' + esc(day.mdLabel) + '</span>' : '') +
+            '<b style="font-size:12px;color:#0F172A;">' + esc(DAY_NAMES_FULL[d]) + '</b>' +
+            dayBadgeHtml +
           '</div>' +
-          '<div style="margin-top:4px;">' + (tagI ? pillHtml(day.loadTag, tagI) : '<span style="font-size:10px;color:#94A3B8;">— Tag offen —</span>') + '</div>' +
+          '<div class="num" style="font-size:10px;color:#64748B;margin-top:2px;">' + esc(day.dateDE) + '</div>' +
         '</div>' +
         (pCards.length ? pCards.map(function(x){ return x.html; }).join("") : '<div class="a4-week-box" style="flex:1;border-bottom:none;color:#94A3B8;">Frei / Regeneration</div>') +
       '</div>';
@@ -10402,17 +10860,16 @@ if (typeof document !== "undefined") {
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;">' +
           '<div>' +
             '<div class="a4-mono-kicker">' +
-              '<span class="a4-mono-dot" style="background:' + (phInfo.accent || "#111827") + ';"></span>' +
-              '<span>' + esc(clubTxt) + ' · KABINEN-WOCHENPLAN (HIGH-LOW STEUERUNG)</span>' +
+              '<span class="a4-mono-dot" style="background:#F97316;"></span>' +
+              '<span>' + esc(clubTxt) + ' · WOCHENPLAN</span>' +
             '</div>' +
-            '<div class="a4-title" style="font-size:21px;margin:5px 0;">WOCHE ' + calWk.week + ' (KW ' + calWk.kw + ') — ' + fmtDateDE(calWk.startDate, false) + '–' + fmtDateDE(calWk.endDate, true) + '</div>' +
+            '<div class="a4-title" style="font-size:21px;margin:5px 0;">KW ' + calWk.kw + ' · ' + fmtDateDE(calWk.startDate, false) + '–' + fmtDateDE(calWk.endDate, true) + '</div>' +
             '<div class="a4-mono-subbar num">' +
-              '<span class="a4-mono-pill">' + esc(calWk.mesoName || "Saisonwoche") + '</span>' +
-              '<span>' + esc(calWk.phase || "Allgemein") + (calWk.waveLabel ? ' · Wochentyp: ' + esc(calWk.waveLabel) : '') + '</span>' +
-              '<span>Spiele: ' + calWk.games + ' · High: ' + wk.counts.High + ' · Med: ' + wk.counts.Med + ' · Low: ' + wk.counts.Low + '</span>' +
+              '<span class="a4-mono-pill">Saison ' + esc(curSeason) + '</span>' +
+              '<span>' + esc(subGamesTxt) + '</span>' +
             '</div>' +
           '</div>' +
-          renderProfileLogosHtml(prof, "a4-mono-logo", logoUri, "a4-mono-logos", "height:48px;max-width:96px;") +
+          renderProfileLogosHtml(prof, "a4-mono-logo", logoUri, "a4-mono-logos", "height:76px;max-width:152px;") +
         '</div>' +
       '</div>' +
       '<div class="a4-week-grid">' + colsHtml + '</div>' +
@@ -10472,7 +10929,7 @@ if (typeof document !== "undefined") {
         items.push({
           sort: parseStartTimeMinutes(cit.timeStart || cit.timeEnd),
           ord: ord++,
-          html: '<div class="cal-ev-card" style="border-left-color:' + esc(cTag.color) + ';background:' + esc(cTag.bg) + ';">' +
+          html: '<div class="cal-ev-card cal-ev-custom" style="--tag-acc:' + esc(cTag.color) + ';border-left-color:' + esc(cTag.color) + ';background:' + esc(cTag.bg) + ';">' +
             '<div class="cal-ev-time"><span>' + esc(cTime) + '</span>' +
               (cit.scSessionRef
                 ? '<button type="button" class="btn-icon-quiet" style="width:20px;height:20px;font-size:12px;" data-jump-sc-ref="' + esc(cit.scSessionRef) + '" title="Einheit öffnen">→</button>'
@@ -10499,6 +10956,7 @@ if (typeof document !== "undefined") {
     };
     var bd = document.getElementById("micro-day-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderMicroDayModal();
   }
 
@@ -10506,6 +10964,7 @@ if (typeof document !== "undefined") {
     UI_STATE.microDayModal.open = false;
     var bd = document.getElementById("micro-day-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function getMutableMicroDaySlot(prof, md) {
@@ -10550,10 +11009,11 @@ if (typeof document !== "undefined") {
     }
     var scOpts = '<option value="">— Keine S&amp;C Einheit verknüpft —</option>' +
       allScSess.map(function(sO){ return '<option value="' + esc(sO.ref) + '"' + (sO.ref === slot.scSessionRef ? ' selected' : '') + '>' + esc(sO.label) + '</option>'; }).join("");
-    var tagOpts = [{ name: "", bg: "#FFFFFF", fg: "#6B7280", accent: "#D2CEC2" }].concat(CATALOG.loadDayTags || []);
+    var tagOpts = [{ name: "", bg: "", fg: "", accent: "" }].concat(CATALOG.loadDayTags || []);
     var tagPills = tagOpts.map(function(tg) {
       var isAct = (slot.loadTag || "") === tg.name;
-      return '<button type="button" class="load-pill-opt' + (isAct ? ' active' : '') + '" style="background:' + tg.bg + ';color:' + tg.fg + ';border-color:' + (tg.accent || '#D2CEC2') + ';" data-mday-tag="' + esc(tg.name) + '">' + esc(tg.name || "Kein Tag") + '</button>';
+      var tStyle = tg.accent ? ('--tag-acc:' + tg.accent + ';background:' + tg.bg + ';color:' + tg.fg + ';border-color:' + tg.accent + ';') : '';
+      return '<button type="button" class="load-pill-opt' + (tg.accent ? ' has-tag-acc' : '') + (isAct ? ' active' : '') + '" style="' + tStyle + '" data-mday-tag="' + esc(tg.name) + '">' + esc(tg.name || "Kein Tag") + '</button>';
     }).join("");
 
     // Custom chronological events list
@@ -10564,18 +11024,18 @@ if (typeof document !== "undefined") {
         customItems.map(function(it) {
           var cTag = getCalendarTagInfo(it.tagId, APP_STATE);
           var tDisp = it.timeStart ? (it.timeEnd ? (it.timeStart + "–" + it.timeEnd) : it.timeStart) : (it.timeEnd || "Ohne Zeit");
-          return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:7px;border:1px solid var(--border);border-left:4px solid ' + esc(cTag.color) + ';background:' + esc(cTag.bg) + ';">' +
+          return '<div class="mday-item-row" style="--tag-acc:' + esc(cTag.color) + ';">' +
             '<div style="min-width:0;flex:1;">' +
               '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-                '<span class="num" style="font-size:11px;font-weight:700;color:#374151;">' + esc(tDisp) + '</span>' +
-                '<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fff;color:' + esc(cTag.color) + ';border:1px solid ' + esc(cTag.color) + '40;">' + esc(cTag.label) + '</span>' +
+                '<span class="mday-item-time num">' + esc(tDisp) + '</span>' +
+                '<span class="mday-item-badge">' + esc(cTag.label) + '</span>' +
               '</div>' +
-              '<div style="font-size:12.5px;font-weight:700;color:#111827;margin-top:2px;">' + esc(it.title) + '</div>' +
-              (it.description ? '<div style="font-size:11px;color:#4B5563;">' + esc(it.description) + '</div>' : '') +
+              '<div class="mday-item-title">' + esc(it.title) + '</div>' +
+              (it.description ? '<div class="mday-item-desc">' + esc(it.description) + '</div>' : '') +
             '</div>' +
             '<div style="display:flex;gap:4px;flex-shrink:0;">' +
-              '<button type="button" class="btn-icon-quiet" data-mday-edit-item="' + esc(it.id) + '" title="Bearbeiten">✎</button>' +
-              '<button type="button" class="btn-icon-quiet" style="color:#B91C1C;" data-mday-del-item="' + esc(it.id) + '" title="Löschen">✕</button>' +
+              '<button type="button" class="btn-icon-quiet" data-mday-edit-item="' + esc(it.id) + '" title="Bearbeiten">' + UI_ICONS.edit + '</button>' +
+              '<button type="button" class="btn-icon-quiet" style="color:#EF4444;" data-mday-del-item="' + esc(it.id) + '" title="Löschen">✕</button>' +
             '</div>' +
           '</div>';
         }).join("") + '</div>';
@@ -10588,20 +11048,20 @@ if (typeof document !== "undefined") {
       var allCalTags = getCalendarTags(APP_STATE);
       var tagPickHtml = allCalTags.map(function(ct) {
         var isSel = ct.id === dr.tagId;
-        return '<button type="button" class="load-pill-opt' + (isSel ? ' active' : '') + '" style="background:' + esc(ct.bg) + ';color:' + esc(ct.color) + ';border-color:' + esc(ct.color) + ';" data-mday-pick-tag="' + esc(ct.id) + '">' + esc(ct.label) + '</button>';
+        return '<button type="button" class="load-pill-opt has-tag-acc' + (isSel ? ' active' : '') + '" style="--tag-acc:' + esc(ct.color) + ';background:' + esc(ct.bg) + ';color:' + esc(ct.color) + ';border-color:' + esc(ct.color) + ';" data-mday-pick-tag="' + esc(ct.id) + '">' + esc(ct.label) + '</button>';
       }).join("");
       var draftScOpts = '<option value="">— Keine S&amp;C Einheit —</option>' +
         allScSess.map(function(sO){ return '<option value="' + esc(sO.ref) + '"' + (sO.ref === dr.scSessionRef ? ' selected' : '') + '>' + esc(sO.label) + '</option>'; }).join("");
       var tagMgrHtml = "";
       if (md.tagMgrOpen) {
-        tagMgrHtml = '<div style="margin-top:8px;padding:10px;border-radius:8px;background:#F8FAFC;border:1px solid var(--border);display:flex;flex-direction:column;gap:6px;">' +
-          '<div style="font-size:11px;font-weight:700;color:#374151;">Tags umbenennen, Farbe ändern oder neu anlegen:</div>' +
+        tagMgrHtml = '<div class="mday-tagmgr">' +
+          '<div style="font-size:11px;font-weight:700;color:var(--ink-sub);">Tags umbenennen, Farbe ändern oder neu anlegen:</div>' +
           allCalTags.map(function(ct) {
             return '<div style="display:flex;align-items:center;gap:6px;">' +
               '<input type="color" value="' + esc(ct.color) + '" id="mday-tag-col-' + esc(ct.id) + '" style="width:28px;height:26px;padding:1px;border:1px solid var(--border);border-radius:4px;cursor:pointer;">' +
               '<input type="text" class="cell-in" id="mday-tag-lbl-' + esc(ct.id) + '" value="' + esc(ct.label) + '" style="flex:1;height:26px;font-size:11.5px;">' +
               '<button type="button" class="btn btn-xs" data-mday-save-tag="' + esc(ct.id) + '">✓</button>' +
-              (allCalTags.length > 1 ? '<button type="button" class="btn btn-xs" style="color:#B91C1C;" data-mday-del-tag="' + esc(ct.id) + '">✕</button>' : '') +
+              (allCalTags.length > 1 ? '<button type="button" class="btn btn-xs" style="color:#EF4444;" data-mday-del-tag="' + esc(ct.id) + '">✕</button>' : '') +
             '</div>';
           }).join("") +
           '<div style="display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);">' +
@@ -10611,10 +11071,10 @@ if (typeof document !== "undefined") {
           '</div>' +
         '</div>';
       }
-      composerHtml = '<div style="padding:12px;border-radius:9px;background:#FAF9F5;border:1px solid var(--border);display:flex;flex-direction:column;gap:9px;margin-top:6px;">' +
+      composerHtml = '<div class="mday-composer">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-          '<strong style="font-size:12px;color:#111827;">' + (md.editItemId ? 'Termin bearbeiten' : 'Neuer Termin') + '</strong>' +
-          '<button type="button" class="btn btn-xs" id="btn-mday-toggle-tagmgr">⚙ Tags verwalten</button>' +
+          '<strong style="font-size:12px;color:var(--ink);">' + (md.editItemId ? 'Termin bearbeiten' : 'Neuer Termin') + '</strong>' +
+          '<button type="button" class="btn btn-xs" id="btn-mday-toggle-tagmgr">' + UI_ICONS.settings + ' Tags verwalten</button>' +
         '</div>' +
         '<div class="field"><label>Titel *</label><input type="text" class="cell-in" id="mday-item-title" placeholder="z.B. Video-Analyse, Eis-Einheit, Physio, Meeting..." value="' + esc(dr.title) + '"></div>' +
         '<div class="ctrl-grid" style="grid-template-columns:1fr 1fr;gap:8px;">' +
@@ -10623,7 +11083,7 @@ if (typeof document !== "undefined") {
         '</div>' +
         '<div class="field"><label>Beschreibung / Hinweis</label><input type="text" class="cell-in" id="mday-item-desc" placeholder="Optional: Inhalt, Ort, Gruppe..." value="' + esc(dr.description) + '"></div>' +
         '<div class="field"><label>Optional: S&amp;C Einheit verknüpfen</label><select class="cell-sel" id="mday-item-sc">' + draftScOpts + '</select></div>' +
-        '<div><div style="font-size:11px;font-weight:700;color:#374151;margin-bottom:5px;">Farb-Tag</div><div class="load-pill-picker">' + tagPickHtml + '</div>' + tagMgrHtml + '</div>' +
+        '<div><div style="font-size:11px;font-weight:700;color:var(--ink-sub);margin-bottom:5px;">Farb-Tag</div><div class="load-pill-picker">' + tagPickHtml + '</div>' + tagMgrHtml + '</div>' +
         '<div style="display:flex;justify-content:flex-end;gap:6px;">' +
           '<button type="button" class="btn btn-xs" id="btn-mday-cancel-item">Abbrechen</button>' +
           '<button type="button" class="btn btn-xs btn-dark" id="btn-mday-save-item">Termin speichern</button>' +
@@ -10641,10 +11101,10 @@ if (typeof document !== "undefined") {
         '</div>' +
       '</div>' +
       '<div class="diag-modal-body">' +
-        '<div><div style="font-size:11.5px;font-weight:700;color:#374151;margin-bottom:6px;">Tagesbelastung (High-Low)</div><div class="load-pill-picker">' + tagPills + '</div></div>' +
+        '<div><div style="font-size:11.5px;font-weight:700;color:var(--ink-sub);margin-bottom:6px;">Tagesbelastung (High-Low)</div><div class="load-pill-picker">' + tagPills + '</div></div>' +
         '<div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-            '<span style="font-size:11.5px;font-weight:700;color:#374151;">Tagestermine &amp; Zusatz-Einträge</span>' +
+            '<span style="font-size:11.5px;font-weight:700;color:var(--ink-sub);">Tagestermine &amp; Zusatz-Einträge</span>' +
             (!md.addingItem ? '<button type="button" class="btn btn-xs btn-dark" id="btn-mday-add-item">+ Termin hinzufügen</button>' : '') +
           '</div>' +
           customListHtml +
@@ -10758,7 +11218,7 @@ if (typeof document !== "undefined") {
               '<div><span class="micro-day-name">' + esc(day.dayShort) + '</span> <span class="micro-day-date num">' + esc(day.dateDE) + '</span></div>' +
               (day.mdLabel ? '<span class="micro-md-badge ' + (day.mdLabel === "MD" ? "is-md" : "") + '">' + esc(day.mdLabel) + '</span>' : '<span style="font-size:11px;color:#9CA3AF;">✎</span>') +
             '</div>' +
-            '<div><span class="cal-load-pill" style="background:' + tagInfo.bg + ';color:' + tagInfo.fg + ';border-color:' + (tagInfo.accent || '#D2CEC2') + ';">' + esc(day.loadTag || "Belastung offen") + '</span></div>' +
+            '<div><span class="cal-load-pill" style="--tag-acc:' + (tagInfo.accent || '#64748B') + ';background:' + tagInfo.bg + ';color:' + tagInfo.fg + ';border-color:' + (tagInfo.accent || '#D2CEC2') + ';">' + esc(day.loadTag || "Belastung offen") + '</span></div>' +
           '</div>' +
           '<div class="cal-col-body" data-open-micro-day="week:' + wIdx + ':' + d + '">' +
             buildCalendarDayCardsHtml(day, "week", wIdx, d) +
@@ -10799,8 +11259,8 @@ if (typeof document !== "undefined") {
       var tagI = slot.loadTag ? getLoadDayTagInfo(slot.loadTag) : { bg: "#FFFFFF", fg: "#6B7280", accent: "#D2CEC2" };
       html += '<div class="cal-col' + (dayObjT.isGameDay ? ' is-game' : '') + '">' +
         '<div class="cal-col-hdr" data-open-micro-day="template:' + mIdx + ':' + d + '">' +
-          '<div class="cal-col-top"><span class="micro-day-name">' + esc(DAY_NAMES_FULL[d]) + '</span><span style="font-size:11px;color:#9CA3AF;">✎</span></div>' +
-          '<div><span class="cal-load-pill" style="background:' + tagI.bg + ';color:' + tagI.fg + ';border-color:' + (tagI.accent || '#D2CEC2') + ';">' + esc(slot.loadTag || "Belastung offen") + '</span></div>' +
+          '<div class="cal-col-top"><span class="micro-day-name">' + esc(DAY_NAMES_FULL[d]) + '</span><span style="font-size:11px;color:var(--ink-muted);">' + UI_ICONS.edit + '</span></div>' +
+          '<div><span class="cal-load-pill" style="--tag-acc:' + (tagI.accent || '#64748B') + ';background:' + tagI.bg + ';color:' + tagI.fg + ';border-color:' + (tagI.accent || '#D2CEC2') + ';">' + esc(slot.loadTag || "Belastung offen") + '</span></div>' +
         '</div>' +
         '<div class="cal-col-body" data-open-micro-day="template:' + mIdx + ':' + d + '">' +
           buildCalendarDayCardsHtml(dayObjT, "template", mIdx, d) +
@@ -10880,6 +11340,7 @@ if (typeof document !== "undefined") {
     UI_STATE.logicModal = { open: true, tab: tabId || "load" };
     var bd = document.getElementById("logic-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderLogicModal();
   }
 
@@ -10887,6 +11348,7 @@ if (typeof document !== "undefined") {
     UI_STATE.logicModal.open = false;
     var bd = document.getElementById("logic-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderLogicModal() {
@@ -10962,8 +11424,8 @@ if (typeof document !== "undefined") {
         '<div><h3 class="diag-modal-title">Berechnungslogik &amp; Sportwissenschaftliche Formeln</h3><div style="font-size:11.5px;color:#6B7280;">Transparenter Überblick über alle Kennzahlen der App</div></div>' +
         '<button type="button" class="btn btn-xs" id="btn-logic-close">✕</button>' +
       '</div>' +
+      '<div class="logic-tabs-bar"><div class="subtab-bar">' + tabBtns + '</div></div>' +
       '<div class="diag-modal-body">' +
-        '<div class="subtab-bar" style="margin-bottom:4px;">' + tabBtns + '</div>' +
         bodyHtml +
       '</div>' +
       '<div class="diag-modal-footer">' +
@@ -11024,7 +11486,7 @@ if (typeof document !== "undefined") {
       html += '<div class="kpi-grid">' +
         indivReadyCardHtml +
         '<div class="kpi-card"><div class="kpi-lbl">Akute Last (7d) · ' + esc(UI_STATE.monPlayer === "TEAM-DURCHSCHNITT" ? "Team" : UI_STATE.monPlayer) + '</div><div class="kpi-val num">' + selectedLoad.acute7 + ' AU</div></div>' +
-        '<div class="kpi-card"><div class="kpi-lbl">ACWR (' + modeShortLbl + ')</div><div class="kpi-val num">' + (selectedLoad.acwr !== null ? selectedLoad.acwr.toFixed(2) : "—") + ' ' + (acwrInfo.cls ? '<span class="pill ' + acwrInfo.cls + '">' + esc(acwrInfo.label) + '</span>' : '') + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-lbl">ACWR (' + modeShortLbl + ')</div><div class="kpi-val kpi-val-flex num"><span>' + (selectedLoad.acwr !== null ? selectedLoad.acwr.toFixed(2) : "—") + '</span>' + (acwrInfo.cls ? '<span class="pill ' + acwrInfo.cls + '">' + esc(acwrInfo.label) + '</span>' : '') + '</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">Monotonie / Strain (7d)</div><div class="kpi-val num">' + (selectedLoad.monotony !== null ? selectedLoad.monotony.toFixed(2) : "—") + ' / ' + (selectedLoad.strain !== null ? selectedLoad.strain : "—") + '</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">Wo-zu-Wo Änderung</div><div class="kpi-val num">' + (selectedLoad.w2wPct !== null ? ((selectedLoad.w2wPct >= 0 ? "+" : "") + selectedLoad.w2wPct + "%") : "—") + '</div></div>' +
         '<div class="kpi-card"><div class="kpi-lbl">Auffällige Spieler heute</div><div class="kpi-val num"><span style="color:#DC2626;">' + sq.counts.redFlags + ' Rot</span> · <span style="color:#D97706;">' + sq.counts.amberFlags + ' Gelb</span></div></div>' +
@@ -11490,9 +11952,20 @@ if (typeof document !== "undefined") {
     refreshBriefingPreview(prof);
   }
 
+  var _printCleanupBound = false;
   function triggerPrintPages(pagesHtml) {
     var mount = document.getElementById("print-mount");
-    mount.innerHTML = pagesHtml;
+    if (!mount) return;
+    var cleanHtml = String(pagesHtml || "")
+      .replace(/\s+id="briefing-preview-(title|sub|notes)"/g, "");
+    mount.innerHTML = cleanHtml;
+    if (!_printCleanupBound && typeof window !== "undefined") {
+      _printCleanupBound = true;
+      window.addEventListener("afterprint", function() {
+        var m = document.getElementById("print-mount");
+        if (m) m.innerHTML = "";
+      });
+    }
     setTimeout(function() { window.print(); }, 60);
   }
 
@@ -11545,6 +12018,7 @@ if (typeof document !== "undefined") {
     dm.open = true;
     var bd = document.getElementById("diag-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderDiagModal(prof);
   }
 
@@ -11552,6 +12026,7 @@ if (typeof document !== "undefined") {
     UI_STATE.diagModal.open = false;
     var bd = document.getElementById("diag-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderDiagModal(prof) {
@@ -11570,8 +12045,8 @@ if (typeof document !== "undefined") {
     if (dm.player && !known) pOpts += '<option value="' + esc(dm.player) + '" selected>' + esc(dm.player) + '</option>';
 
     var presetBtns = Object.keys(DIAG_PRESET_BATTERIES).map(function(pk) {
-      return '<button type="button" class="btn btn-xs" data-diag-preset="' + pk + '">' + esc(DIAG_PRESET_BATTERIES[pk].label) + '</button>';
-    }).join("") + '<button type="button" class="btn btn-xs" data-diag-preset="clear">Auswahl leeren</button>';
+      return '<button type="button" class="diag-preset-btn" data-diag-preset="' + pk + '">' + UI_ICONS.layers + '<span>' + esc(DIAG_PRESET_BATTERIES[pk].label) + '</span></button>';
+    }).join("");
 
     var effCat = getEffectiveDiagCatalog(APP_STATE);
     var chipsHtml = effCat.filter(function(def) {
@@ -11607,14 +12082,18 @@ if (typeof document !== "undefined") {
           '<div class="field"><label>Spieler</label><select id="diag-m-player">' + pOpts + '</select></div>' +
         '</div>' +
         '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
-            '<span style="font-size:11.5px;font-weight:800;color:#374151;text-transform:uppercase;">1. Durchgeführte Tests wählen (' + dm.selectedTests.length + ')</span>' +
-            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' + presetBtns + '</div>' +
+          '<div class="diag-presets-box">' +
+            '<div class="diag-presets-hdr">' +
+              '<span class="diag-presets-lbl">' + UI_ICONS.layers + ' Schnell-Auswahl (Test-Batterien)</span>' +
+              '<button type="button" class="btn btn-xs" data-diag-preset="clear">Auswahl leeren</button>' +
+            '</div>' +
+            '<div class="diag-presets-row">' + presetBtns + '</div>' +
           '</div>' +
+          '<div style="font-size:11px;font-weight:800;color:var(--ink-sub);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:7px;">1. Einzeltests auswählen (' + dm.selectedTests.length + ' aktiv)</div>' +
           '<div class="diag-test-chips">' + chipsHtml + '</div>' +
         '</div>' +
         '<div>' +
-          '<div style="font-size:11.5px;font-weight:800;color:#374151;text-transform:uppercase;margin-bottom:8px;">2. Messwerte eintragen</div>' +
+          '<div style="font-size:11px;font-weight:800;color:var(--ink-sub);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">2. Messwerte eintragen</div>' +
           (inputsHtml
             ? ('<div class="diag-inputs-grid">' + inputsHtml + '</div>')
             : '<div style="padding:14px;border:1px dashed #D1D5DB;border-radius:8px;text-align:center;color:#6B7280;font-size:12.5px;">Bitte oben mindestens einen Test auswählen.</div>') +
@@ -11700,6 +12179,7 @@ if (typeof document !== "undefined") {
     pm.open = true;
     var bd = document.getElementById("profile-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderProfileModal();
     setTimeout(function() {
       var inp = document.getElementById("prof-m-name");
@@ -11711,6 +12191,7 @@ if (typeof document !== "undefined") {
     UI_STATE.profileModal.open = false;
     var bd = document.getElementById("profile-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderProfileModal() {
@@ -11817,6 +12298,7 @@ if (typeof document !== "undefined") {
     em.open = true;
     var bd = document.getElementById("ex-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderExerciseModal();
     setTimeout(function() {
       var inp = document.getElementById("ex-m-name");
@@ -11828,6 +12310,7 @@ if (typeof document !== "undefined") {
     UI_STATE.exModal.open = false;
     var bd = document.getElementById("ex-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderExerciseModal() {
@@ -11873,7 +12356,7 @@ if (typeof document !== "undefined") {
             '<div class="field"><label>Bewegungsmuster / Funktion</label><select id="ex-m-movement">' + movOpts + '</select></div>' +
           '</div>' +
           '<div class="ctrl-grid" style="grid-template-columns:1fr 1fr;gap:12px;">' +
-            '<div class="field"><label>Übungstyp</label><select id="ex-m-type" style="background-color:' + ctI.bg + ';color:' + ctI.fg + ';border-left:3px solid ' + (ctI.accent || ctI.fg) + ';">' + typeOpts + '</select></div>' +
+            '<div class="field"><label>Übungstyp</label><select id="ex-m-type" class="tinted-sel" style="--tag-acc:' + (ctI.accent || ctI.fg) + ';background-color:' + ctI.bg + ';color:' + ctI.fg + ';border-left:3px solid ' + (ctI.accent || ctI.fg) + ';">' + typeOpts + '</select></div>' +
             '<div class="field"><label>Symmetrie</label><select id="ex-m-symmetry">' + symOpts + '</select></div>' +
           '</div>' +
         '</div>' +
@@ -11889,7 +12372,7 @@ if (typeof document !== "undefined") {
             '<div class="field"><label>Kontakte / Sprung</label>' +
               '<label class="ex-jump-toggle" for="ex-m-isJump">' +
                 '<input type="checkbox" id="ex-m-isJump"' + (em.isJump ? ' checked' : '') + '>' +
-                '<span style="font-size:12px;font-weight:600;color:#111827;">Sprung-Übung (Kontakte zählen)</span>' +
+                '<span style="font-size:12px;font-weight:600;">Sprung-Übung (Kontakte zählen)</span>' +
               '</label>' +
             '</div>' +
           '</div>' +
@@ -11959,6 +12442,7 @@ if (typeof document !== "undefined") {
     pm.open = true;
     var bd = document.getElementById("player-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderPlayerModal();
     setTimeout(function() {
       var inp = document.getElementById("pl-m-name");
@@ -11970,6 +12454,7 @@ if (typeof document !== "undefined") {
     UI_STATE.playerModal.open = false;
     var bd = document.getElementById("player-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderPlayerModal() {
@@ -11998,7 +12483,7 @@ if (typeof document !== "undefined") {
           '<div class="ctrl-grid" style="grid-template-columns:0.8fr 0.8fr 1.6fr 0.9fr;gap:10px;align-items:end;">' +
             '<div class="field"><label>Jahrgang</label><input type="number" id="pl-m-by" class="cell-in c" placeholder="1999" value="' + esc(pm.birthYear) + '"></div>' +
             '<div class="field"><label>Gewicht (kg)</label><input type="number" step="0.5" id="pl-m-bw" class="cell-in c" placeholder="85" value="' + esc(pm.bw) + '"></div>' +
-            '<div class="field"><label>Belastungs-Status</label><select id="pl-m-status" style="background-color:' + stI.bg + ';color:' + stI.fg + ';border-left:3px solid ' + (stI.accent || stI.fg) + ';">' + stOpts + '</select></div>' +
+            '<div class="field"><label>Belastungs-Status</label><select id="pl-m-status" class="tinted-sel" style="--tag-acc:' + (stI.accent || stI.fg) + ';background-color:' + stI.bg + ';color:' + stI.fg + ';border-left:3px solid ' + (stI.accent || stI.fg) + ';">' + stOpts + '</select></div>' +
             '<div class="field"><label>Kader-Status</label><label class="ex-jump-toggle" for="pl-m-active"><input type="checkbox" id="pl-m-active"' + (pm.active ? ' checked' : '') + '><span style="font-size:12px;font-weight:700;">Aktiv</span></label></div>' +
           '</div>' +
         '</div>' +
@@ -12048,6 +12533,7 @@ if (typeof document !== "undefined") {
     bm.open = true;
     var bd = document.getElementById("bulk-player-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderBulkPlayerModal(prof);
     setTimeout(function() {
       var ta = document.getElementById("bulk-pl-text");
@@ -12059,6 +12545,7 @@ if (typeof document !== "undefined") {
     UI_STATE.bulkPlayerModal.open = false;
     var bd = document.getElementById("bulk-player-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   // ---- Command Palette (⌘K / Ctrl+K) ----
@@ -12090,8 +12577,8 @@ if (typeof document !== "undefined") {
     if (!box) return;
     box.innerHTML =
       '<div class="cmd-search-bar">' +
-        '<span style="font-size:16px;color:var(--ink-muted);">⌕</span>' +
-        '<input type="text" id="cmd-search-input" placeholder="Ansicht, Athlet, Mesozyklus oder Aktion suchen..." value="' + esc(UI_STATE.cmdModal.query || "") + '">' +
+        '<span style="display:inline-flex;align-items:center;color:var(--ink-muted);">' + UI_ICONS.search + '</span>' +
+        '<input type="text" id="cmd-search-input" placeholder="Tab, Athlet oder Aktion suchen..." value="' + esc(UI_STATE.cmdModal.query || "") + '">' +
         '<button type="button" class="btn btn-xs" id="btn-cmd-close">Esc</button>' +
       '</div>' +
       '<div id="cmd-list-slot" class="cmd-list">' + renderCmdListHtml() + '</div>' +
@@ -12107,6 +12594,7 @@ if (typeof document !== "undefined") {
     UI_STATE.cmdModal.activeIdx = 0;
     var bd = document.getElementById("cmd-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderCmdModal();
     setTimeout(function() {
       var inp = document.getElementById("cmd-search-input");
@@ -12118,6 +12606,7 @@ if (typeof document !== "undefined") {
     UI_STATE.cmdModal.open = false;
     var bd = document.getElementById("cmd-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function executeCmdItem(item) {
@@ -12131,10 +12620,20 @@ if (typeof document !== "undefined") {
       UI_STATE.activeView = "players";
       renderAll();
       openPlayerModal(prof, null);
-    } else if (item.actionType === "open-bulk-players") {
-      UI_STATE.activeView = "players";
-      renderAll();
-      openBulkPlayerModal(prof);
+    } else if (item.actionType === "create-session") {
+      UI_STATE.activeView = "sessions";
+      if (prof.blocks && prof.blocks.length) {
+        if (UI_STATE.activeMeso >= prof.blocks.length) UI_STATE.activeMeso = prof.blocks.length - 1;
+        ensureMesosSynced(prof);
+        var cTarget = UI_STATE.sessionTarget || "TEAM";
+        var cSessArr = ensureTargetSessionsArray(prof, UI_STATE.activeMeso, cTarget);
+        var cNumW = (prof.blocks[UI_STATE.activeMeso] && prof.blocks[UI_STATE.activeMeso].weeks) || 4;
+        cSessArr.push(createBlankSession(cSessArr.length + 1, cNumW));
+        UI_STATE.activeSessIdx = cSessArr.length - 1;
+        saveState();
+      } else {
+        renderAll();
+      }
     } else if (item.actionType === "open-diag-modal") {
       UI_STATE.activeView = "diagnostics";
       renderAll();
@@ -12143,37 +12642,11 @@ if (typeof document !== "undefined") {
       UI_STATE.activeView = "exercises";
       renderAll();
       openExerciseModal(prof, null);
-    } else if (item.actionType === "open-profile-modal") {
-      openProfileModal(null);
-    } else if (item.actionType === "switch-season") {
-      switchProfileSeason(prof, item.payload, NORM_EMBEDDED);
-      UI_STATE.activeMeso = 0;
-      UI_STATE.pdfMeso = 0;
-      UI_STATE.microWeekIdx = 0;
-      saveState();
+    } else if (item.actionType === "toggle-theme") {
+      var isNowDarkC = !document.documentElement.classList.contains("dark-mode");
+      applyThemeMode(isNowDarkC ? "dark" : "light", true);
     } else if (item.actionType === "athlete-profile") {
       openAthleteProfile(item.payload, UI_STATE.activeView);
-    } else if (item.actionType === "athlete-session") {
-      UI_STATE.sessionTarget = item.payload;
-      UI_STATE.activeSessIdx = 0;
-      UI_STATE.pdfPlayer = item.payload;
-      UI_STATE.activeView = "sessions";
-      renderAll();
-    } else if (item.actionType === "athlete-diag") {
-      UI_STATE.diagSelector = item.payload;
-      UI_STATE.activeView = "diagnostics";
-      renderAll();
-    } else if (item.actionType === "open-meso-sessions") {
-      UI_STATE.activeMeso = Number(item.payload) || 0;
-      UI_STATE.activeSessIdx = 0;
-      UI_STATE.activeView = "sessions";
-      renderAll();
-    } else if (item.actionType === "switch-profile") {
-      APP_STATE.activeProfileId = item.payload;
-      UI_STATE.sessionTarget = "TEAM";
-      UI_STATE.pdfPlayer = "TEAM-VORLAGE";
-      UI_STATE.diagSelector = "TEAM-DURCHSCHNITT";
-      saveState();
     }
   }
 
@@ -12213,9 +12686,9 @@ if (typeof document !== "undefined") {
     }).join("");
 
     var hdrBadges = tm.customTpl
-      ? '<span class="pill" style="background:#FFFFFF;border:1px solid var(--border-strong);color:var(--ink);">Eigene Vorlage: <b>' + esc(tpl.name || "Vorlage") + '</b></span>'
-      : ('<span class="pill" style="background:#FFFFFF;border:1px solid var(--border-strong);color:var(--ink);">Modell: <b>' + esc(tpl.model) + '</b></span>' +
-         '<span class="pill" style="background:#FFFFFF;border:1px solid var(--border-strong);color:var(--ink);">Peaks: <b>' + esc(tpl.peak) + '</b></span>');
+      ? '<span class="ex-meta-tag">Eigene Vorlage: <b>' + esc(tpl.name || "Vorlage") + '</b></span>'
+      : ('<span class="ex-meta-tag">Modell: <b>' + esc(tpl.model) + '</b></span>' +
+         '<span class="ex-meta-tag">Peaks: <b>' + esc(tpl.peak) + '</b></span>');
 
     box.innerHTML =
       '<div class="diag-modal-hdr">' +
@@ -12233,7 +12706,7 @@ if (typeof document !== "undefined") {
               (curSess > 0 ? (' (inkl. <b>' + curSess + ' Trainingseinheit' + (curSess === 1 ? '' : 'en') + '</b>)') : '') +
               ' geplant. Beim Laden dieser Vorlage werden die vorhandenen Mesozyklen durch die neue Struktur ersetzt.' +
             '</div>')
-          : ('<div style="padding:10px 12px;border-radius:8px;background:#F3F4F6;border:1px solid #D1D5DB;font-size:12px;color:#374151;">' +
+          : ('<div class="assign-info-box">' +
               'Für das gewählte Modell und die Peak-Struktur werden <b>' + tpl.blocks.length + ' Mesozyklen (' + totW + ' Wochen)</b> angelegt.' +
             '</div>')) +
         '<div style="margin-top:12px;">' +
@@ -12260,6 +12733,7 @@ if (typeof document !== "undefined") {
     };
     var bd = document.getElementById("template-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderTemplateModal(prof);
   }
 
@@ -12272,6 +12746,7 @@ if (typeof document !== "undefined") {
     UI_STATE.templateModal.customTpl = null;
     var bd = document.getElementById("template-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
     if (revertSelection && wasAuto) {
       var prof = getActiveProfile();
       if (prof && prof.settings) {
@@ -12320,6 +12795,7 @@ if (typeof document !== "undefined") {
     loadPhaseDraftIntoSettings();
     var bd = document.getElementById("settings-modal-backdrop");
     if (bd) bd.classList.add("open");
+    syncModalScrollLock();
     renderSettingsModal();
   }
 
@@ -12327,6 +12803,7 @@ if (typeof document !== "undefined") {
     UI_STATE.settingsModal.open = false;
     var bd = document.getElementById("settings-modal-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
   }
 
   function renderSettingsModal() {
@@ -12346,7 +12823,7 @@ if (typeof document !== "undefined") {
       var phRows = actPhases.map(function(ph, pi) {
         var sw = getPhaseSwatch(ph.accent);
         return '<tr>' +
-          '<td><input class="cell-in" style="min-width:175px;background-color:' + ph.bg + ';color:' + ph.fg + ';border-left:3px solid ' + (ph.accent || ph.fg) + ';font-weight:700;" data-st-ph="' + pi + ':name" value="' + esc(ph.name) + '"></td>' +
+          '<td><input class="cell-in tinted-input" style="min-width:175px;--tag-acc:' + (ph.accent || ph.fg) + ';background-color:' + ph.bg + ';color:' + ph.fg + ';border-left:3px solid ' + (ph.accent || ph.fg) + ';font-weight:700;" data-st-ph="' + pi + ':name" value="' + esc(ph.name) + '"></td>' +
           '<td class="c"><input class="cell-in c" style="width:56px;" maxlength="4" data-st-ph="' + pi + ':code" value="' + esc(ph.code || "") + '"></td>' +
           '<td><select class="cell-sel" style="width:105px;" data-st-ph="' + pi + ':colorId">' +
             PHASE_COLOR_SWATCHES.map(function(s){ return '<option value="' + s.id + '"' + (s.id===sw.id?' selected':'') + '>' + esc(s.name) + '</option>'; }).join("") +
@@ -12434,12 +12911,13 @@ if (typeof document !== "undefined") {
       }
 
       var rowsHtml = (sm.draftBlocks || []).map(function(b, bi) {
-        var phI = b.phase ? getPhaseInfo(b.phase) : { bg: "#FFFFFF", fg: "#111827", accent: "" };
+        var phI = b.phase ? getPhaseInfo(b.phase) : { bg: "", fg: "", accent: "" };
+        var stPhStyle = phI.accent ? ('--tag-acc:' + phI.accent + ';background-color:' + phI.bg + ';color:' + phI.fg + ';border-left:3px solid ' + phI.accent + ';') : '';
         return '<tr>' +
           '<td class="c"><b>M' + (bi + 1) + '</b></td>' +
           '<td><input class="cell-in" style="min-width:150px;" data-st-blk="' + bi + ':title" value="' + esc(b.title || "") + '"></td>' +
           '<td class="c"><input type="number" min="1" max="16" class="cell-in c" style="width:60px;" data-st-blk="' + bi + ':weeks" value="' + esc(b.weeks) + '"></td>' +
-          '<td><select class="cell-sel' + (phI.accent ? ' tinted-sel' : '') + '" style="min-width:175px;' + (phI.accent ? ('--tag-acc:' + phI.accent + ';') : '') + 'background-color:' + phI.bg + ';color:' + phI.fg + ';' + (phI.accent ? ('border-left:3px solid ' + phI.accent + ';') : '') + '" data-st-blk="' + bi + ':phase">' +
+          '<td><select class="cell-sel' + (phI.accent ? ' tinted-sel' : '') + '" style="min-width:175px;' + stPhStyle + '" data-st-blk="' + bi + ':phase">' +
             (function() {
               var phL = getActivePhases(APP_STATE);
               var hasC = !b.phase || phL.some(function(x){ return x.name === b.phase; });
@@ -12481,7 +12959,7 @@ if (typeof document !== "undefined") {
           '<td><input class="cell-in" style="min-width:170px;" data-st-diag-fld="' + esc(t.id) + ':label" value="' + esc(t.label) + '"></td>' +
           '<td><input class="cell-in" style="width:92px;" data-st-diag-fld="' + esc(t.id) + ':shortLabel" value="' + esc(t.shortLabel) + '"></td>' +
           '<td><input class="cell-in c" style="width:68px;" data-st-diag-fld="' + esc(t.id) + ':unit" value="' + esc(t.unit) + '"></td>' +
-          '<td><select class="cell-sel" style="width:128px;" data-st-diag-fld="' + esc(t.id) + ':dir">' +
+          '<td><select class="cell-sel" style="width:142px;" data-st-diag-fld="' + esc(t.id) + ':dir">' +
             '<option value="high"' + (t.dir==='high'?' selected':'') + '>Höher besser</option>' +
             '<option value="low"' + (t.dir==='low'?' selected':'') + '>Niedriger besser</option>' +
           '</select></td>' +
@@ -12553,6 +13031,182 @@ if (typeof document !== "undefined") {
       '<div class="diag-modal-footer">' +
         '<button type="button" class="btn btn-sm" id="btn-st-cancel">Schließen</button>' +
         footerHtml +
+      '</div>';
+  }
+
+  // ---- Session Exercise Picker Modal (for clicking exercise name in Session Planner) ----
+  function openSessExPickerModal(sessIdx, rowIdx) {
+    if (!UI_STATE.sessExPickerModal) {
+      UI_STATE.sessExPickerModal = { open: false, sessIdx: 0, rowIdx: 0, search: "", cat: "Alle", mov: "Alle", page: 1, pageSize: 25 };
+    }
+    var m = UI_STATE.sessExPickerModal;
+    m.open = true;
+    m.sessIdx = Number(sessIdx) || 0;
+    m.rowIdx = Number(rowIdx) || 0;
+    m.search = "";
+    m.cat = "Alle";
+    m.mov = "Alle";
+    m.page = 1;
+    var bd = document.getElementById("sess-ex-picker-modal-backdrop");
+    if (bd) bd.classList.add("open");
+    syncModalScrollLock();
+    renderSessExPickerModal();
+    setTimeout(function() {
+      var inp = document.getElementById("sess-modal-ex-search");
+      if (inp) inp.focus();
+    }, 20);
+  }
+
+  function closeSessExPickerModal() {
+    if (UI_STATE.sessExPickerModal) UI_STATE.sessExPickerModal.open = false;
+    var bd = document.getElementById("sess-ex-picker-modal-backdrop");
+    if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
+  }
+
+  function renderSessExPickerModalListHtml(prof) {
+    var m = UI_STATE.sessExPickerModal || { search: "", cat: "Alle", mov: "Alle", page: 1, pageSize: 25, sessIdx: 0, rowIdx: 0 };
+    var tArr = getTargetSessions(prof, UI_STATE.activeMeso, UI_STATE.sessionTarget || "TEAM", false).sessions || [];
+    var curRow = (tArr[m.sessIdx] && tArr[m.sessIdx].rows) ? tArr[m.sessIdx].rows[m.rowIdx] : null;
+    var curName = curRow ? curRow.exercise : "";
+    var q = String(m.search || "").trim().toLowerCase();
+    var matches = (prof.exercises || []).filter(function(ex) {
+      if (m.cat !== "Alle" && ex.category !== m.cat) return false;
+      if (m.mov !== "Alle" && ex.movement !== m.mov) return false;
+      if (!q) return true;
+      return (ex.name && ex.name.toLowerCase().indexOf(q) !== -1) ||
+             (ex.category && ex.category.toLowerCase().indexOf(q) !== -1) ||
+             (ex.movement && ex.movement.toLowerCase().indexOf(q) !== -1);
+    });
+    if (!matches.length) {
+      return '<div style="padding:26px;text-align:center;color:var(--ink-muted);font-size:12.5px;">Keine passenden Übungen gefunden.</div>';
+    }
+    var pg = paginateList(matches, m.page, m.pageSize);
+    m.page = pg.page;
+    UI_STATE.sessExModalPage = pg.page;
+    UI_STATE.sessExModalPageSize = pg.pageSize;
+    var out = '<div class="sess-modal-pick-list">';
+    for (var i = 0; i < pg.items.length; i++) {
+      var ex = pg.items[i];
+      var isCur = ex.name === curName;
+      var sub = [ex.category, ex.movement].filter(Boolean).join(" · ");
+      out += '<button type="button" class="sess-modal-pick-item' + (isCur ? ' is-cur' : '') + '" data-apply-row-ex="' + esc(ex.name) + '">' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:13px;font-weight:700;">' + esc(ex.name) + (ex.isJump ? ' <span class="ex-tag-jump">Jump</span>' : '') + '</div>' +
+          (sub ? '<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">' + esc(sub) + '</div>' : '') +
+        '</div>' +
+        '<span class="btn btn-xs' + (isCur ? ' btn-dark' : '') + '">' + (isCur ? 'Aktiv' : 'Wählen') + '</span>' +
+      '</button>';
+    }
+    out += '</div>' + renderPagerBarHtml(pg, "sessExModal", true);
+    return out;
+  }
+
+  function renderSessExPickerModal() {
+    var box = document.getElementById("sess-ex-picker-modal");
+    if (!box) return;
+    var prof = getActiveProfile();
+    var m = UI_STATE.sessExPickerModal || { search: "", cat: "Alle", mov: "Alle", page: 1, pageSize: 25 };
+    var ef = getAvailableExerciseFilters(prof.exercises, m.cat, m.mov);
+    if (!ef.validCat) { m.cat = "Alle"; ef = getAvailableExerciseFilters(prof.exercises, m.cat, m.mov); }
+    if (!ef.validMov) { m.mov = "Alle"; ef = getAvailableExerciseFilters(prof.exercises, m.cat, m.mov); }
+    box.innerHTML =
+      '<div class="diag-modal-hdr">' +
+        '<div><h3 class="diag-modal-title">Übung auswählen</h3><div style="font-size:11.5px;color:var(--ink-muted);">Klicke eine Übung an, um sie in die Zeile zu übernehmen</div></div>' +
+        '<button type="button" class="btn btn-xs" id="btn-sess-ex-modal-close">✕</button>' +
+      '</div>' +
+      '<div class="diag-modal-body">' +
+        '<input type="text" id="sess-modal-ex-search" class="cell-in" placeholder="Übung, Kategorie oder Muster suchen..." value="' + esc(m.search || "") + '">' +
+        '<div class="ctrl-grid" style="grid-template-columns:1fr 1fr;gap:8px;">' +
+          '<select id="sess-modal-ex-cat" class="cell-sel"><option value="Alle">Alle Kategorien</option>' +
+            ef.categories.map(function(c){ return '<option ' + (c === m.cat ? 'selected' : '') + '>' + esc(c) + '</option>'; }).join("") +
+          '</select>' +
+          '<select id="sess-modal-ex-mov" class="cell-sel"><option value="Alle">Alle Bewegungsmuster</option>' +
+            ef.movements.map(function(mv){ return '<option ' + (mv === m.mov ? 'selected' : '') + '>' + esc(mv) + '</option>'; }).join("") +
+          '</select>' +
+        '</div>' +
+        '<div id="sess-modal-ex-list-slot">' + renderSessExPickerModalListHtml(prof) + '</div>' +
+      '</div>' +
+      '<div class="diag-modal-footer"><button type="button" class="btn btn-sm" id="btn-sess-ex-modal-cancel">Schließen</button></div>';
+  }
+
+  // ---- Season Squad Import Modal ----
+  function openSquadImportModal(prof) {
+    var sources = listImportableSquadSeasons(prof);
+    if (!sources.length) return;
+    var firstSrc = sources[0];
+    UI_STATE.squadImportModal = {
+      open: true,
+      sourceSeason: firstSrc.season,
+      mode: "merge",
+      resetStatus: true,
+      selectedNames: firstSrc.players.map(function(p){ return p.name; }),
+      error: ""
+    };
+    var bd = document.getElementById("squad-import-modal-backdrop");
+    if (bd) bd.classList.add("open");
+    syncModalScrollLock();
+    renderSquadImportModal(prof);
+  }
+
+  function closeSquadImportModal() {
+    if (UI_STATE.squadImportModal) UI_STATE.squadImportModal.open = false;
+    var bd = document.getElementById("squad-import-modal-backdrop");
+    if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
+  }
+
+  function renderSquadImportModal(prof) {
+    var box = document.getElementById("squad-import-modal");
+    if (!box) return;
+    var sources = listImportableSquadSeasons(prof);
+    if (!sources.length) { closeSquadImportModal(); return; }
+    var sim = UI_STATE.squadImportModal;
+    var srcObj = sources.filter(function(s){ return s.season === sim.sourceSeason; })[0] || sources[0];
+    sim.sourceSeason = srcObj.season;
+    var selMap = {};
+    (sim.selectedNames || []).forEach(function(nm){ selMap[nm] = true; });
+    var checksHtml = srcObj.players.map(function(pl) {
+      var chk = Boolean(selMap[pl.name]);
+      return '<label class="assign-pl-item' + (chk ? ' is-checked' : '') + '">' +
+        '<input type="checkbox" data-sim-pl="' + esc(pl.name) + '"' + (chk ? ' checked' : '') + '>' +
+        '<span>' + esc(pl.name) + (pl.position ? (' <span style="color:var(--ink-muted);">(' + esc(pl.position) + ')</span>') : '') + '</span>' +
+      '</label>';
+    }).join("");
+    box.innerHTML =
+      '<div class="diag-modal-hdr">' +
+        '<div><h3 class="diag-modal-title">Kader aus anderer Saison übernehmen</h3><div style="font-size:11.5px;color:var(--ink-muted);">Ziel-Saison: ' + esc(getProfileSeason(prof)) + '</div></div>' +
+        '<button type="button" class="btn btn-xs" id="btn-sim-close">✕</button>' +
+      '</div>' +
+      '<div class="diag-modal-body">' +
+        '<div class="ctrl-grid" style="grid-template-columns:1fr 1fr;gap:10px;">' +
+          '<div class="field"><label>Quell-Saison</label><select id="sim-sel-season" class="cell-sel">' +
+            sources.map(function(s){ return '<option value="' + esc(s.season) + '"' + (s.season === sim.sourceSeason ? ' selected' : '') + '>Saison ' + esc(s.season) + ' (' + s.count + ' Athleten)</option>'; }).join("") +
+          '</select></div>' +
+          '<div class="field"><label>Import-Modus</label><select id="sim-sel-mode" class="cell-sel">' +
+            '<option value="merge"' + (sim.mode !== "replace" ? ' selected' : '') + '>Zusammenführen (Duplikate überspringen)</option>' +
+            '<option value="replace"' + (sim.mode === "replace" ? ' selected' : '') + '>Aktuellen Kader ersetzen</option>' +
+          '</select></div>' +
+        '</div>' +
+        '<label class="ex-jump-toggle" for="sim-reset-status">' +
+          '<input type="checkbox" id="sim-reset-status"' + (sim.resetStatus ? ' checked' : '') + '>' +
+          '<span style="font-size:12px;font-weight:600;">Status auf „Voll belastbar (Team)“ &amp; Aktiv zurücksetzen</span>' +
+        '</label>' +
+        '<div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            '<span style="font-size:11.5px;font-weight:700;color:var(--ink-sub);">Athleten auswählen (' + (sim.selectedNames || []).length + ' / ' + srcObj.count + ')</span>' +
+            '<div style="display:flex;gap:5px;">' +
+              '<button type="button" class="btn btn-xs" id="btn-sim-all">Alle</button>' +
+              '<button type="button" class="btn btn-xs" id="btn-sim-none">Keine</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="assign-player-grid" style="max-height:240px;overflow-y:auto;">' + checksHtml + '</div>' +
+        '</div>' +
+        (sim.error ? '<div style="padding:8px 10px;border-radius:6px;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:700;">' + esc(sim.error) + '</div>' : '') +
+      '</div>' +
+      '<div class="diag-modal-footer">' +
+        '<button type="button" class="btn btn-sm" id="btn-sim-cancel">Abbrechen</button>' +
+        '<button type="button" class="btn btn-sm btn-dark" id="btn-sim-confirm">Kader importieren</button>' +
       '</div>';
   }
 
@@ -12771,6 +13425,7 @@ if (typeof document !== "undefined") {
         }
       } catch (errQ) {}
     }
+    syncExerciseInspectorSticky();
   }
 
   // ---- Global Event Delegation ----
@@ -12859,6 +13514,8 @@ if (typeof document !== "undefined") {
         return;
       }
       if (UI_STATE.bulkPlayerModal && UI_STATE.bulkPlayerModal.open) { closeBulkPlayerModal(); return; }
+      if (UI_STATE.sessExPickerModal && UI_STATE.sessExPickerModal.open) { closeSessExPickerModal(); return; }
+      if (UI_STATE.squadImportModal && UI_STATE.squadImportModal.open) { closeSquadImportModal(); return; }
       if (UI_STATE.playerModal && UI_STATE.playerModal.open) { closePlayerModal(); return; }
       if (UI_STATE.exModal && UI_STATE.exModal.open) { closeExerciseModal(); return; }
       if (UI_STATE.profileModal && UI_STATE.profileModal.open) { closeProfileModal(); return; }
@@ -12992,7 +13649,7 @@ if (typeof document !== "undefined") {
       return;
     }
     if (t.closest("#btn-ath-pdf")) {
-      if (UI_STATE.activeAthlete) triggerPrintPages([buildAthleteReportPrintHtml(prof, UI_STATE.activeAthlete)], false);
+      if (UI_STATE.activeAthlete) triggerPrintPages('<div class="print-page">' + buildAthleteReportPrintHtml(prof, UI_STATE.activeAthlete) + '</div>');
       return;
     }
     var jumpAthSc = t.closest("[data-jump-ath-sc]");
@@ -13193,13 +13850,30 @@ if (typeof document !== "undefined") {
     }
     if (t.closest("#btn-sess-jump-today")) {
       var jNowCal = compute52Weeks(prof);
-      var jNowD = new Date();
+      var jNowD = parseISODate(fmtDateISO(new Date()));
+      var jHit = false;
       for (var jni = 0; jni < jNowCal.weeks.length; jni++) {
         if (jNowD >= jNowCal.weeks[jni].startDate && jNowD <= jNowCal.weeks[jni].endDate && jNowCal.weeks[jni].mesoIndex) {
           UI_STATE.activeMeso = jNowCal.weeks[jni].mesoIndex - 1;
-          UI_STATE.activeSessWeek = Math.max(0, (jNowCal.weeks[jni].blkWeek || 1) - 1);
+          UI_STATE.activeSessWeek = Math.max(0, (jNowCal.weeks[jni].blockWeek || 1) - 1);
           UI_STATE.activeSessIdx = 0;
+          jHit = true;
           break;
+        }
+      }
+      if (!jHit) {
+        var jFallbackWk = getSeasonWeekIndexForDate(prof, fmtDateISO(jNowD));
+        var jPrevMeso = -1;
+        for (var jf = 0; jf < jNowCal.weeks.length; jf++) {
+          if (jNowCal.weeks[jf].mesoIndex) {
+            jPrevMeso = jNowCal.weeks[jf].mesoIndex - 1;
+            if (jf >= jFallbackWk) break;
+          }
+        }
+        if (jPrevMeso >= 0) {
+          UI_STATE.activeMeso = jPrevMeso;
+          UI_STATE.activeSessWeek = 0;
+          UI_STATE.activeSessIdx = 0;
         }
       }
       renderAll();
@@ -14348,31 +15022,121 @@ if (typeof document !== "undefined") {
       openExerciseModal(prof, null);
       return;
     }
+    // Session Exercise Picker Modal & Season Squad Import Modal click handlers
+    var pickRowExBtn = t.closest("[data-pick-row-ex]");
+    if (pickRowExBtn) {
+      var prPts = pickRowExBtn.getAttribute("data-pick-row-ex").split(":");
+      openSessExPickerModal(Number(prPts[0]) || 0, Number(prPts[1]) || 0);
+      return;
+    }
+    if (t.id === "sess-ex-picker-modal-backdrop" || t.closest("#btn-sess-ex-modal-close") || t.closest("#btn-sess-ex-modal-cancel")) {
+      closeSessExPickerModal();
+      return;
+    }
+    var applyRowExBtn = t.closest("[data-apply-row-ex]");
+    if (applyRowExBtn) {
+      var chosenExName = applyRowExBtn.getAttribute("data-apply-row-ex");
+      var mPick = UI_STATE.sessExPickerModal;
+      if (mPick) {
+        var arArr = getTargetSessions(prof, UI_STATE.activeMeso, UI_STATE.sessionTarget || "TEAM", false).sessions;
+        if (arArr[mPick.sessIdx] && arArr[mPick.sessIdx].rows[mPick.rowIdx]) {
+          var arRow = arArr[mPick.sessIdx].rows[mPick.rowIdx];
+          arRow.exercise = chosenExName;
+          var arMeta = getExerciseMeta(prof, chosenExName);
+          if (arMeta) {
+            arRow.category = arMeta.category || "";
+            arRow.movement = arMeta.movement || "";
+            if (!arRow.mode && arMeta.mode) arRow.mode = arMeta.mode;
+            if (!arRow.tempo && arMeta.tempo) arRow.tempo = arMeta.tempo;
+            if (!arRow.rest && arMeta.rest !== undefined) arRow.rest = arMeta.rest;
+            if (!arRow.refLift && arMeta.refLift) arRow.refLift = arMeta.refLift;
+            if (!arRow.note && arMeta.cue) arRow.note = arMeta.cue;
+          }
+          closeSessExPickerModal();
+          saveState();
+          return;
+        }
+      }
+      closeSessExPickerModal();
+      return;
+    }
+    if (t.closest("#btn-import-season-squad")) {
+      openSquadImportModal(prof);
+      return;
+    }
+    if (t.id === "squad-import-modal-backdrop" || t.closest("#btn-sim-close") || t.closest("#btn-sim-cancel")) {
+      closeSquadImportModal();
+      return;
+    }
+    if (t.closest("#btn-sim-all") && UI_STATE.squadImportModal) {
+      var srcAll = listImportableSquadSeasons(prof).filter(function(s){ return s.season === UI_STATE.squadImportModal.sourceSeason; })[0];
+      if (srcAll) UI_STATE.squadImportModal.selectedNames = srcAll.players.map(function(p){ return p.name; });
+      renderSquadImportModal(prof); return;
+    }
+    if (t.closest("#btn-sim-none") && UI_STATE.squadImportModal) {
+      UI_STATE.squadImportModal.selectedNames = [];
+      renderSquadImportModal(prof); return;
+    }
+    if (t.closest("#btn-sim-confirm") && UI_STATE.squadImportModal) {
+      var simC = UI_STATE.squadImportModal;
+      if (!simC.selectedNames || !simC.selectedNames.length) {
+        simC.error = "Bitte mindestens einen Athleten auswählen.";
+        renderSquadImportModal(prof); return;
+      }
+      var resImp = importSquadFromSeason(prof, simC.sourceSeason, {
+        mode: simC.mode,
+        selectedNames: simC.selectedNames,
+        resetStatus: simC.resetStatus
+      });
+      if (!resImp.ok) {
+        simC.error = resImp.error || "Import fehlgeschlagen.";
+        renderSquadImportModal(prof); return;
+      }
+      closeSquadImportModal();
+      saveState();
+      return;
+    }
+
     var pagerPageBtn = t.closest("[data-pager-scope][data-pager-page]");
     if (pagerPageBtn && !pagerPageBtn.disabled) {
       var pScope = pagerPageBtn.getAttribute("data-pager-scope");
       var pVal = pagerPageBtn.getAttribute("data-pager-page");
       var pKey = pScope + "Page";
-      var curP = Number(UI_STATE[pKey]) || 1;
-      UI_STATE[pKey] = pVal === "prev" ? Math.max(1, curP - 1) : (pVal === "next" ? curP + 1 : Math.max(1, Number(pVal) || 1));
-      if (pScope === "sessPick") {
-        var slotPick = document.getElementById("sess-picker-list-slot");
-        if (slotPick) { slotPick.innerHTML = renderSessionExPickerListHtml(prof); slotPick.scrollTop = 0; }
+      var curP = pScope === "sessExModal" ? ((UI_STATE.sessExPickerModal && UI_STATE.sessExPickerModal.page) || 1) : (Number(UI_STATE[pKey]) || 1);
+      var nextP = pVal === "prev" ? Math.max(1, curP - 1) : (pVal === "next" ? curP + 1 : Math.max(1, Number(pVal) || 1));
+      if (pScope === "sessExModal" && UI_STATE.sessExPickerModal) {
+        UI_STATE.sessExPickerModal.page = nextP;
+        var slotModalEx = document.getElementById("sess-modal-ex-list-slot");
+        if (slotModalEx) slotModalEx.innerHTML = renderSessExPickerModalListHtml(prof);
       } else {
-        renderAll();
+        UI_STATE[pKey] = nextP;
+        if (pScope === "sessPick") {
+          var slotPick = document.getElementById("sess-picker-list-slot");
+          if (slotPick) { slotPick.innerHTML = renderSessionExPickerListHtml(prof); slotPick.scrollTop = 0; }
+        } else {
+          renderAll();
+        }
       }
       return;
     }
     var pagerSizeBtn = t.closest("[data-pager-scope][data-pager-size]");
     if (pagerSizeBtn) {
       var sScope = pagerSizeBtn.getAttribute("data-pager-scope");
-      UI_STATE[sScope + "PageSize"] = Number(pagerSizeBtn.getAttribute("data-pager-size")) === 50 ? 50 : 25;
-      UI_STATE[sScope + "Page"] = 1;
-      if (sScope === "sessPick") {
-        var slotPickSz = document.getElementById("sess-picker-list-slot");
-        if (slotPickSz) { slotPickSz.innerHTML = renderSessionExPickerListHtml(prof); slotPickSz.scrollTop = 0; }
+      var nextSz = Number(pagerSizeBtn.getAttribute("data-pager-size")) === 50 ? 50 : 25;
+      if (sScope === "sessExModal" && UI_STATE.sessExPickerModal) {
+        UI_STATE.sessExPickerModal.pageSize = nextSz;
+        UI_STATE.sessExPickerModal.page = 1;
+        var slotModalExSz = document.getElementById("sess-modal-ex-list-slot");
+        if (slotModalExSz) slotModalExSz.innerHTML = renderSessExPickerModalListHtml(prof);
       } else {
-        renderAll();
+        UI_STATE[sScope + "PageSize"] = nextSz;
+        UI_STATE[sScope + "Page"] = 1;
+        if (sScope === "sessPick") {
+          var slotPickSz = document.getElementById("sess-picker-list-slot");
+          if (slotPickSz) { slotPickSz.innerHTML = renderSessionExPickerListHtml(prof); slotPickSz.scrollTop = 0; }
+        } else {
+          renderAll();
+        }
       }
       return;
     }
@@ -14907,6 +15671,7 @@ if (typeof document !== "undefined") {
     if (t.id === "pl-m-status") {
       UI_STATE.playerModal.status = t.value;
       var stSelI = getStatusInfo(t.value);
+      t.style.setProperty("--tag-acc", stSelI.accent || stSelI.fg);
       t.style.backgroundColor = stSelI.bg;
       t.style.color = stSelI.fg;
       t.style.borderLeft = "3px solid " + (stSelI.accent || stSelI.fg);
@@ -15020,6 +15785,11 @@ if (typeof document !== "undefined") {
       UI_STATE.activeMeso = 0;
       UI_STATE.pdfMeso = 0;
       UI_STATE.microWeekIdx = 0;
+      UI_STATE.sessionTarget = "TEAM";
+      UI_STATE.pdfPlayer = "TEAM-VORLAGE";
+      UI_STATE.diagSelector = "TEAM-DURCHSCHNITT";
+      UI_STATE.activeAthlete = "";
+      if (UI_STATE.activeView === "athleteProfile") UI_STATE.activeView = "players";
       saveState();
       return;
     }
@@ -15161,10 +15931,48 @@ if (typeof document !== "undefined") {
     if (t.id === "ex-m-type") {
       UI_STATE.exModal.type = t.value;
       var ctSelI = getContractionInfo(t.value);
+      t.style.setProperty("--tag-acc", ctSelI.accent || ctSelI.fg);
       t.style.backgroundColor = ctSelI.bg;
       t.style.color = ctSelI.fg;
       t.style.borderLeft = "3px solid " + (ctSelI.accent || ctSelI.fg);
       return;
+    }
+    if (t.id === "sess-modal-ex-cat" && UI_STATE.sessExPickerModal) {
+      UI_STATE.sessExPickerModal.cat = t.value;
+      UI_STATE.sessExPickerModal.page = 1;
+      var mf1 = getAvailableExerciseFilters(prof.exercises, UI_STATE.sessExPickerModal.cat, UI_STATE.sessExPickerModal.mov);
+      if (!mf1.validMov) UI_STATE.sessExPickerModal.mov = "Alle";
+      renderSessExPickerModal(); return;
+    }
+    if (t.id === "sess-modal-ex-mov" && UI_STATE.sessExPickerModal) {
+      UI_STATE.sessExPickerModal.mov = t.value;
+      UI_STATE.sessExPickerModal.page = 1;
+      var mf2 = getAvailableExerciseFilters(prof.exercises, UI_STATE.sessExPickerModal.cat, UI_STATE.sessExPickerModal.mov);
+      if (!mf2.validCat) UI_STATE.sessExPickerModal.cat = "Alle";
+      renderSessExPickerModal(); return;
+    }
+    if (t.id === "sim-sel-season" && UI_STATE.squadImportModal) {
+      UI_STATE.squadImportModal.sourceSeason = t.value;
+      var srcCh = listImportableSquadSeasons(prof).filter(function(s){ return s.season === t.value; })[0];
+      UI_STATE.squadImportModal.selectedNames = srcCh ? srcCh.players.map(function(p){ return p.name; }) : [];
+      UI_STATE.squadImportModal.error = "";
+      renderSquadImportModal(prof); return;
+    }
+    if (t.id === "sim-sel-mode" && UI_STATE.squadImportModal) {
+      UI_STATE.squadImportModal.mode = t.value; return;
+    }
+    if (t.id === "sim-reset-status" && UI_STATE.squadImportModal) {
+      UI_STATE.squadImportModal.resetStatus = t.checked; return;
+    }
+    if (t.hasAttribute("data-sim-pl") && UI_STATE.squadImportModal) {
+      var simNm = t.getAttribute("data-sim-pl");
+      var simArr = UI_STATE.squadImportModal.selectedNames || [];
+      var sIdx = simArr.indexOf(simNm);
+      if (t.checked && sIdx === -1) simArr.push(simNm);
+      else if (!t.checked && sIdx !== -1) simArr.splice(sIdx, 1);
+      UI_STATE.squadImportModal.selectedNames = simArr;
+      UI_STATE.squadImportModal.error = "";
+      renderSquadImportModal(prof); return;
     }
     if (t.id === "ex-m-isJump") { UI_STATE.exModal.isJump = t.checked; return; }
 
@@ -15287,6 +16095,13 @@ if (typeof document !== "undefined") {
       updateDiagModalLiveMetrics();
       return;
     }
+    if (e.target && e.target.id === "sess-modal-ex-search" && UI_STATE.sessExPickerModal) {
+      UI_STATE.sessExPickerModal.search = e.target.value;
+      UI_STATE.sessExPickerModal.page = 1;
+      var slotMs = document.getElementById("sess-modal-ex-list-slot");
+      if (slotMs) slotMs.innerHTML = renderSessExPickerModalListHtml(getActiveProfile());
+      return;
+    }
     if (e.target && e.target.id === "cmd-search-input") {
       UI_STATE.cmdModal.query = e.target.value;
       UI_STATE.cmdModal.activeIdx = 0;
@@ -15372,6 +16187,13 @@ if (typeof document !== "undefined") {
         var rSel = getElementFocusSelector(e.relatedTarget);
         if (rSel) PENDING_FOCUS_TARGET = { selector: rSel, selectText: true, expiresAt: Date.now() + 500 };
       }
+      if (e.relatedTarget && e.relatedTarget.closest) {
+        var navTgt = e.relatedTarget.closest("[data-view]");
+        if (navTgt) {
+          UI_STATE.activeView = navTgt.getAttribute("data-view");
+          document.body.classList.remove("rail-mobile-open");
+        }
+      }
       renderAll();
     }
   });
@@ -15394,7 +16216,7 @@ if (typeof document !== "undefined") {
         '<div class="alpha-info-card">' +
           '<h4>1. Als eigenständige App installieren (Desktop &amp; iPad)</h4>' +
           '<p>In <b>Chrome / Edge</b> auf das Installations-Symbol in der Adressleiste klicken. Auf <b>Safari / iPad</b> über <i>Teilen → Zum Home-Bildschirm / Zum Dock hinzufügen</i> installieren.</p>' +
-          '<div style="margin-top:6px;"><button type="button" class="btn btn-xs btn-dark" id="btn-pwa-install" style="' + (DEFERRED_INSTALL_PROMPT ? '' : 'display:none;') + '">⬇ App jetzt installieren</button></div>' +
+          '<div style="margin-top:6px;"><button type="button" class="btn btn-xs btn-dark" id="btn-pwa-install" style="' + (DEFERRED_INSTALL_PROMPT ? '' : 'display:none;') + '">' + UI_ICONS.download + ' App jetzt installieren</button></div>' +
         '</div>' +
         '<div class="alpha-info-card">' +
           '<h4>2. 100% Lokal &amp; Offline (IndexedDB)</h4>' +
@@ -15409,11 +16231,13 @@ if (typeof document !== "undefined") {
         '<button type="button" class="btn btn-sm btn-dark" id="btn-alpha-welcome-ok">Verstanden &amp; starten</button>' +
       '</div>';
     bd.classList.add("open");
+    syncModalScrollLock();
   }
 
   function closeAlphaWelcomeModal(markSeen) {
     var bd = document.getElementById("alpha-welcome-backdrop");
     if (bd) bd.classList.remove("open");
+    syncModalScrollLock();
     if (markSeen) {
       try { localStorage.setItem(ALPHA_WELCOME_KEY, APP_VERSION); } catch (eW) {}
     }
@@ -15433,6 +16257,15 @@ if (typeof document !== "undefined") {
   }
 
   if (typeof window !== "undefined") {
+    var onInspScroll = function() {
+      if (_exInspRaf) return;
+      _exInspRaf = window.requestAnimationFrame(function() {
+        _exInspRaf = 0;
+        syncExerciseInspectorSticky();
+      });
+    };
+    window.addEventListener("scroll", onInspScroll, { passive: true });
+    window.addEventListener("resize", onInspScroll, { passive: true });
     window.addEventListener("beforeinstallprompt", function(e) {
       e.preventDefault();
       DEFERRED_INSTALL_PROMPT = e;
