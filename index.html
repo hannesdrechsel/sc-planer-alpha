@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.9";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.10";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -1802,8 +1802,9 @@ html.dark-mode .status-dot-wrap > select.pl-status-sel {
 }
 .cal-ev-card .pill { white-space: normal; text-align: left; line-height: 1.25; max-width: 100%; }
 .cal-ev-card:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(15,23,42,0.08); }
-.cal-ev-card.cal-ev-game { background: #111827; border-color: #111827; border-left-color: #111827; color: #FFFFFF; }
-.cal-ev-card.cal-ev-game .cal-ev-time, .cal-ev-card.cal-ev-game .cal-ev-title { color: #FFFFFF; }
+.cal-ev-card.cal-ev-game { background: #F5F3FF; border-color: #DDD6FE; border-left-color: #7C3AED; color: var(--ink); }
+.cal-ev-card.cal-ev-game .cal-ev-time { color: #6D28D9; }
+.cal-ev-card.cal-ev-game .cal-ev-title { color: var(--ink); }
 .cal-ev-card.cal-ev-team { background: #F0F6FF; border-color: #BFDBFE; border-left-color: #3B82F6; }
 .cal-ev-card.cal-ev-team .cal-ev-time { color: #1D4ED8; }
 .cal-ev-card.cal-ev-sc   { background: #FFF7ED; border-color: #FED7AA; border-left-color: #F97316; }
@@ -2354,8 +2355,9 @@ html.dark-mode .cal-ev-card.cal-ev-team { background: rgba(59,130,246,0.12); bor
 html.dark-mode .cal-ev-card.cal-ev-team .cal-ev-time { color: #93C5FD; }
 html.dark-mode .cal-ev-card.cal-ev-sc { background: rgba(249,115,22,0.13); border-color: rgba(249,115,22,0.32); border-left-color: #FB923C; }
 html.dark-mode .cal-ev-card.cal-ev-sc .cal-ev-time { color: #FDBA74; }
-html.dark-mode .cal-ev-card.cal-ev-game { background: #F4F4F4; border-color: #F4F4F4; border-left-color: #F4F4F4; color: #111827; }
-html.dark-mode .cal-ev-card.cal-ev-game .cal-ev-time, html.dark-mode .cal-ev-card.cal-ev-game .cal-ev-title { color: #111827; }
+html.dark-mode .cal-ev-card.cal-ev-game { background: rgba(124, 58, 237, 0.14); border-color: rgba(167, 139, 250, 0.32); border-left-color: #A78BFA; color: #F0F0F0; }
+html.dark-mode .cal-ev-card.cal-ev-game .cal-ev-time { color: #C4B5FD; }
+html.dark-mode .cal-ev-card.cal-ev-game .cal-ev-title { color: #F0F0F0; }
 html.dark-mode .cal-ev-card.cal-ev-other { background: rgba(148,163,184,0.10); border-color: rgba(148,163,184,0.24); border-left-color: #94A3B8; }
 html.dark-mode .pill-dot-tag { background: rgba(255,255,255,0.04); color: #E5E5E5; border-color: rgba(255,255,255,0.12); }
 html.dark-mode .panel-hdr { background: transparent; border-bottom-color: rgba(255,255,255,0.08); }
@@ -2451,10 +2453,13 @@ html.dark-mode .chart-box svg .svg-deload-lbl { fill: #A3A3A3; }
   background: #FFFFFF; border: 1px solid #E5E7EB; border-left: 3px solid #CBD5E1;
   color: #1E293B;
 }
-.dash-day-ev.ev-team { border-left-color: #CBD5E1; }
-.dash-day-ev.ev-sc { border-color: #CBD5E1; border-left-color: #334155; }
-.dash-day-ev.ev-game { background: #111827; border-color: #111827; border-left-color: #111827; color: #FFFFFF; }
-.dash-day-ev.ev-game .dash-day-ev-time, .dash-day-ev.ev-game .dash-day-ev-title { color: #FFFFFF; }
+.dash-day-ev.ev-team { background: #F0F6FF; border-color: #BFDBFE; border-left-color: #3B82F6; }
+.dash-day-ev.ev-team .dash-day-ev-time { color: #1D4ED8; }
+.dash-day-ev.ev-sc { background: #FFF7ED; border-color: #FED7AA; border-left-color: #F97316; }
+.dash-day-ev.ev-sc .dash-day-ev-time { color: #C2410C; }
+.dash-day-ev.ev-game { background: #F5F3FF; border-color: #DDD6FE; border-left-color: #7C3AED; color: var(--ink); }
+.dash-day-ev.ev-game .dash-day-ev-time { color: #6D28D9; }
+.dash-day-ev.ev-game .dash-day-ev-title { color: #0F172A; }
 .dash-day-ev-time { font-size: 10px; font-weight: 700; color: #64748B; }
 .dash-day-ev-title { font-weight: 600; color: #0F172A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dash-day-free { font-size: 11px; color: #94A3B8; font-style: italic; padding-top: 4px; }
@@ -2502,11 +2507,15 @@ html.dark-mode .dash-day-col.is-today { background: rgba(249, 115, 22, 0.08); }
 html.dark-mode .dash-day-ev {
   background: #161616; border-color: rgba(255,255,255,0.10); border-left-color: rgba(255,255,255,0.22); color: #E5E5E5;
 }
-html.dark-mode .dash-day-ev.ev-sc { border-color: rgba(255,255,255,0.16); border-left-color: #E5E5E5; }
+html.dark-mode .dash-day-ev.ev-team { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.28); border-left-color: #60A5FA; }
+html.dark-mode .dash-day-ev.ev-team .dash-day-ev-time { color: #93C5FD; }
+html.dark-mode .dash-day-ev.ev-sc { background: rgba(249, 115, 22, 0.13); border-color: rgba(249, 115, 22, 0.32); border-left-color: #FB923C; }
+html.dark-mode .dash-day-ev.ev-sc .dash-day-ev-time { color: #FDBA74; }
 html.dark-mode .dash-day-ev.ev-game {
-  background: #F4F4F4; border-color: #F4F4F4; border-left-color: #F4F4F4; color: #111827;
+  background: rgba(124, 58, 237, 0.14); border-color: rgba(167, 139, 250, 0.32); border-left-color: #A78BFA; color: #F0F0F0;
 }
-html.dark-mode .dash-day-ev.ev-game .dash-day-ev-time, html.dark-mode .dash-day-ev.ev-game .dash-day-ev-title { color: #111827; }
+html.dark-mode .dash-day-ev.ev-game .dash-day-ev-time { color: #C4B5FD; }
+html.dark-mode .dash-day-ev.ev-game .dash-day-ev-title { color: #F0F0F0; }
 html.dark-mode .dash-day-ev-time { color: #9E9E9E; }
 html.dark-mode .dash-day-ev-title { color: #F4F4F4; }
 html.dark-mode .dash-flags-bar { background: transparent; border-top-color: rgba(255,255,255,0.08); }
@@ -2576,6 +2585,8 @@ html.dark-mode .athlete-report-a4 .asym-card-hdr,
 html.dark-mode #print-mount .asym-card-hdr { color: #334155 !important; }
 html.dark-mode .athlete-report-a4 .asym-vals,
 html.dark-mode #print-mount .asym-vals { color: #0F172A !important; }
+html.dark-mode .athlete-report-a4 .a4-sheet-body,
+html.dark-mode #print-mount .athlete-report-a4 .a4-sheet-body { background: #FFFFFF !important; color: #0F172A !important; }
 html.dark-mode #print-mount .a4-sheet-body { background: #F8FAFC !important; color: #0F172A !important; }
 html.dark-mode #print-mount .a4-block-card,
 html.dark-mode #print-mount .a4-log-bar,
@@ -3545,7 +3556,7 @@ html.dark-mode #sc-toast {
   opacity: 0.38; cursor: default; pointer-events: none;
 }
 
-/* ---- Unified Club Branding Pack ---- */
+/* ---- Unified Team Branding Pack ---- */
 .brand-pack-grid {
   display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 18px; align-items: start;
@@ -3607,6 +3618,123 @@ html.dark-mode .brand-swatch-btn { box-shadow: inset 0 0 0 1px rgba(255, 255, 25
 html.dark-mode .brand-mini-card {
   background: #FFFFFF; border-color: rgba(255, 255, 255, 0.16); color: #0F172A;
 }
+
+/* ---- Concept 2: Dynamic Varsity Command Rail Team Branding ---- */
+html.has-brand-theme {
+  --accent: var(--brand-accent, #1D4ED8);
+}
+html.dark-mode.has-brand-theme {
+  --accent: var(--brand-accent-dark, #3B82F6);
+}
+html.has-brand-theme #app-rail.cmd-rail {
+  background: linear-gradient(180deg, var(--brand-rail-top, #0F265C) 0%, var(--brand-rail-bot, #0A193D) 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+html.dark-mode.has-brand-theme #app-rail.cmd-rail {
+  background: linear-gradient(180deg, var(--brand-rail-top-dark, #0B1B40) 0%, var(--brand-rail-bot-dark, #07122B) 100%) !important;
+  border-right: 1px solid rgba(var(--brand-glow-rgb, 96, 165, 250), 0.22) !important;
+}
+html.has-brand-theme #app-rail .cmd-rail-brand {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+  background: transparent !important;
+}
+html.has-brand-theme #app-rail .menu-trigger {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+}
+html.has-brand-theme #app-rail .menu-trigger:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+html.has-brand-theme #app-rail .menu-trigger div[style*="font-weight:700"] { color: #FFFFFF !important; }
+html.has-brand-theme #app-rail .menu-trigger-meta { color: var(--brand-rail-sub, rgba(219, 234, 254, 0.80)) !important; opacity: 0.88; }
+html.has-brand-theme #app-rail .menu-trigger svg { stroke: var(--brand-rail-sub, #DBEAFE) !important; }
+html.has-brand-theme #app-rail .wf-stage-hdr { color: var(--brand-rail-sub, #BFDBFE) !important; opacity: 0.62; }
+html.has-brand-theme #app-rail .wf-stage.active-stage .wf-stage-hdr { color: var(--brand-rail-sub, #DBEAFE) !important; opacity: 0.92; }
+html.has-brand-theme #app-rail .nav-btn { color: rgba(248, 250, 252, 0.88) !important; }
+html.has-brand-theme #app-rail .nav-btn .nav-btn-left svg { color: var(--brand-rail-sub, #BFDBFE) !important; opacity: 0.82; }
+html.has-brand-theme #app-rail .nav-btn:hover { background: rgba(255, 255, 255, 0.09) !important; color: #FFFFFF !important; }
+html.has-brand-theme #app-rail .nav-btn:hover .nav-btn-left svg { color: #FFFFFF !important; opacity: 1; }
+html.has-brand-theme #app-rail .nav-btn.active {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 3px 0 0 var(--brand-rail-glow, #60A5FA) !important;
+}
+html.has-brand-theme #app-rail .nav-btn.active .nav-btn-left svg {
+  color: var(--brand-rail-glow, #60A5FA) !important;
+  opacity: 1;
+}
+html.has-brand-theme #app-rail .nav-badge { background: rgba(255, 255, 255, 0.14) !important; color: #F1F5F9 !important; }
+html.has-brand-theme #app-rail .nav-badge-red { background: #DC2626 !important; color: #FFFFFF !important; }
+html.has-brand-theme #app-rail .cmd-rail-footer {
+  background: rgba(0, 0, 0, 0.18) !important;
+  border-top-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.has-brand-theme #app-rail .cmd-rail-theme-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+}
+html.has-brand-theme #app-rail .cmd-rail-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+html.dark-mode.has-brand-theme .ui-switch,
+html.dark-mode.has-brand-theme #app-rail .cmd-rail-theme-btn .ui-switch {
+  background: var(--brand-accent-dark, #3B82F6) !important;
+  border-color: var(--brand-accent-dark, #3B82F6) !important;
+}
+html.has-brand-theme #app-rail .cmd-rail-brand-sig {
+  border-top-color: rgba(255, 255, 255, 0.10) !important;
+  color: var(--brand-rail-sub, #BFDBFE) !important;
+  opacity: 0.56 !important;
+}
+html.has-brand-theme .kpi-gauge-bar.on,
+html.has-brand-theme .meso-wk-bar-fill {
+  background: var(--accent) !important;
+}
+html.has-brand-theme .season-progress-fill,
+html.dark-mode.has-brand-theme .season-progress-fill {
+  background: linear-gradient(90deg, var(--brand-rail-top, #0F265C) 0%, var(--accent) 100%) !important;
+}
+html.has-brand-theme .dash-meso-card.is-current,
+html.dark-mode.has-brand-theme .dash-meso-card.is-current {
+  border-left-color: var(--accent) !important;
+}
+html.has-brand-theme .subtab-btn.active,
+html.dark-mode.has-brand-theme .subtab-btn.active {
+  box-shadow: inset 0 -2px 0 var(--accent) !important;
+}
+html.has-brand-theme .sess-wk-pill.is-active,
+html.has-brand-theme .sess-tl-sc.is-active {
+  background: var(--brand-accent-soft, #EFF6FF) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+html.dark-mode.has-brand-theme .sess-wk-pill.is-active,
+html.dark-mode.has-brand-theme .sess-tl-sc.is-active {
+  background: rgba(var(--brand-glow-rgb, 96, 165, 250), 0.18) !important;
+  border-color: var(--brand-accent-dark, #3B82F6) !important;
+  color: #FFFFFF !important;
+}
+html.has-brand-theme .sess-mx-tbl th.is-cur-wk {
+  box-shadow: inset 0 3px 0 var(--accent) !important;
+}
+html.has-brand-theme .ex-row.is-selected {
+  background: var(--brand-accent-soft, #EFF6FF) !important;
+  box-shadow: inset 3.5px 0 0 var(--accent) !important;
+}
+html.dark-mode.has-brand-theme .ex-row.is-selected {
+  background: rgba(var(--brand-glow-rgb, 96, 165, 250), 0.16) !important;
+  box-shadow: inset 3.5px 0 0 var(--brand-accent-dark, #3B82F6) !important;
+}
+html.has-brand-theme .split-resizer:hover::before,
+html.has-brand-theme body.is-split-dragging .split-resizer::before,
+html.has-brand-theme .split-resizer:hover .split-resizer-grip,
+html.has-brand-theme body.is-split-dragging .split-resizer-grip {
+  background: var(--accent) !important;
+}
+html.has-brand-theme .chart-box svg .svg-today-line { stroke: var(--accent) !important; }
+html.has-brand-theme .chart-box svg .svg-today-pill { fill: var(--accent) !important; }
 
 /* ---- Embedded Split-View Iframe Mode (must stay at end to override zoom rules) ---- */
 html.is-split-embed { zoom: 1 !important; }
@@ -7146,19 +7274,23 @@ function buildAthleteReportPrintHtml(prof, playerName) {
   }
   if (!rowsHtml) rowsHtml = '<tr><td colspan="6" class="c" style="padding:12px;color:#64748B;">Keine Verlaufsdaten eingetragen.</td></tr>';
 
-  var pal = (typeof getPdfBrandPalette === "function") ? getPdfBrandPalette(prof, logoUri) : { accent: "#111827", fg: "#FFFFFF" };
-  return '<div class="athlete-report-a4" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
-    '<div class="a4-mono-hdr">' +
-      '<div class="a4-mono-grid">' +
-        '<div style="display:flex;flex-direction:column;justify-content:space-between;">' +
-          '<div class="a4-mono-kicker"><span class="a4-mono-dot" style="background:' + esc(pal.accent) + ';"></span><span>' + esc(clubTxt) + ' · ATHLETEN-PROFIL &amp; DIAGNOSTIK</span></div>' +
-          '<div class="a4-title" style="font-size:22px;margin:6px 0;">' + esc(playerName) + '</div>' +
-          '<div class="a4-mono-subbar num"><span class="a4-mono-pill">' + esc(pl.position || "Kader") + '</span><span>BW: ' + (ap.bw ? ap.bw + " kg" : "—") + '</span><span>' + esc(pl.status || "Voll belastbar") + '</span></div>' +
+  var pal = (typeof getPdfBrandPalette === "function") ? getPdfBrandPalette(prof, logoUri) : { accent: "#111827", fg: "#FFFFFF", safe: "#111827" };
+  var palStyle = '--p3-accent:' + pal.accent + ';--p3-accent-fg:' + pal.fg + ';--p3-accent-safe:' + (pal.safe || pal.accent) + ';';
+  var wmHtml = logoUri
+    ? '<div class="p3-watermark" aria-hidden="true"><img src="' + logoUri + '" alt=""></div>'
+    : '';
+  var statusShort = String(pl.status || "Voll belastbar").replace(/\s*\([^)]*\)\s*/g, "").trim() || "Voll belastbar";
+  var testDateTxt = ap.latestDate ? fmtDateDE(parseISODate(ap.latestDate), true) : "—";
+  return '<div class="athlete-report-a4" style="' + palStyle + '">' +
+    '<div class="p3-hdr">' +
+      '<div class="p3-crest-wrap"><div class="p3-crest-shield">' + renderProfileLogosHtml(prof, "", logoUri, "a4-mono-logos", "") + '</div></div>' +
+      '<div class="p3-hdr-mid">' +
+        '<div class="p3-hdr-meta num">' +
+          '<span class="p3-meso-pill">' + esc(pl.position || "Kader") + ' · ' + esc(statusShort) + '</span>' +
+          '<span>' + esc(clubTxt) + ' · Test: ' + esc(testDateTxt) + ' (' + sum.count + ')</span>' +
         '</div>' +
-        '<div class="a4-mono-right">' +
-          '<div class="a4-mono-idtop"><div><div class="a4-mono-lbl">Letzter Test</div><div class="a4-player-name num">' + (ap.latestDate ? fmtDateDE(parseISODate(ap.latestDate), true) : "—") + '</div><div class="a4-mono-status">' + sum.count + ' Messungen</div></div>' + renderProfileLogosHtml(prof, "a4-mono-logo", logoUri, "a4-mono-logos", "") + '</div>' +
-          '<div class="a4-mono-tele num"><div><span>EUR (CMJ/SJ)</span><b>' + (ap.eur.valid ? ap.eur.val.toFixed(2) : "—") + '</b></div><div><span>MAS</span><b>' + (ap.mas ? ap.mas.toFixed(2) + " m/s" : "—") + '</b></div></div>' +
-        '</div>' +
+        '<div class="a4-title" style="font-size:22px;margin:2px 0 0;">' + esc(playerName) + '</div>' +
+        '<div class="p3-hdr-sub num">BW: <b>' + (ap.bw ? ap.bw + " kg" : "—") + '</b> · MAS: <b>' + (ap.mas ? ap.mas.toFixed(2) + " m/s" : "—") + '</b> · EUR: <b>' + (ap.eur.valid ? ap.eur.val.toFixed(2) : "—") + '</b></div>' +
       '</div>' +
     '</div>' +
     '<div class="briefing-kpi-row">' +
@@ -7167,7 +7299,8 @@ function buildAthleteReportPrintHtml(prof, playerName) {
       '<div class="briefing-kpi-box"><span>Rel. Bench</span><b class="num">' + (ap.relBench ? ap.relBench.toFixed(2) + " xKG" : "—") + '</b></div>' +
       '<div class="briefing-kpi-box"><span>Rel. IMTP</span><b class="num">' + (ap.relImtp ? ap.relImtp.toFixed(1) + " N/kg" : "—") + '</b></div>' +
     '</div>' +
-    '<div style="padding:12px 24px 20px;background:#F8FAFC;">' +
+    '<div class="a4-sheet-body" style="padding:14px 20px 18px;">' +
+      wmHtml +
       '<div class="briefing-sec-hdr">Links / Rechts Asymmetrie (&lt;10% Grün · 10–15% Gelb · &gt;15% Rot)</div>' +
       '<div class="asym-grid" style="margin-bottom:12px;">' + asymHtml + '</div>' +
       '<div class="briefing-sec-hdr">Team-Z-Score &amp; Perzentil-Profil</div>' +
@@ -7390,7 +7523,7 @@ var WORKFLOW_NAV_STAGES = [
   { id: "planning",   num: "2", title: "Planung",    sequential: true,  tabs: [["makrozyklus", "Makrozyklus"], ["meso", "Mesozyklus"], ["microcycle", "Wochenplan (Mo–So)"], ["sessions", "Einheiten"]] },
   { id: "monitoring", num: "3", title: "Monitoring", sequential: false, tabs: [["monitoring", "Load & Wellness"], ["diagnostics", "Diagnostik"]] },
   { id: "output",     num: "4", title: "Export",     sequential: false, tabs: [["pdf", "Athleten-PDF"], ["briefing", "Head-Coach Briefing"]] },
-  { id: "tools",      num: "5", title: "Tools",      sequential: false, tabs: [["toolsPhases", "Trainingsphasen"], ["toolsTemplates", "Phasen-Vorlagen"], ["toolsDiag", "Diagnostik-Tests"], ["toolsBranding", "Club-Branding"], ["toolsLogic", "Berechnungslogik"]] }
+  { id: "tools",      num: "5", title: "Tools",      sequential: false, tabs: [["toolsPhases", "Trainingsphasen"], ["toolsTemplates", "Phasen-Vorlagen"], ["toolsDiag", "Diagnostik-Tests"], ["toolsBranding", "Team-Branding"], ["toolsLogic", "Berechnungslogik"]] }
 ];
 
 function escapeAttrVal(str) {
@@ -9367,7 +9500,7 @@ if (typeof document !== "undefined") {
       svg += '<text x="' + (padL - 10) + '" y="' + (y + 18) + '" text-anchor="end" font-size="11" font-weight="600" fill="' + lblCol + '">' + esc(lblTxt) + '</text>';
       svg += '<rect x="' + padL + '" y="' + (y + 7) + '" width="' + barMaxW + '" height="14" rx="4" fill="' + trackCol + '"/>';
       if (bw > 0) {
-        svg += '<rect x="' + padL + '" y="' + (y + 7) + '" width="' + bw.toFixed(1) + '" height="14" rx="4" fill="#F97316"><title>' + esc(labels[i]) + ': ' + v + ' ' + esc(unitLabel || "") + '</title></rect>';
+        svg += '<rect x="' + padL + '" y="' + (y + 7) + '" width="' + bw.toFixed(1) + '" height="14" rx="4" style="fill:var(--accent, #F97316);"><title>' + esc(labels[i]) + ': ' + v + ' ' + esc(unitLabel || "") + '</title></rect>';
       }
       svg += '<text x="' + (padL + barMaxW + 8) + '" y="' + (y + 18) + '" font-size="11" font-weight="800" fill="' + valCol + '">' + v + ' <tspan font-weight="600" fill="' + subCol + '">(' + pct + '%)</tspan></text>';
     }
@@ -9662,8 +9795,8 @@ if (typeof document !== "undefined") {
 
     var flagTotal = sq.counts.redFlags + sq.counts.amberFlags;
     var flagValHtml = flagTotal === 0
-      ? '<span style="color:#15803D;">Alle grün</span>'
-      : ('<span style="color:' + (sq.counts.redFlags > 0 ? '#DC2626' : '#D97706') + ';">' + sq.counts.redFlags + ' Rot · ' + sq.counts.amberFlags + ' Gelb</span>');
+      ? '<span style="color:#16A34A;">Alle grün</span>'
+      : ('<span style="color:#DC2626;">' + sq.counts.redFlags + ' Rot</span><span style="color:var(--ink-muted);margin:0 4px;">·</span><span style="color:#D97706;">' + sq.counts.amberFlags + ' Gelb</span>');
 
     var html = '<div class="kpi-grid-5">' +
       '<div class="kpi-card">' +
@@ -10929,6 +11062,74 @@ if (typeof document !== "undefined") {
     }
   }
 
+  function deriveVarsityBrandVars(hex) {
+    var rgb = hexToRgb(hex);
+    var hsl = rgb ? rgbToHsl(rgb.r, rgb.g, rgb.b) : null;
+    if (!rgb || !hsl || hsl.s < 0.08) {
+      return {
+        railTop: "#1A2232",
+        railBot: "#0E131D",
+        railTopDark: "#121722",
+        railBotDark: "#090C12",
+        railGlow: "#60A5FA",
+        glowRgb: "96, 165, 250",
+        railSub: "#CBD5E1",
+        accent: "#0F172A",
+        accentDark: "#94A3B8",
+        accentSoft: "#F1F5F9",
+        accentRgb: "15, 23, 42"
+      };
+    }
+    var sDeep = Math.max(0.32, Math.min(0.76, hsl.s));
+    var rt = hslToRgb(hsl.h, sDeep, 0.21);
+    var rb = hslToRgb(hsl.h, Math.min(0.80, sDeep + 0.04), 0.13);
+    var rtd = hslToRgb(hsl.h, sDeep, 0.14);
+    var rbd = hslToRgb(hsl.h, Math.min(0.80, sDeep + 0.04), 0.085);
+    var gl = hslToRgb(hsl.h, Math.min(0.95, Math.max(hsl.s, 0.65)), 0.68);
+    var sb = hslToRgb(hsl.h, Math.min(0.55, hsl.s), 0.84);
+    var ac = hslToRgb(hsl.h, Math.max(0.45, Math.min(0.88, hsl.s)), Math.max(0.34, Math.min(0.46, hsl.l)));
+    var acd = hslToRgb(hsl.h, Math.min(0.92, Math.max(hsl.s, 0.62)), 0.60);
+    var sf = hslToRgb(hsl.h, Math.min(0.85, hsl.s), 0.96);
+    return {
+      railTop: rgbToHex(rt.r, rt.g, rt.b),
+      railBot: rgbToHex(rb.r, rb.g, rb.b),
+      railTopDark: rgbToHex(rtd.r, rtd.g, rtd.b),
+      railBotDark: rgbToHex(rbd.r, rbd.g, rbd.b),
+      railGlow: rgbToHex(gl.r, gl.g, gl.b),
+      glowRgb: gl.r + ", " + gl.g + ", " + gl.b,
+      railSub: rgbToHex(sb.r, sb.g, sb.b),
+      accent: rgbToHex(ac.r, ac.g, ac.b),
+      accentDark: rgbToHex(acd.r, acd.g, acd.b),
+      accentSoft: rgbToHex(sf.r, sf.g, sf.b),
+      accentRgb: ac.r + ", " + ac.g + ", " + ac.b
+    };
+  }
+
+  function applyUiBrandTheme(prof) {
+    if (typeof document === "undefined" || !document.documentElement) return;
+    var root = document.documentElement;
+    var enabled = !(prof && prof.settings && prof.settings.uiThemeEnabled === false);
+    if (!enabled) {
+      root.classList.remove("has-brand-theme");
+      return;
+    }
+    var logoUri = (prof && (prof.teamLogo || ((typeof getLogoForProfile === "function") ? getLogoForProfile(prof) : ""))) || "";
+    var pal = getPdfBrandPalette(prof, logoUri);
+    var v = deriveVarsityBrandVars(pal && pal.accent ? pal.accent : "#0F172A");
+    root.classList.add("has-brand-theme");
+    root.style.setProperty("--brand-rail-top", v.railTop);
+    root.style.setProperty("--brand-rail-bot", v.railBot);
+    root.style.setProperty("--brand-rail-top-dark", v.railTopDark);
+    root.style.setProperty("--brand-rail-bot-dark", v.railBotDark);
+    root.style.setProperty("--brand-rail-glow", v.railGlow);
+    root.style.setProperty("--brand-glow-rgb", v.glowRgb);
+    root.style.setProperty("--brand-rail-sub", v.railSub);
+    root.style.setProperty("--brand-accent", v.accent);
+    root.style.setProperty("--brand-accent-dark", v.accentDark);
+    root.style.setProperty("--brand-accent-soft", v.accentSoft);
+    root.style.setProperty("--brand-accent-rgb", v.accentRgb);
+  }
+
   function getPdfBrandPalette(prof, logoUri) {
     var neutral = { accent: "#111827", fg: "#FFFFFF", safe: "#111827" };
     var mode = (prof && prof.settings && prof.settings.pdfAccentMode) || "auto";
@@ -10939,7 +11140,10 @@ if (typeof document !== "undefined") {
     }
     if (logoUri && LOGO_COLOR_CACHE[logoUri]) return LOGO_COLOR_CACHE[logoUri];
     if (logoUri) {
-      extractLogoBrandColor(logoUri, function(pal) { applyPdfPaletteToDom(pal); });
+      extractLogoBrandColor(logoUri, function(pal) {
+        applyPdfPaletteToDom(pal);
+        if (typeof getActiveProfile === "function") applyUiBrandTheme(getActiveProfile());
+      });
     }
     return neutral;
   }
@@ -10949,6 +11153,20 @@ if (typeof document !== "undefined") {
       return String(prof.settings.teamSlogan || "").trim();
     }
     return "EVERY REP COUNTS · TEAM STANDARD";
+  }
+
+  function getSessionSlogan(prof) {
+    if (prof && prof.settings && prof.settings.sessionSlogan !== undefined) {
+      return String(prof.settings.sessionSlogan || "").trim();
+    }
+    return getTeamSlogan(prof);
+  }
+
+  function getCalendarSlogan(prof) {
+    if (prof && prof.settings && prof.settings.calendarSlogan !== undefined) {
+      return String(prof.settings.calendarSlogan || "").trim();
+    }
+    return getTeamSlogan(prof);
   }
 
   function parsePrescribedSetCount(setsStr) {
@@ -11065,7 +11283,7 @@ if (typeof document !== "undefined") {
     var rCircles = "";
     for (var rc = 1; rc <= 5; rc++) rCircles += '<span class="a4-r-circle">' + rc + '</span>';
 
-    var sloganTxt = getTeamSlogan(prof);
+    var sloganTxt = getSessionSlogan(prof);
     var sloganHtml = sloganTxt
       ? '<div class="p3-slogan-wrap"><div class="p3-slogan-stamp"><span>' + esc(sloganTxt) + '</span></div></div>'
       : '';
@@ -11131,7 +11349,7 @@ if (typeof document !== "undefined") {
 
     var ctrl = '<div class="panel"><div class="panel-hdr">Coach-Steuerung & A4 PDF-Export</div><div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">' +
       '<div class="field"><label>PDF-Titel (anpassbar)</label><input type="text" id="pdf-in-title" placeholder="Standard: ' + esc(prof.settings.teamName || prof.label) + '" value="' + esc(prof.settings.pdfTitle || "") + '"></div>' +
-      '<div class="field"><label>Team-Slogan / Motto (Athleten- &amp; Kabinen-PDF)</label><input type="text" id="pdf-in-slogan" placeholder="Leer lassen zum Ausblenden..." value="' + esc(getTeamSlogan(prof)) + '"></div>' +
+      '<div class="field"><label>Slogan / Motto (Athleten-PDF)</label><input type="text" id="pdf-in-slogan" placeholder="Leer lassen zum Ausblenden..." value="' + esc(getSessionSlogan(prof)) + '"></div>' +
       (function(){
         var aMode = (prof.settings && prof.settings.pdfAccentMode) || "auto";
         var logoU = getLogoForProfile(prof);
@@ -11407,9 +11625,12 @@ if (typeof document !== "undefined") {
         '</div>' +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-        '<select class="cell-sel tinted-sel" style="min-width:210px;--tag-acc:' + (stI.accent || stI.fg) + ';background-color:' + stI.bg + ';color:' + stI.fg + ';border-left:3px solid ' + (stI.accent || stI.fg) + ';" data-pl="' + plIdx + ':status">' +
-          CATALOG.playerStatuses.map(function(s){ return '<option ' + (s.name === pl.status ? 'selected' : '') + '>' + esc(s.name) + '</option>'; }).join("") +
-        '</select>' +
+        '<div class="status-dot-wrap" style="min-width:225px;width:auto;">' +
+          '<span class="status-dot-indicator" style="background:' + esc(stI.accent || stI.fg || "#64748B") + ';"></span>' +
+          '<select class="cell-sel pl-status-sel" data-pl="' + plIdx + ':status">' +
+            CATALOG.playerStatuses.map(function(s){ return '<option ' + (s.name === pl.status ? 'selected' : '') + '>' + esc(s.name) + '</option>'; }).join("") +
+          '</select>' +
+        '</div>' +
       '</div>' +
     '</div>';
 
@@ -12121,7 +12342,7 @@ if (typeof document !== "undefined") {
       '</div>';
     }
 
-    var kabSlogan = getTeamSlogan(prof);
+    var kabSlogan = getCalendarSlogan(prof);
     var kabSloganHtml = kabSlogan
       ? '<div class="p3-slogan-wrap"><div class="p3-slogan-stamp"><span>' + esc(kabSlogan) + '</span></div></div>'
       : '';
@@ -12467,6 +12688,10 @@ if (typeof document !== "undefined") {
         '<div class="menu-pop-wrap">' +
           '<button type="button" class="btn btn-xs" id="btn-micro-actions">Aktionen ▾</button>' +
           '<div class="pop-dropdown" id="micro-actions-dropdown">' +
+            '<div class="pop-inline-block"><span class="pop-inline-lbl">Kabinen-PDF Slogan</span>' +
+              '<input type="text" id="micro-in-cal-slogan" class="cell-in" style="height:30px;font-size:12px;" value="' + esc(getCalendarSlogan(prof)) + '" placeholder="Leer lassen zum Ausblenden...">' +
+            '</div>' +
+            '<div class="pop-sep"></div>' +
             '<div class="pop-inline-block"><span class="pop-inline-lbl">Woche kopieren nach</span>' +
               '<select id="micro-copy-to" class="cell-sel" style="height:30px;font-size:12px;">' + copyOpts + '</select>' +
               '<button type="button" class="btn btn-xs btn-dark" id="btn-micro-copy" style="justify-content:center;">Woche kopieren</button>' +
@@ -14785,7 +15010,8 @@ if (typeof document !== "undefined") {
   function renderClubBrandingView(prof) {
     if (!prof.settings) prof.settings = {};
     var clubName = prof.settings.teamName || prof.label || "";
-    var sloganTxt = getTeamSlogan(prof);
+    var sessionSloganTxt = getSessionSlogan(prof);
+    var calendarSloganTxt = getCalendarSlogan(prof);
     var leagueLogo = getLogoForProfile(prof);
     var activeLogo = prof.teamLogo || leagueLogo || "";
     var pal = getPdfBrandPalette(prof, activeLogo);
@@ -14799,19 +15025,28 @@ if (typeof document !== "undefined") {
     }).join("");
 
     var logoTag = activeLogo ? '<img class="brand-mini-logo" src="' + activeLogo + '" alt="Logo">' : '';
-    var sloganHtml = sloganTxt ? '<span class="brand-mini-slogan" style="background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';">' + esc(sloganTxt) + '</span>' : '<span style="font-size:11px;color:#94A3B8;font-style:italic;">Kein Slogan gesetzt</span>';
+    var sessionSloganHtml = sessionSloganTxt
+      ? '<span class="brand-mini-slogan brand-mini-slogan-session" style="background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';">' + esc(sessionSloganTxt) + '</span>'
+      : '<span class="brand-mini-slogan brand-mini-slogan-session" style="font-size:11px;color:#94A3B8;font-style:italic;background:transparent;">Kein Slogan gesetzt</span>';
+    var calendarSloganHtml = calendarSloganTxt
+      ? '<span class="brand-mini-slogan brand-mini-slogan-calendar" style="background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';">' + esc(calendarSloganTxt) + '</span>'
+      : '<span class="brand-mini-slogan brand-mini-slogan-calendar" style="font-size:11px;color:#94A3B8;font-style:italic;background:transparent;">Kein Slogan gesetzt</span>';
 
     return '<div class="brand-pack-grid">' +
       '<div class="panel">' +
-        '<div class="panel-hdr"><span>Club-Branding &amp; Team-Identität</span><span class="ex-meta-tag">' + (prof.isBuiltIn ? 'Liga-Profil' : 'Eigenes Team') + '</span></div>' +
+        '<div class="panel-hdr"><span>Team-Branding &amp; Identität</span><span class="ex-meta-tag">' + (prof.isBuiltIn ? 'Liga-Profil' : 'Eigenes Team') + '</span></div>' +
         '<div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">' +
           '<div class="field">' +
             '<label>Team- / Clubname (Header &amp; PDFs)</label>' +
             '<input type="text" id="brand-in-name" class="cell-in" value="' + esc(clubName) + '" placeholder="Team- oder Vereinsname">' +
           '</div>' +
           '<div class="field">' +
-            '<label>Team-Slogan / Motto (Athleten-PDF &amp; Kabinenplan)</label>' +
-            '<input type="text" id="brand-in-slogan" class="cell-in" value="' + esc(sloganTxt) + '" placeholder="z.B. EVERY REP COUNTS · TEAM STANDARD">' +
+            '<label>Slogan / Motto — Athleten-PDF (Session)</label>' +
+            '<input type="text" id="brand-in-session-slogan" class="cell-in" value="' + esc(sessionSloganTxt) + '" placeholder="Leer lassen zum Ausblenden...">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Slogan / Motto — Kabinenplan (Kalender-PDF)</label>' +
+            '<input type="text" id="brand-in-calendar-slogan" class="cell-in" value="' + esc(calendarSloganTxt) + '" placeholder="Leer lassen zum Ausblenden...">' +
           '</div>' +
           '<div class="field">' +
             '<label>Team-Logo (PNG / SVG / JPG · max. 512 px lokal)</label>' +
@@ -14845,6 +15080,12 @@ if (typeof document !== "undefined") {
               '<input type="color" id="brand-in-color" value="' + esc(customHex) + '" title="Eigene Farbe wählen" style="width:40px;height:34px;padding:2px;border:1px solid #CBD5E1;border-radius:7px;cursor:pointer;">' +
             '</div>' +
             '<div class="brand-swatch-row">' + swatchBtns + '</div>' +
+            '<div style="margin-top:10px;">' +
+              '<button type="button" class="btn btn-sm tools-switch-row' + (prof.settings.uiThemeEnabled !== false ? ' is-on' : '') + '" id="btn-brand-toggle-ui" role="switch" aria-checked="' + (prof.settings.uiThemeEnabled !== false ? 'true' : 'false') + '" style="width:100%;justify-content:space-between;">' +
+                '<span style="font-weight:600;font-size:12.5px;">App-Design an Team-Farbe anpassen (Varsity Sidebar)</span>' +
+                '<span class="ui-switch" aria-hidden="true"><span class="ui-switch-knob"></span></span>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -14853,11 +15094,11 @@ if (typeof document !== "undefined") {
         '<div class="panel-body brand-preview-stack">' +
           '<div class="brand-mini-card" style="border-left:5px solid ' + esc(pal.accent) + ';">' +
             '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Athleten-PDF · Trainingsplan</div><div class="brand-mini-title">' + esc(clubName) + '</div></div>' + logoTag + '</div>' +
-            '<div class="brand-mini-body"><span>Kraft A — UK &amp; Explosiv</span>' + sloganHtml + '</div>' +
+            '<div class="brand-mini-body"><span>Kraft A — UK &amp; Explosiv</span>' + sessionSloganHtml + '</div>' +
           '</div>' +
           '<div class="brand-mini-card" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
             '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Kabinenplan (A4 Querformat)</div><div class="brand-mini-title">' + esc(clubName) + ' · Wochenplan</div></div>' + logoTag + '</div>' +
-            '<div class="brand-mini-body"><span style="padding:3px 8px;border-radius:5px;background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';font-weight:800;font-size:10.5px;">SPIELTAG</span>' + sloganHtml + '</div>' +
+            '<div class="brand-mini-body"><span style="padding:3px 8px;border-radius:5px;background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';font-weight:800;font-size:10.5px;">SPIELTAG</span>' + calendarSloganHtml + '</div>' +
           '</div>' +
           '<div class="brand-mini-card" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
             '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Head-Coach Morning Briefing</div><div class="brand-mini-title">' + esc(clubName) + '</div></div>' + logoTag + '</div>' +
@@ -14876,6 +15117,7 @@ if (typeof document !== "undefined") {
     renderTopBar();
     var prof = getActiveProfile();
     updateAppBackgroundWatermark(prof);
+    applyUiBrandTheme(prof);
     var main = document.getElementById("view-content");
     if (!main) return;
 
@@ -16323,6 +16565,14 @@ if (typeof document !== "undefined") {
       prof.teamLogo = "";
       saveState();
       showToast("Team-Logo entfernt.");
+      return;
+    }
+    if (t.closest("#btn-brand-toggle-ui")) {
+      if (!prof.settings) prof.settings = {};
+      var nextUi = (prof.settings.uiThemeEnabled === false);
+      prof.settings.uiThemeEnabled = nextUi;
+      saveState();
+      showToast(nextUi ? "Team-App-Design aktiviert." : "Klassisches Design aktiviert.");
       return;
     }
     var presetSwatchBtn = t.closest("[data-brand-preset]");
@@ -18231,14 +18481,30 @@ if (typeof document !== "undefined") {
         el.textContent = idx === 1 ? (base + " · Wochenplan") : (idx === 3 ? (base + " · Diagnostik & Profil") : base);
       });
     }
-    if (e.target && e.target.id === "brand-in-slogan") {
+    if (e.target && e.target.id === "brand-in-session-slogan") {
       var prBs = getActiveProfile();
       if (!prBs.settings) prBs.settings = {};
-      prBs.settings.teamSlogan = e.target.value;
+      prBs.settings.sessionSlogan = e.target.value;
       saveState(true);
       var bSl = e.target.value.trim();
-      document.querySelectorAll(".brand-mini-slogan").forEach(function(el){
+      var bPal = getPdfBrandPalette(prBs, prBs.teamLogo || getLogoForProfile(prBs) || "");
+      document.querySelectorAll(".brand-mini-slogan-session").forEach(function(el){
         el.textContent = bSl || "Kein Slogan gesetzt";
+        if (bSl) { el.style.background = bPal.accent; el.style.color = bPal.fg || "#FFFFFF"; el.style.fontStyle = ""; el.style.fontSize = ""; }
+        else { el.style.background = "transparent"; el.style.color = "#94A3B8"; el.style.fontStyle = "italic"; el.style.fontSize = "11px"; }
+      });
+    }
+    if (e.target && e.target.id === "brand-in-calendar-slogan") {
+      var prBcs = getActiveProfile();
+      if (!prBcs.settings) prBcs.settings = {};
+      prBcs.settings.calendarSlogan = e.target.value;
+      saveState(true);
+      var bCsl = e.target.value.trim();
+      var bCpal = getPdfBrandPalette(prBcs, prBcs.teamLogo || getLogoForProfile(prBcs) || "");
+      document.querySelectorAll(".brand-mini-slogan-calendar").forEach(function(el){
+        el.textContent = bCsl || "Kein Slogan gesetzt";
+        if (bCsl) { el.style.background = bCpal.accent; el.style.color = bCpal.fg || "#FFFFFF"; el.style.fontStyle = ""; el.style.fontSize = ""; }
+        else { el.style.background = "transparent"; el.style.color = "#94A3B8"; el.style.fontStyle = "italic"; el.style.fontSize = "11px"; }
       });
     }
     if (e.target && e.target.id === "brand-in-color") {
@@ -18257,14 +18523,39 @@ if (typeof document !== "undefined") {
     }
     if (e.target && e.target.id === "pdf-in-slogan") {
       var prSl = getActiveProfile();
-      prSl.settings.teamSlogan = e.target.value;
+      if (!prSl.settings) prSl.settings = {};
+      prSl.settings.sessionSlogan = e.target.value;
       saveState(true);
       var slTrim = e.target.value.trim();
-      document.querySelectorAll(".p3-slogan-wrap").forEach(function(wr){
-        wr.style.display = slTrim ? "" : "none";
-        var sp = wr.querySelector(".p3-slogan-stamp > span");
-        if (sp) sp.textContent = slTrim;
-      });
+      var sessHdrs = document.querySelectorAll(".a4-card .p3-hdr");
+      if (sessHdrs.length) {
+        sessHdrs.forEach(function(hdr){
+          var wr = hdr.querySelector(".p3-slogan-wrap");
+          if (!wr && slTrim) {
+            wr = document.createElement("div");
+            wr.className = "p3-slogan-wrap";
+            wr.innerHTML = '<div class="p3-slogan-stamp"><span></span></div>';
+            hdr.appendChild(wr);
+          }
+          if (wr) {
+            wr.style.display = slTrim ? "" : "none";
+            var sp = wr.querySelector(".p3-slogan-stamp > span");
+            if (sp) sp.textContent = slTrim;
+          }
+        });
+      } else {
+        document.querySelectorAll(".a4-card .p3-slogan-wrap").forEach(function(wr){
+          wr.style.display = slTrim ? "" : "none";
+          var sp = wr.querySelector(".p3-slogan-stamp > span");
+          if (sp) sp.textContent = slTrim;
+        });
+      }
+    }
+    if (e.target && e.target.id === "micro-in-cal-slogan") {
+      var prCs = getActiveProfile();
+      if (!prCs.settings) prCs.settings = {};
+      prCs.settings.calendarSlogan = e.target.value;
+      saveState(true);
     }
     if (e.target && e.target.id === "pdf-in-accent-color") {
       var prAc = getActiveProfile();
