@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="S&amp;C Planer">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.__SC_APP_VERSION__="v2.0-alpha.7";window.__SC_IS_ALPHA_PWA__=true;</script>
+<script>window.__SC_APP_VERSION__="v2.0-alpha.8";window.__SC_IS_ALPHA_PWA__=true;</script>
 <style>
 
 :root {
@@ -3409,6 +3409,94 @@ html.dark-mode .sess-modal-pick-item { border-bottom-color: rgba(255, 255, 255, 
 html.dark-mode .sess-modal-pick-item:hover { background: #242424; }
 html.dark-mode .sess-modal-pick-item.is-cur { background: rgba(249, 115, 22, 0.16); }
 
+/* ---- Subtle Floating Toast Notification ---- */
+#sc-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
+  z-index: 1200; padding: 9px 16px; border-radius: 999px;
+  background: #0F172A; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.005em;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#sc-toast.open { opacity: 1; transform: translateX(-50%) translateY(0); }
+html.dark-mode #sc-toast {
+  background: #F4F4F4; color: #111827; border-color: rgba(15, 23, 42, 0.12);
+}
+@media print { #sc-toast { display: none !important; } }
+
+/* ---- Topbar Undo / Redo Controls ---- */
+.topbar-undo-group { display: inline-flex; align-items: center; gap: 4px; }
+.topbar-icon-btn {
+  width: 34px; height: 36px; padding: 0; justify-content: center;
+}
+.topbar-icon-btn:disabled {
+  opacity: 0.38; cursor: default; pointer-events: none;
+}
+
+/* ---- Unified Club Branding Pack ---- */
+.brand-pack-grid {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 18px; align-items: start;
+}
+@media (max-width: 980px) {
+  .brand-pack-grid { grid-template-columns: 1fr; }
+}
+.brand-logo-box {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  border: 1px solid #E5E7EB; border-radius: 10px; background: #FFFFFF;
+}
+.brand-swatch-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px;
+}
+.brand-swatch-btn {
+  width: 26px; height: 26px; border-radius: 7px; border: 2px solid transparent;
+  cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.14);
+}
+.brand-swatch-btn:hover { transform: scale(1.08); }
+.brand-swatch-btn.active { border-color: var(--accent); transform: scale(1.06); }
+.brand-color-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 10px; border: 1px solid #E5E7EB; border-radius: 8px;
+  background: #FFFFFF; font-size: 12px; font-weight: 700;
+}
+.brand-color-dot {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.18); flex-shrink: 0;
+}
+.brand-preview-stack { display: flex; flex-direction: column; gap: 12px; }
+.brand-mini-card {
+  border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden;
+  background: #FFFFFF; color: #0F172A;
+}
+.brand-mini-hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-bottom: 1px solid #EEF2F6;
+}
+.brand-mini-kicker {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #64748B;
+}
+.brand-mini-title { font-size: 13.5px; font-weight: 800; color: #0F172A; margin-top: 2px; }
+.brand-mini-body {
+  padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 11.5px; color: #475569;
+}
+.brand-mini-slogan {
+  display: inline-block; padding: 3px 9px; border-radius: 5px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.brand-mini-logo { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+html.dark-mode .brand-logo-box,
+html.dark-mode .brand-color-pill {
+  background: #1A1A1A; border-color: rgba(255, 255, 255, 0.12); color: #F4F4F4;
+}
+html.dark-mode .brand-swatch-btn { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+html.dark-mode .brand-mini-card {
+  background: #FFFFFF; border-color: rgba(255, 255, 255, 0.16); color: #0F172A;
+}
+
 /* ---- Embedded Split-View Iframe Mode (must stay at end to override zoom rules) ---- */
 html.is-split-embed { zoom: 1 !important; }
 html.is-split-embed #app-rail,
@@ -3477,6 +3565,14 @@ html.is-split-embed .cmd-workspace { padding: 16px 18px 44px !important; max-wid
         <h1 id="topbar-breadcrumb" class="topbar-title">Dashboard</h1>
       </div>
       <div class="toolbar-actions">
+        <div class="topbar-undo-group" role="group" aria-label="Verlauf">
+          <button type="button" class="topbar-tool-btn topbar-icon-btn" id="btn-undo" title="Rückgängig (⌘Z / Ctrl+Z)" aria-label="Rückgängig" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          </button>
+          <button type="button" class="topbar-tool-btn topbar-icon-btn" id="btn-redo" title="Wiederherstellen (⌘⇧Z / Ctrl+Y)" aria-label="Wiederherstellen" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+          </button>
+        </div>
         <button type="button" class="topbar-tool-btn" id="btn-toggle-split" title="Split-View: Zweiten Tab rechts nebeneinander öffnen" aria-pressed="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
           <span>Split-View</span>
@@ -6896,11 +6992,12 @@ function buildAthleteReportPrintHtml(prof, playerName) {
   }
   if (!rowsHtml) rowsHtml = '<tr><td colspan="6" class="c" style="padding:12px;color:#64748B;">Keine Verlaufsdaten eingetragen.</td></tr>';
 
-  return '<div class="athlete-report-a4">' +
+  var pal = (typeof getPdfBrandPalette === "function") ? getPdfBrandPalette(prof, logoUri) : { accent: "#111827", fg: "#FFFFFF" };
+  return '<div class="athlete-report-a4" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
     '<div class="a4-mono-hdr">' +
       '<div class="a4-mono-grid">' +
         '<div style="display:flex;flex-direction:column;justify-content:space-between;">' +
-          '<div class="a4-mono-kicker"><span class="a4-mono-dot" style="background:' + (stI.accent || "#111827") + ';"></span><span>' + esc(clubTxt) + ' · ATHLETEN-PROFIL &amp; DIAGNOSTIK</span></div>' +
+          '<div class="a4-mono-kicker"><span class="a4-mono-dot" style="background:' + esc(pal.accent) + ';"></span><span>' + esc(clubTxt) + ' · ATHLETEN-PROFIL &amp; DIAGNOSTIK</span></div>' +
           '<div class="a4-title" style="font-size:22px;margin:6px 0;">' + esc(playerName) + '</div>' +
           '<div class="a4-mono-subbar num"><span class="a4-mono-pill">' + esc(pl.position || "Kader") + '</span><span>BW: ' + (ap.bw ? ap.bw + " kg" : "—") + '</span><span>' + esc(pl.status || "Voll belastbar") + '</span></div>' +
         '</div>' +
@@ -7139,7 +7236,7 @@ var WORKFLOW_NAV_STAGES = [
   { id: "planning",   num: "2", title: "Planung",    sequential: true,  tabs: [["makrozyklus", "Makrozyklus"], ["meso", "Mesozyklus"], ["microcycle", "Wochenplan (Mo–So)"], ["sessions", "Einheiten"]] },
   { id: "monitoring", num: "3", title: "Monitoring", sequential: false, tabs: [["monitoring", "Load & Wellness"], ["diagnostics", "Diagnostik"]] },
   { id: "output",     num: "4", title: "Export",     sequential: false, tabs: [["pdf", "Athleten-PDF"], ["briefing", "Head-Coach Briefing"]] },
-  { id: "tools",      num: "5", title: "Tools",      sequential: false, tabs: [["toolsLogic", "Berechnungslogik"], ["toolsPhases", "Trainingsphasen"], ["toolsTemplates", "Phasen-Vorlagen"], ["toolsDiag", "Diagnostik-Tests"]] }
+  { id: "tools",      num: "5", title: "Tools",      sequential: false, tabs: [["toolsBranding", "Club-Branding"], ["toolsLogic", "Berechnungslogik"], ["toolsPhases", "Trainingsphasen"], ["toolsTemplates", "Phasen-Vorlagen"], ["toolsDiag", "Diagnostik-Tests"]] }
 ];
 
 function escapeAttrVal(str) {
@@ -7566,6 +7663,9 @@ function buildCustomProfileObject(baseProfile, formDraft, newId) {
   copy.seasons = {};
   if (!copy.settings) copy.settings = {};
   copy.settings.teamName = teamName;
+  if (formDraft && formDraft.slogan !== undefined) copy.settings.teamSlogan = String(formDraft.slogan || "");
+  if (formDraft && formDraft.pdfAccentMode) copy.settings.pdfAccentMode = String(formDraft.pdfAccentMode);
+  if (formDraft && formDraft.pdfAccentColor) copy.settings.pdfAccentColor = String(formDraft.pdfAccentColor);
   copy.settings.season = targetSeason;
   copy.settings.leagueTitle = stripSeasonSuffix(copy.settings.leagueTitle || baseProfile.label || "");
   var tpl = buildSeasonScheduleTemplate(baseProfile, targetSeason);
@@ -8536,6 +8636,9 @@ if (typeof document !== "undefined") {
       season: "2026/27",
       sex: "Herren",
       teamLogo: "",
+      slogan: "",
+      pdfAccentMode: "auto",
+      pdfAccentColor: "",
       error: ""
     },
     exModal: {
@@ -8724,6 +8827,108 @@ if (typeof document !== "undefined") {
     return APP_STATE.profiles[APP_STATE.activeProfileId] || APP_STATE.profiles[APP_STATE.profileOrder[0]];
   }
 
+  var _scToastTimer = null;
+  function showToast(msg) {
+    if (!msg || typeof document === "undefined") return;
+    var el = document.getElementById("sc-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "sc-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = String(msg);
+    el.classList.add("open");
+    if (_scToastTimer) clearTimeout(_scToastTimer);
+    _scToastTimer = setTimeout(function() {
+      el.classList.remove("open");
+    }, 2600);
+  }
+
+  var HISTORY_STACK = { past: [], future: [], limit: 25, lastSnapshot: null, lastTime: 0, isRestoring: false };
+
+  function captureCurrentStateSnapshot() {
+    try {
+      return JSON.stringify(serializeStateForStorage(APP_STATE, NORM_EMBEDDED));
+    } catch (eSnap) {
+      return null;
+    }
+  }
+
+  function syncUndoRedoButtons() {
+    var uBtn = document.getElementById("btn-undo");
+    var rBtn = document.getElementById("btn-redo");
+    if (uBtn) {
+      var pc = HISTORY_STACK.past.length;
+      uBtn.disabled = pc === 0;
+      uBtn.setAttribute("title", pc ? ("Rückgängig (⌘Z / Ctrl+Z) · " + pc + (pc === 1 ? " Schritt" : " Schritte")) : "Rückgängig (⌘Z / Ctrl+Z)");
+    }
+    if (rBtn) {
+      var fc = HISTORY_STACK.future.length;
+      rBtn.disabled = fc === 0;
+      rBtn.setAttribute("title", fc ? ("Wiederherstellen (⌘⇧Z / Ctrl+Y) · " + fc + (fc === 1 ? " Schritt" : " Schritte")) : "Wiederherstellen (⌘⇧Z / Ctrl+Y)");
+    }
+  }
+
+  function initHistoryBaseline() {
+    if (IS_SPLIT_EMBED) return;
+    HISTORY_STACK.past = [];
+    HISTORY_STACK.future = [];
+    HISTORY_STACK.lastSnapshot = captureCurrentStateSnapshot();
+    HISTORY_STACK.lastTime = Date.now();
+    syncUndoRedoButtons();
+  }
+
+  function restoreHistorySnapshot(snapStr) {
+    if (!snapStr) return;
+    var parsed = null;
+    try { parsed = JSON.parse(snapStr); } catch (eP) { return; }
+    if (!parsed || typeof parsed !== "object") return;
+    hydrateStateFromStorage(parsed, NORM_EMBEDDED);
+    var merged = mergeEmbeddedProfiles(parsed, NORM_EMBEDDED);
+    APP_STATE = merged;
+    HISTORY_STACK.lastSnapshot = snapStr;
+    HISTORY_STACK.lastTime = Date.now();
+    HISTORY_STACK.isRestoring = true;
+    try {
+      saveState(false);
+    } finally {
+      HISTORY_STACK.isRestoring = false;
+    }
+    syncUndoRedoButtons();
+  }
+
+  function performUndo() {
+    if (IS_SPLIT_EMBED) {
+      if (typeof window !== "undefined" && window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: "sc-split-request-undo" }, "*"); } catch (ePu) {}
+      }
+      return;
+    }
+    if (!HISTORY_STACK.past.length) return;
+    var curSnap = HISTORY_STACK.lastSnapshot || captureCurrentStateSnapshot();
+    if (curSnap) HISTORY_STACK.future.push(curSnap);
+    var prevSnap = HISTORY_STACK.past.pop();
+    restoreHistorySnapshot(prevSnap);
+    showToast("Rückgängig gemacht (⌘⇧Z zum Wiederherstellen)");
+  }
+
+  function performRedo() {
+    if (IS_SPLIT_EMBED) {
+      if (typeof window !== "undefined" && window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: "sc-split-request-redo" }, "*"); } catch (ePr) {}
+      }
+      return;
+    }
+    if (!HISTORY_STACK.future.length) return;
+    var curSnap = HISTORY_STACK.lastSnapshot || captureCurrentStateSnapshot();
+    if (curSnap) HISTORY_STACK.past.push(curSnap);
+    var nextSnap = HISTORY_STACK.future.pop();
+    restoreHistorySnapshot(nextSnap);
+    showToast("Wiederhergestellt");
+  }
+
   function saveState(skipRender) {
     if (IS_SPLIT_EMBED) {
       if (!_applyingExternalSync && typeof window !== "undefined" && window.parent && window.parent !== window) {
@@ -8735,10 +8940,27 @@ if (typeof document !== "undefined") {
       return;
     }
     var compactPayload = serializeStateForStorage(APP_STATE, NORM_EMBEDDED);
+    var compactStr = JSON.stringify(compactPayload);
+    if (!HISTORY_STACK.isRestoring) {
+      if (HISTORY_STACK.lastSnapshot === null) {
+        HISTORY_STACK.lastSnapshot = compactStr;
+      } else if (compactStr !== HISTORY_STACK.lastSnapshot) {
+        var nowTs = Date.now();
+        var shouldCoalesce = Boolean(skipRender && (nowTs - HISTORY_STACK.lastTime) < 700 && HISTORY_STACK.past.length > 0);
+        if (!shouldCoalesce) {
+          HISTORY_STACK.past.push(HISTORY_STACK.lastSnapshot);
+          if (HISTORY_STACK.past.length > HISTORY_STACK.limit) HISTORY_STACK.past.shift();
+        }
+        HISTORY_STACK.future = [];
+        HISTORY_STACK.lastSnapshot = compactStr;
+        HISTORY_STACK.lastTime = nowTs;
+        syncUndoRedoButtons();
+      }
+    }
     var lsOk = false;
     var saveErrMsg = "";
     try {
-      localStorage.setItem(ACTIVE_STORAGE_KEY, JSON.stringify(compactPayload));
+      localStorage.setItem(ACTIVE_STORAGE_KEY, compactStr);
       lsOk = true;
     } catch (e) {
       saveErrMsg = (e && e.name) ? String(e.name) : "StorageError";
@@ -8793,6 +9015,7 @@ if (typeof document !== "undefined") {
         idbSet(ACTIVE_STORAGE_KEY, compactRec);
       }
       renderAll();
+      initHistoryBaseline();
       var badge = document.getElementById("save-status-badge");
       if (badge) {
         badge.classList.remove("save-err");
@@ -9100,6 +9323,7 @@ if (typeof document !== "undefined") {
     monitoring: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
     pdf: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
     briefing: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>',
+    toolsBranding: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
     toolsLogic: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
     toolsPhases: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
     toolsTemplates: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
@@ -13019,6 +13243,9 @@ if (typeof document !== "undefined") {
       pm.season = getProfileSeason(ep);
       pm.sex = ep.sex || inferSexFromGenderTier(ep.genderTier);
       pm.teamLogo = ep.teamLogo || "";
+      pm.slogan = getTeamSlogan(ep);
+      pm.pdfAccentMode = (ep.settings && ep.settings.pdfAccentMode) || "auto";
+      pm.pdfAccentColor = (ep.settings && ep.settings.pdfAccentColor) || "";
     } else {
       var cur = getActiveProfile();
       var defLeague = (cur && cur.isBuiltIn) ? cur.id : ((cur && cur.baseLeagueId && APP_STATE.profiles[cur.baseLeagueId]) ? cur.baseLeagueId : (builtInIds[0] || APP_STATE.profileOrder[0]));
@@ -13029,6 +13256,9 @@ if (typeof document !== "undefined") {
       pm.season = getProfileSeason(cur);
       pm.sex = inferSexFromGenderTier(basePr ? basePr.genderTier : "");
       pm.teamLogo = "";
+      pm.slogan = "";
+      pm.pdfAccentMode = "auto";
+      pm.pdfAccentColor = "";
     }
     pm.error = "";
     pm.open = true;
@@ -13110,6 +13340,17 @@ if (typeof document !== "undefined") {
               '<input type="file" id="prof-m-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;">' +
             '</div>' +
           '</div>' +
+        '</div>' +
+        '<div class="ctrl-grid" style="grid-template-columns:1.2fr 0.8fr;gap:12px;">' +
+          '<div class="field"><label>Team-Slogan / Motto (Athleten- &amp; Kabinen-PDF)</label><input type="text" id="prof-m-slogan" class="cell-in" placeholder="z.B. EVERY REP COUNTS · TEAM STANDARD" value="' + esc(pm.slogan || "") + '"></div>' +
+          '<div class="field"><label>PDF-Akzentfarbe</label><div style="display:flex;gap:6px;align-items:center;">' +
+            '<select id="prof-m-accent-mode" class="cell-sel" style="flex:1;">' +
+              '<option value="auto"' + ((pm.pdfAccentMode || "auto") === "auto" ? ' selected' : '') + '>Auto (Logo)</option>' +
+              '<option value="neutral"' + (pm.pdfAccentMode === "neutral" ? ' selected' : '') + '>Neutral</option>' +
+              '<option value="custom"' + (pm.pdfAccentMode === "custom" ? ' selected' : '') + '>Eigene Farbe</option>' +
+            '</select>' +
+            '<input type="color" id="prof-m-accent-color" value="' + esc(pm.pdfAccentColor || "#0F172A") + '" style="width:36px;height:34px;padding:2px;border:1px solid #CBD5E1;border-radius:6px;cursor:pointer;" title="Eigene Markenfarbe">' +
+          '</div></div>' +
         '</div>' +
         (pm.error ? '<div style="padding:8px 10px;border-radius:8px;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:700;">' + esc(pm.error) + '</div>' : '') +
       '</div>' +
@@ -14267,6 +14508,105 @@ if (typeof document !== "undefined") {
     }
   }
 
+  var BRAND_PRESET_COLORS = [
+    ["Obsidian", "#0F172A"],
+    ["Navy", "#1E3A8A"],
+    ["Royal", "#1D4ED8"],
+    ["Crimson", "#B91C1C"],
+    ["Forest", "#166534"],
+    ["Amber Gold", "#B45309"]
+  ];
+
+  function renderClubBrandingView(prof) {
+    if (!prof.settings) prof.settings = {};
+    var clubName = prof.settings.teamName || prof.label || "";
+    var sloganTxt = getTeamSlogan(prof);
+    var leagueLogo = getLogoForProfile(prof);
+    var activeLogo = prof.teamLogo || leagueLogo || "";
+    var pal = getPdfBrandPalette(prof, activeLogo);
+    var mode = prof.settings.pdfAccentMode || "auto";
+    var customHex = prof.settings.pdfAccentColor || pal.accent || "#0F172A";
+    var canRmBg = Boolean(prof.teamLogo && prof.teamLogo.indexOf("data:image/svg+xml") !== 0);
+
+    var swatchBtns = BRAND_PRESET_COLORS.map(function(c) {
+      var isAct = (mode === "custom" && String(customHex).toLowerCase() === c[1].toLowerCase());
+      return '<button type="button" class="brand-swatch-btn' + (isAct ? ' active' : '') + '" data-brand-preset="' + esc(c[1]) + '" style="background-color:' + esc(c[1]) + ';" title="' + esc(c[0] + ' (' + c[1] + ')') + '"></button>';
+    }).join("");
+
+    var logoTag = activeLogo ? '<img class="brand-mini-logo" src="' + activeLogo + '" alt="Logo">' : '';
+    var sloganHtml = sloganTxt ? '<span class="brand-mini-slogan" style="background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';">' + esc(sloganTxt) + '</span>' : '<span style="font-size:11px;color:#94A3B8;font-style:italic;">Kein Slogan gesetzt</span>';
+
+    return '<div class="brand-pack-grid">' +
+      '<div class="panel">' +
+        '<div class="panel-hdr"><span>Club-Branding &amp; Team-Identität</span><span class="ex-meta-tag">' + (prof.isBuiltIn ? 'Liga-Profil' : 'Eigenes Team') + '</span></div>' +
+        '<div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">' +
+          '<div class="field">' +
+            '<label>Team- / Clubname (Header &amp; PDFs)</label>' +
+            '<input type="text" id="brand-in-name" class="cell-in" value="' + esc(clubName) + '" placeholder="Team- oder Vereinsname">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Team-Slogan / Motto (Athleten-PDF &amp; Kabinenplan)</label>' +
+            '<input type="text" id="brand-in-slogan" class="cell-in" value="' + esc(sloganTxt) + '" placeholder="z.B. EVERY REP COUNTS · TEAM STANDARD">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Team-Logo (PNG / SVG / JPG · max. 512 px lokal)</label>' +
+            '<div class="brand-logo-box">' +
+              '<div class="prof-logo-thumb">' +
+                (prof.teamLogo ? '<img src="' + prof.teamLogo + '" alt="Team Logo"/>' : (leagueLogo ? '<img src="' + leagueLogo + '" alt="Liga Logo" style="opacity:0.65;"/>' : '<span style="font-size:10px;color:#94A3B8;text-align:center;">Kein<br>Logo</span>')) +
+              '</div>' +
+              '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;">' +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+                  '<button type="button" class="btn btn-sm btn-dark" id="btn-brand-upload">Logo hochladen</button>' +
+                  (canRmBg ? '<button type="button" class="btn btn-sm" id="btn-brand-rmbg">Hintergrund entfernen</button>' : '') +
+                  (prof.teamLogo ? '<button type="button" class="btn btn-sm" id="btn-brand-clear-logo">Entfernen</button>' : '') +
+                '</div>' +
+                '<span style="font-size:11.5px;color:var(--ink-muted);">' + (prof.teamLogo ? 'Eigenes Team-Logo aktiv — wird für Auto-Farbe &amp; alle PDFs verwendet.' : 'Aktuell wird das Liga-Logo verwendet. Lade ein eigenes Logo hoch für dein Team-Branding.') + '</span>' +
+                '<input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;">' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Marken- / Akzentfarbe (für alle 4 PDF-Exporte)</label>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+              '<select id="brand-sel-accent-mode" class="cell-sel" style="min-width:190px;flex:1;">' +
+                '<option value="auto"' + (mode === "auto" ? ' selected' : '') + '>Auto (Team-Logo)</option>' +
+                '<option value="neutral"' + (mode === "neutral" ? ' selected' : '') + '>Neutral (Schwarz / Grau)</option>' +
+                '<option value="custom"' + (mode === "custom" ? ' selected' : '') + '>Eigene Farbe</option>' +
+              '</select>' +
+              '<div class="brand-color-pill">' +
+                '<span class="brand-color-dot" id="brand-color-swatch" style="background:' + esc(pal.accent) + ';"></span>' +
+                '<span class="num" id="brand-color-hex">' + esc(String(pal.accent || "#0F172A").toUpperCase()) + '</span>' +
+              '</div>' +
+              '<input type="color" id="brand-in-color" value="' + esc(customHex) + '" title="Eigene Farbe wählen" style="width:40px;height:34px;padding:2px;border:1px solid #CBD5E1;border-radius:7px;cursor:pointer;">' +
+            '</div>' +
+            '<div class="brand-swatch-row">' + swatchBtns + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="panel">' +
+        '<div class="panel-hdr"><span>Live-Vorschau (alle 4 PDFs)</span><div style="display:flex;gap:6px;"><button type="button" class="btn btn-xs" data-view="pdf">Athleten-PDF →</button><button type="button" class="btn btn-xs" data-view="briefing">Briefing →</button></div></div>' +
+        '<div class="panel-body brand-preview-stack">' +
+          '<div class="brand-mini-card" style="border-left:5px solid ' + esc(pal.accent) + ';">' +
+            '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Athleten-PDF · Trainingsplan</div><div class="brand-mini-title">' + esc(clubName) + '</div></div>' + logoTag + '</div>' +
+            '<div class="brand-mini-body"><span>Kraft A — UK &amp; Explosiv</span>' + sloganHtml + '</div>' +
+          '</div>' +
+          '<div class="brand-mini-card" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
+            '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Kabinenplan (A4 Querformat)</div><div class="brand-mini-title">' + esc(clubName) + ' · Wochenplan</div></div>' + logoTag + '</div>' +
+            '<div class="brand-mini-body"><span style="padding:3px 8px;border-radius:5px;background:' + esc(pal.accent) + ';color:' + esc(pal.fg || "#FFFFFF") + ';font-weight:800;font-size:10.5px;">SPIELTAG</span>' + sloganHtml + '</div>' +
+          '</div>' +
+          '<div class="brand-mini-card" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
+            '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Head-Coach Morning Briefing</div><div class="brand-mini-title">' + esc(clubName) + '</div></div>' + logoTag + '</div>' +
+            '<div class="brand-mini-body"><span>Sachlich &amp; Executive</span><span style="font-size:10.5px;color:#64748B;">Ohne Slogan</span></div>' +
+          '</div>' +
+          '<div class="brand-mini-card" style="border-top:4px solid ' + esc(pal.accent) + ';">' +
+            '<div class="brand-mini-hdr"><div><div class="brand-mini-kicker">Athleten-Report PDF</div><div class="brand-mini-title">' + esc(clubName) + ' · Diagnostik &amp; Profil</div></div>' + logoTag + '</div>' +
+            '<div class="brand-mini-body"><span>Baseline vs. Aktuell</span><span style="display:inline-flex;align-items:center;gap:5px;font-weight:700;"><span style="width:8px;height:8px;border-radius:99px;background:' + esc(pal.accent) + ';"></span>Markenfarbe aktiv</span></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function renderAll() {
     renderTopBar();
     var prof = getActiveProfile();
@@ -14298,6 +14638,7 @@ if (typeof document !== "undefined") {
     else if (UI_STATE.activeView === "athleteProfile") main.innerHTML = renderAthleteProfileView(prof);
     else if (UI_STATE.activeView === "diagnostics") main.innerHTML = renderDiagnosticsView(prof);
     else if (UI_STATE.activeView === "exercises") main.innerHTML = renderExerciseLibrary(prof);
+    else if (UI_STATE.activeView === "toolsBranding") main.innerHTML = renderClubBrandingView(prof);
     else if (UI_STATE.activeView === "toolsLogic") main.innerHTML = renderToolsLogicView();
     else if (UI_STATE.activeView === "toolsPhases") main.innerHTML = renderToolsSettingsView("focuses");
     else if (UI_STATE.activeView === "toolsTemplates") main.innerHTML = renderToolsSettingsView("phases");
@@ -14657,6 +14998,24 @@ if (typeof document !== "undefined") {
       if (UI_STATE.cmdModal && UI_STATE.cmdModal.open) closeCmdModal();
       else openCmdModal();
       return;
+    }
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key) {
+      var kLow = e.key.toLowerCase();
+      var isUndoKey = (kLow === "z" && !e.shiftKey);
+      var isRedoKey = (kLow === "z" && e.shiftKey) || (kLow === "y" && !e.shiftKey);
+      if (isUndoKey || isRedoKey) {
+        var ae = document.activeElement;
+        var isTextEditing = ae && !ae.readOnly && (
+          ae.tagName === "TEXTAREA" ||
+          (ae.tagName === "INPUT" && /^(text|search|number|email|url|password)$/i.test(ae.type || "text"))
+        );
+        if (!isTextEditing) {
+          e.preventDefault();
+          if (isUndoKey) performUndo();
+          else performRedo();
+          return;
+        }
+      }
     }
     if (UI_STATE.cmdModal && UI_STATE.cmdModal.open) {
       if (UI_STATE.profileModal && UI_STATE.profileModal.open && e.key === "Enter" && e.target && e.target.id === "prof-m-name") {
@@ -15627,6 +15986,37 @@ if (typeof document !== "undefined") {
       closeProfileModal();
       return;
     }
+    if (t.closest("#btn-undo")) { performUndo(); return; }
+    if (t.closest("#btn-redo")) { performRedo(); return; }
+    if (t.closest("#btn-brand-upload")) {
+      var bLogoIn = document.getElementById("brand-logo-file");
+      if (bLogoIn) bLogoIn.click();
+      return;
+    }
+    if (t.closest("#btn-brand-rmbg")) {
+      if (prof.teamLogo) {
+        removeSolidBackgroundDataUri(prof.teamLogo, function(cleanUri) {
+          prof.teamLogo = cleanUri;
+          saveState();
+          showToast("Logo-Hintergrund entfernt.");
+        });
+      }
+      return;
+    }
+    if (t.closest("#btn-brand-clear-logo")) {
+      prof.teamLogo = "";
+      saveState();
+      showToast("Team-Logo entfernt.");
+      return;
+    }
+    var presetSwatchBtn = t.closest("[data-brand-preset]");
+    if (presetSwatchBtn) {
+      if (!prof.settings) prof.settings = {};
+      prof.settings.pdfAccentMode = "custom";
+      prof.settings.pdfAccentColor = presetSwatchBtn.getAttribute("data-brand-preset") || "#0F172A";
+      saveState();
+      return;
+    }
     if (t.closest("#btn-prof-m-upload")) {
       var logoIn = document.getElementById("prof-m-logo-file");
       if (logoIn) logoIn.click();
@@ -15656,6 +16046,12 @@ if (typeof document !== "undefined") {
       if (liveSeEl && liveSeEl.value) pmS.season = liveSeEl.value;
       var liveSxEl = document.getElementById("prof-m-sex");
       if (liveSxEl && liveSxEl.value) pmS.sex = liveSxEl.value;
+      var liveSlEl = document.getElementById("prof-m-slogan");
+      if (liveSlEl) pmS.slogan = liveSlEl.value;
+      var liveAmEl = document.getElementById("prof-m-accent-mode");
+      if (liveAmEl && liveAmEl.value) pmS.pdfAccentMode = liveAmEl.value;
+      var liveAcEl = document.getElementById("prof-m-accent-color");
+      if (liveAcEl && liveAcEl.value) pmS.pdfAccentColor = liveAcEl.value;
       var cleanNm = (pmS.name || "").trim();
       if (!cleanNm) {
         pmS.error = "Bitte einen Team- oder Athletennamen eingeben.";
@@ -15676,6 +16072,9 @@ if (typeof document !== "undefined") {
         upd.sport = chosenBase.sport;
         if (!upd.settings) upd.settings = {};
         upd.settings.teamName = cleanNm;
+        if (pmS.slogan !== undefined) upd.settings.teamSlogan = String(pmS.slogan || "");
+        if (pmS.pdfAccentMode) upd.settings.pdfAccentMode = String(pmS.pdfAccentMode);
+        if (pmS.pdfAccentColor) upd.settings.pdfAccentColor = String(pmS.pdfAccentColor);
         upd.settings.leagueTitle = stripSeasonSuffix(chosenBase.settings ? chosenBase.settings.leagueTitle : "");
         if (pmS.season && pmS.season !== getProfileSeason(upd)) {
           switchProfileSeason(upd, pmS.season, NORM_EMBEDDED);
@@ -17125,6 +17524,26 @@ if (typeof document !== "undefined") {
     }
     if (t.id === "prof-m-season") { UI_STATE.profileModal.season = t.value; return; }
     if (t.id === "prof-m-sex") { UI_STATE.profileModal.sex = t.value; return; }
+    if (t.id === "brand-sel-accent-mode") {
+      if (!prof.settings) prof.settings = {};
+      prof.settings.pdfAccentMode = t.value;
+      if (t.value === "custom" && !prof.settings.pdfAccentColor) {
+        prof.settings.pdfAccentColor = getPdfBrandPalette(prof, prof.teamLogo || getLogoForProfile(prof)).accent;
+      }
+      saveState();
+      return;
+    }
+    if (t.id === "brand-logo-file" && t.files && t.files[0]) {
+      resizeLogoFileToDataUri(t.files[0], 512, function(uri, errMsg) {
+        if (errMsg) { showToast(errMsg); return; }
+        prof.teamLogo = uri || "";
+        saveState();
+        showToast("Team-Logo aktualisiert.");
+      });
+      t.value = "";
+      return;
+    }
+    if (t.id === "prof-m-accent-mode") { UI_STATE.profileModal.pdfAccentMode = t.value; return; }
     if (t.id === "prof-m-logo-file" && t.files && t.files[0]) {
       resizeLogoFileToDataUri(t.files[0], 512, function(uri, errMsg) {
         UI_STATE.profileModal.teamLogo = uri || "";
@@ -17465,6 +17884,41 @@ if (typeof document !== "undefined") {
         el.textContent = e.target.value.trim() ? e.target.value.trim() : fallback;
       });
     }
+    if (e.target && e.target.id === "brand-in-name") {
+      var prBn = getActiveProfile();
+      if (!prBn.settings) prBn.settings = {};
+      prBn.settings.teamName = e.target.value;
+      if (!prBn.isBuiltIn && e.target.value.trim()) prBn.label = e.target.value.trim();
+      saveState(true);
+      document.querySelectorAll(".brand-mini-title").forEach(function(el, idx){
+        var base = e.target.value.trim() || prBn.label;
+        el.textContent = idx === 1 ? (base + " · Wochenplan") : (idx === 3 ? (base + " · Diagnostik & Profil") : base);
+      });
+    }
+    if (e.target && e.target.id === "brand-in-slogan") {
+      var prBs = getActiveProfile();
+      if (!prBs.settings) prBs.settings = {};
+      prBs.settings.teamSlogan = e.target.value;
+      saveState(true);
+      var bSl = e.target.value.trim();
+      document.querySelectorAll(".brand-mini-slogan").forEach(function(el){
+        el.textContent = bSl || "Kein Slogan gesetzt";
+      });
+    }
+    if (e.target && e.target.id === "brand-in-color") {
+      var prBc = getActiveProfile();
+      if (!prBc.settings) prBc.settings = {};
+      prBc.settings.pdfAccentMode = "custom";
+      prBc.settings.pdfAccentColor = e.target.value;
+      saveState(false);
+    }
+    if (e.target && e.target.id === "prof-m-slogan") { UI_STATE.profileModal.slogan = e.target.value; }
+    if (e.target && e.target.id === "prof-m-accent-color") {
+      UI_STATE.profileModal.pdfAccentMode = "custom";
+      UI_STATE.profileModal.pdfAccentColor = e.target.value;
+      var pmSelAm = document.getElementById("prof-m-accent-mode");
+      if (pmSelAm) pmSelAm.value = "custom";
+    }
     if (e.target && e.target.id === "pdf-in-slogan") {
       var prSl = getActiveProfile();
       prSl.settings.teamSlogan = e.target.value;
@@ -17730,6 +18184,10 @@ if (typeof document !== "undefined") {
           } finally {
             _applyingExternalSync = false;
           }
+        } else if (d.type === "sc-split-request-undo") {
+          performUndo();
+        } else if (d.type === "sc-split-request-redo") {
+          performRedo();
         }
       }
     });
@@ -17778,6 +18236,7 @@ if (typeof document !== "undefined") {
       try { window.parent.postMessage({ type: "sc-split-ready" }, "*"); } catch (errReady) {}
     }
   } else {
+    initHistoryBaseline();
     hydrateFromIndexedDB();
     if (IS_ALPHA_PWA && !skipWelcomeParam) {
       var seenVer = "";
