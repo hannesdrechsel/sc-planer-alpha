@@ -1,4 +1,4 @@
-# S&C Trainingsplaner Pro (Alpha · v2.0-alpha.13)
+# S&C Trainingsplaner Pro (Alpha · v2.0-alpha.14)
 
 Offline-fähige Web-App (PWA) für Athletik- & S&C-Trainer: Jahresperiodisierung (Makro-/Mesozyklus), Wochenplan (Mo–So), Einheiten-Planung, Load- & Wellness-Monitoring, Leistungsdiagnostik sowie A4 PDF-Exports für Athleten und Head Coach.
 
